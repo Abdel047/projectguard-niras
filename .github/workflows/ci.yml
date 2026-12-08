@@ -1,0 +1,128 @@
+# CI/CD: lint → test (mod rigtig PostgreSQL) → sikkerhedsscan → build → publicér image (kun main)
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend – lint, test og dependency scan
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: projectguard
+          POSTGRES_PASSWORD: projectguard
+          POSTGRES_DB: projectguard
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U projectguard" --health-interval 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      PG_TEST_DATABASE_URL: postgresql+psycopg://projectguard:projectguard@localhost:5432/projectguard_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint (ruff)
+        run: ruff check app tests
+      - name: Unit-, integrations-, API- og sikkerhedstests
+        run: pytest -v --junitxml=test-results.xml
+      - name: Dependency scan (pip-audit)
+        run: pip-audit -r requirements.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-test-results
+          path: backend/test-results.xml
+
+  frontend:
+    name: Frontend – typecheck og build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Dependency scan (npm audit, kun high/critical)
+        run: npm audit --omit=dev --audit-level=high
+
+  secrets:
+    name: Secret scanning (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  images:
+    name: Build, scan og publicér images
+    needs: [backend, frontend, secrets]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API-image
+        run: docker build -f backend/Dockerfile -t projectguard-api:${{ github.sha }} .
+      - name: Build web-image
+        run: docker build -t projectguard-web:${{ github.sha }} frontend
+      - name: Container scan (Trivy, fejler ved kritiske sårbarheder med kendt rettelse)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: projectguard-api:${{ github.sha }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Smoke test af stacken
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 30); do curl -fsS http://localhost:8000/health/ready && break; sleep 5; done
+          curl -fsS http://localhost:8000/health/ready
+          curl -fsS http://localhost:8080/ > /dev/null
+          docker compose down -v
+      - name: Log ind i GitHub Container Registry
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publicér images (tag = commit-SHA, så rollback = deploy af forrige SHA)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          for img in api web; do
+            docker tag projectguard-$img:${{ github.sha }} ghcr.io/$owner/projectguard-$img:${{ github.sha }}
+            docker tag projectguard-$img:${{ github.sha }} ghcr.io/$owner/projectguard-$img:latest
+            docker push ghcr.io/$owner/projectguard-$img:${{ github.sha }}
+            docker push ghcr.io/$owner/projectguard-$img:latest
+          done
