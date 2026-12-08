@@ -1,0 +1,41 @@
+# Hemmeligheder og lokale miljøer – må ALDRIG i git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+playwright-report/
+test-results/
+
+# Power BI cache og lokale indstillinger
+*.pbix.bak
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Editor og OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Eksamensmateriale, der ikke må offentliggøres (beskyttelse mod uheld)
+*praktikrapport*
+*Praktikrapport*
+undervisningsmateriale/
