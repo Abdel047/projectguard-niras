@@ -1,4 +1,4 @@
-# ProjectGuard – Intelligent Project Risk Management
+# ProjectGuard – Intelligent Project Financial Risk Management
 
 ProjectGuard er en prototype til **proaktiv projektøkonomisk risikostyring**. Den modtager projektøkonomiske data, estimerer med en prædiktiv ML-domænetjeneste sandsynligheden for, at et projekt overskrider sit budget, opretter risikoalarmer og understøtter korrigerende handlinger med fuld historik.
 
@@ -21,6 +21,19 @@ flowchart LR
   B & C & E --> H[(PostgreSQL)]
   H --> I[analytics-views] --> J[Power BI]
 ```
+
+## Webapplikationens sider
+
+| Side | Indhold |
+|---|---|
+| Overview | Porteføljens KPI'er (budget, Actual Cost, EAC, budgetafvigelse, højrisikoprojekter, aktive alarmer), risikoudvikling og projekter med højest risiko |
+| Projects / projektside | Søgning og filtre, oprettelse af projekter, snapshot-registrering, økonomisk historik, risikohistorik og forklaring af seneste score |
+| Risk Assessments | Alle vurderinger med modelversion og tidspunkt; sammenligning med EAC-reglen |
+| Risk Alerts | Aktive og afsluttede alarmer, korrigerende handlinger, afslutning med begrundelse og statushistorik |
+| Model Information | Modeltype og -version, faktiske testresultater (precision, recall, F1, ROC-AUC, Brier, confusion matrix, lead time) og begrænsninger |
+| Settings | Risikogrænser, rollematrix, brugere og audit log (administrator) |
+
+Designet er inspireret af NIRAS' offentlige hjemmeside uden brug af logoet. Se [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 
 ## Arkitektur
 

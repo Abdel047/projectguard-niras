@@ -239,6 +239,8 @@ def main() -> None:
     report = {"metadata": metadata, "cv_on_train": cv_results, "test": results, "early_detection": early,
               "generated": date.today().isoformat()}
     (REPORTS / "evaluation.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    # Kopi ved siden af artefaktet, så API'et kan vise de faktiske testresultater for netop denne modelversion.
+    (ARTIFACT / "evaluation.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"chosen": chosen, "cv": cv_results, "test": {k: {m: v for m, v in r.items() if m != "at_threshold_0.5"} for k, r in results.items()}, "early": early}, indent=1, ensure_ascii=False))
 
 

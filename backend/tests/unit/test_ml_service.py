@@ -36,6 +36,15 @@ def test_model_metadata_documents_training_data(service):
     assert meta["features"][: len(FEATURE_NAMES)] == list(FEATURE_NAMES)
 
 
+def test_evaluation_report_matches_model_version(service):
+    """Model Information-siden må kun vise testresultater for den model, der faktisk kører."""
+    ev = service._model.evaluation
+    assert ev is not None
+    rf = ev["test"]["random_forest"]
+    assert 0 <= rf["recall"] <= 1 and 0 <= rf["roc_auc"] <= 1
+    assert set(rf["confusion_matrix"]) == {"tn", "fp", "fn", "tp"}
+
+
 def test_probabilities_are_valid_and_rank_risk_sensibly(service):
     t = RiskThresholds()
     good = service.assess(history=hist(HEALTHY), snapshot_id=uuid.uuid4(), thresholds=t)

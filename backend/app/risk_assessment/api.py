@@ -84,4 +84,5 @@ def put_thresholds(body: ThresholdsIO, request: Request, user: CurrentUser = Dep
 
 @router.get("/model-info")
 def model_info(request: Request, _: CurrentUser = Depends(READ)):
-    return request.app.state.model.metadata
+    model = request.app.state.model
+    return {**model.metadata, "evaluation": getattr(model, "evaluation", None)}

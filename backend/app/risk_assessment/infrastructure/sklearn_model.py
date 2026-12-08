@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import json
+
 import joblib
 import pandas as pd
 
@@ -20,6 +22,13 @@ class SklearnRiskModel:
         self.metadata: dict = bundle["metadata"]
         self._reference: dict = bundle["reference"]
         self._columns = list(FEATURE_NAMES) + list(CATEGORICAL_FEATURES)
+        # Testresultater fra træningen (ml/train.py). Vises kun, hvis de hører til samme modelversion.
+        self.evaluation: dict | None = None
+        report = Path(path).with_name("evaluation.json")
+        if report.exists():
+            data = json.loads(report.read_text(encoding="utf-8"))
+            if data.get("metadata", {}).get("model_version") == self.metadata["model_version"]:
+                self.evaluation = {k: data[k] for k in ("cv_on_train", "test", "early_detection", "generated") if k in data}
 
     @property
     def version(self) -> str:

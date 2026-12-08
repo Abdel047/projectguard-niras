@@ -76,7 +76,7 @@
 }
 
 @layer components {
-  .card { @apply border border-rock-200 bg-white; }
+  .card { @apply min-w-0 border border-rock-200 bg-white; }
   .section-head { @apply flex flex-wrap items-center justify-between gap-3 border-b border-rock-200 px-5 py-3; }
   .section-title { @apply text-sm font-bold text-rock-800; }
   .btn-primary { @apply inline-flex items-center gap-2 border border-spirit-700 bg-spirit-700 px-4 py-2 text-sm font-bold text-white hover:bg-spirit-800 disabled:cursor-not-allowed disabled:opacity-50; }

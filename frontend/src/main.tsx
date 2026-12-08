@@ -10,12 +10,14 @@ import ProjectDetailPage from "./pages/ProjectDetail";
 import AssessmentsPage from "./pages/Assessments";
 import AlertsPage from "./pages/Alerts";
 import SettingsPage from "./pages/Settings";
+import ModelInfoPage from "./pages/ModelInfo";
 
 const NAV = [
   { to: "/", label: "Overview", da: "Overblik" },
   { to: "/projects", label: "Projects", da: "Projekter" },
   { to: "/risk-assessments", label: "Risk Assessments", da: "Vurderinger" },
   { to: "/risk-alerts", label: "Risk Alerts", da: "Alarmer" },
+  { to: "/model", label: "Model Information", da: "Model" },
   { to: "/settings", label: "Settings", da: "Indstillinger" },
 ];
 
@@ -32,7 +34,7 @@ function Wordmark({ inverted = false }: { inverted?: boolean }) {
   return (
     <span className="flex items-baseline gap-2">
       <span className={`text-lg font-bold tracking-tight ${inverted ? "text-white" : "text-rock-800"}`}>ProjectGuard</span>
-      <span className={`hidden text-xs sm:inline ${inverted ? "text-rock-300" : "text-rock-500"}`}>Projektøkonomisk risikostyring</span>
+      <span className={`hidden text-xs sm:inline ${inverted ? "text-rock-300" : "text-rock-500"}`}>Intelligent Project Financial Risk Management</span>
     </span>
   );
 }
@@ -119,6 +121,7 @@ function App() {
         <Route path="/risk-assessments" element={<AssessmentsPage />} />
         <Route path="/risk-alerts" element={<AlertsPage />} />
         <Route path="/risk-alerts/:id" element={<AlertsPage />} />
+        <Route path="/model" element={<ModelInfoPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
