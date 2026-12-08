@@ -91,7 +91,3 @@ class ProjectFinancialsTranslator:
             snapshots=tuple(SnapshotPoint(r.period_end, float(r.actual_cost), float(r.estimate_to_complete),
                                           float(r.percent_complete), float(r.actual_hours)) for r in rows),
         )
-
-    def project_manager(self, project_id: uuid.UUID) -> str:
-        p = self.s.get(ProjectRow, project_id)
-        return p.project_manager if p else "ukendt"

@@ -6,11 +6,11 @@ import uuid
 from datetime import date
 
 from app.identity.audit import audit
-from app.project_financials.application import NotFound
 from app.risk_actions.domain.model import AlertRaisingPolicy, MitigationAction, RiskAlert
+from app.risk_actions.infrastructure.project_directory import ProjectDirectory
 from app.risk_actions.infrastructure.repository import RiskAlertRepository
 from app.risk_assessment.domain.model import HighRiskDetected
-from app.risk_assessment.infrastructure.repository import ProjectFinancialsTranslator
+from app.shared.domain import NotFound
 from app.shared.messagebus import MessageBus
 
 
@@ -26,7 +26,7 @@ class RiskActionService:
             alert = self.policy.handle_high_risk(
                 existing_active=repo.active_for(e.project_id, e.risk_type.value),
                 project_id=e.project_id, risk_type=e.risk_type.value, assessment_id=e.assessment_id,
-                probability=e.probability, owner=ProjectFinancialsTranslator(s).project_manager(e.project_id),
+                probability=e.probability, owner=ProjectDirectory(s).responsible_manager(e.project_id),
             )
             repo.save(track(alert))
             audit(s, "system", "RaiseRiskAlert", "RiskAlert", alert.id, {"assessment_id": str(e.assessment_id)})

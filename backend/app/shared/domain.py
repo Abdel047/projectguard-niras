@@ -17,6 +17,10 @@ class DomainError(Exception):
     """Et brud på en forretningsregel (invariant). Oversættes til HTTP 409/422 i API-laget."""
 
 
+class NotFound(Exception):
+    """Et efterspurgt aggregat findes ikke. Oversættes til HTTP 404 i API-laget."""
+
+
 def new_id() -> uuid.UUID:
     return uuid.uuid4()
 

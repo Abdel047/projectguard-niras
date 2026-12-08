@@ -6,7 +6,6 @@ import logging
 import uuid
 
 from app.identity.audit import audit
-from app.project_financials.application import NotFound
 from app.project_financials.domain.model import ProjectFinancialsUpdated
 from app.risk_assessment.domain.model import RiskAssessment, RiskThresholds
 from app.risk_assessment.domain.services import RiskPredictionService
@@ -15,6 +14,7 @@ from app.risk_assessment.infrastructure.repository import (
     RiskAssessmentRepository,
     RiskSettingsRepository,
 )
+from app.shared.domain import NotFound
 from app.shared.messagebus import MessageBus
 
 log = logging.getLogger("projectguard.risk")

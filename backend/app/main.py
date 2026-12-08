@@ -26,7 +26,7 @@ from app.db import session_scope
 from app.identity.api import router as identity_router
 from app.portfolio.api import router as portfolio_router
 from app.project_financials.api import router as projects_router
-from app.project_financials.application import NotFound, ProjectFinancialsService
+from app.project_financials.application import ProjectFinancialsService
 from app.project_financials.domain.model import ProjectFinancialsUpdated
 from app.ratelimit import limiter
 from app.risk_actions.api import router as alerts_router
@@ -36,7 +36,7 @@ from app.risk_assessment.application import RiskAssessmentService
 from app.risk_assessment.domain.model import HighRiskDetected
 from app.risk_assessment.domain.services import RiskPredictionService
 from app.risk_assessment.infrastructure.sklearn_model import SklearnRiskModel
-from app.shared.domain import DomainError
+from app.shared.domain import DomainError, NotFound
 from app.shared.messagebus import MessageBus
 
 

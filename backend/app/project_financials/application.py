@@ -21,12 +21,8 @@ from app.project_financials.domain.model import (
     SnapshotFigures,
 )
 from app.project_financials.infrastructure.repository import ProjectRepository
-from app.shared.domain import DomainError, Money
+from app.shared.domain import DomainError, Money, NotFound
 from app.shared.messagebus import MessageBus
-
-
-class NotFound(Exception):
-    pass
 
 
 @dataclass
