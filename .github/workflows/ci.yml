@@ -105,8 +105,8 @@ jobs:
       - name: Smoke test af stacken
         run: |
           docker compose up -d --build
-          for i in $(seq 1 30); do curl -fsS http://localhost:8000/health/ready && break; sleep 5; done
-          curl -fsS http://localhost:8000/health/ready
+          for i in $(seq 1 30); do curl -fsS http://localhost:8010/health/ready && break; sleep 5; done
+          curl -fsS http://localhost:8010/health/ready
           curl -fsS http://localhost:8080/ > /dev/null
           docker compose down -v
       - name: Log ind i GitHub Container Registry
