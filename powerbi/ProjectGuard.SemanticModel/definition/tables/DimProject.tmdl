@@ -1,0 +1,142 @@
+/// Projekter (Project Financial Management). Syntetiske demo-data.
+table DimProject
+	lineageTag: 8f2fd08f-3cf7-419e-a0b1-ed8e636f614c
+
+	measure 'Antal projekter' = COUNTROWS(DimProject)
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: f3672a4b-e411-41c4-ace4-dd9ff7ae62f5
+
+	measure 'Samlet working budget' = SUM(DimProject[working_budget])
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		displayFolder: Mål
+		lineageTag: 926d615d-f58c-49a5-9b96-fb97618efd40
+
+	measure 'Samlet working budget (mio. kr.)' = DIVIDE([Samlet working budget], 1000000)
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: b0e68a68-16bd-4d33-93e7-a9f4c3d7c86d
+
+	column project_id
+		dataType: string
+		isHidden
+		lineageTag: 5710c71f-d77d-436e-8244-891d57dacdf9
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column project_number
+		dataType: string
+		lineageTag: e674de82-6549-4ec3-b715-91338f47da32
+		summarizeBy: none
+		sourceColumn: project_number
+
+	column name
+		dataType: string
+		lineageTag: 1f1f099e-8172-4fca-ac5d-76898bbeb91b
+		summarizeBy: none
+		sourceColumn: name
+
+	column project_type
+		dataType: string
+		lineageTag: 34e3c970-7715-4467-bc98-20270d1bdb76
+		summarizeBy: none
+		sourceColumn: project_type
+
+	column project_manager
+		dataType: string
+		lineageTag: 6e05940b-792a-4694-af83-aa819c6b331d
+		summarizeBy: none
+		sourceColumn: project_manager
+
+	column start_date
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 1d84d843-7b61-4687-bacc-a39840cd7703
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: 2a004c02-3ac3-48cc-9150-6cffeb32727d
+			defaultHierarchy: LocalDateTable_2fe147da-8817-4091-9fe7-b99a2b1ac111.Datohierarki
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column planned_end_date
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: d5920d31-b4f0-4631-88cc-7bb979d20636
+		summarizeBy: none
+		sourceColumn: planned_end_date
+
+		variation Variation
+			isDefault
+			relationship: 70e62d1e-f3e5-4ae1-84f3-1ce591c629c3
+			defaultHierarchy: LocalDateTable_a8a74ef6-8992-4ae7-a9c9-948ba8d5a0d1.Datohierarki
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: 1038fcd6-d738-4745-a1f9-645e80c0eb6a
+		summarizeBy: none
+		sourceColumn: status
+
+	column currency
+		dataType: string
+		lineageTag: 8630f558-6dbb-4183-9b06-ca87376b874c
+		summarizeBy: none
+		sourceColumn: currency
+
+	column working_budget
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: c98c2b4f-4cf2-418b-a794-6a3d0e5e890b
+		summarizeBy: sum
+		sourceColumn: working_budget
+
+	column planned_hours
+		dataType: double
+		formatString: #,0
+		lineageTag: 58cd7772-1754-44a7-9eb0-95ecd30f4317
+		summarizeBy: sum
+		sourceColumn: planned_hours
+
+	column contract_value
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: a1c3d3d8-d130-461a-b51c-782ae5e47edf
+		summarizeBy: sum
+		sourceColumn: contract_value
+
+	column planned_duration_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6c7a9cb0-1085-40c9-b4df-1ab7c347b297
+		summarizeBy: sum
+		sourceColumn: planned_duration_days
+
+	partition DimProject = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema="analytics", Item="v_dim_project"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {
+				        {"project_id", type text},
+				        {"project_number", type text},
+				        {"name", type text},
+				        {"project_type", type text},
+				        {"project_manager", type text},
+				        {"start_date", type date},
+				        {"planned_end_date", type date},
+				        {"status", type text},
+				        {"currency", type text},
+				        {"working_budget", type number},
+				        {"planned_hours", type number},
+				        {"contract_value", type number},
+				        {"planned_duration_days", Int64.Type}
+				    })
+				in
+				    Typed
+

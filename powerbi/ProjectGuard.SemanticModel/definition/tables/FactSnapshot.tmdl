@@ -1,0 +1,205 @@
+/// Økonomiske øjebliksbilleder. Budget hentes fra DimProject, så det ikke dobbelttælles.
+table FactSnapshot
+	lineageTag: f246883a-eb49-4b5c-b598-f22c71ca2874
+
+	measure 'Seneste EAC' = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE())
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		displayFolder: Mål
+		lineageTag: 9ba21c01-3d34-4619-a94d-cffb098225a3
+
+	measure 'Forventet budgetafvigelse' = CALCULATE(SUM(FactSnapshot[budget_variance]), FactSnapshot[is_latest] = TRUE())
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		displayFolder: Mål
+		lineageTag: 156f3aa2-167b-4341-80b1-d9d46a203ca4
+
+	measure 'Gns. CPI (seneste)' = CALCULATE(AVERAGE(FactSnapshot[cost_performance_index]), FactSnapshot[is_latest] = TRUE())
+		formatString: 0.00
+		displayFolder: Mål
+		lineageTag: 78067dd5-7ca9-4d94-892f-efaeb8190786
+
+	measure 'Projekter med EAC over budget' = CALCULATE(DISTINCTCOUNT(FactSnapshot[project_id]), FactSnapshot[is_latest] = TRUE(), FactSnapshot[budget_variance] < 0)
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: e247eb92-0b52-4385-ae32-82ed4500ddc2
+
+	measure 'Faktisk omkostning' = SUM(FactSnapshot[actual_cost])
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		displayFolder: Mål
+		lineageTag: b6188770-cf34-47ac-9ab6-5c3616f7b557
+
+	measure 'Forventet budgetafvigelse (mio. kr.)' = DIVIDE([Forventet budgetafvigelse], 1000000)
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: 9d51642f-1172-4a44-958a-ac6df20e57e9
+
+	measure 'Actual Cost (seneste)' = CALCULATE(SUM(FactSnapshot[actual_cost]), FactSnapshot[is_latest] = TRUE())
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		displayFolder: Mål
+		lineageTag: f07cb8b3-c472-4f95-9722-7d2ec24a2de0
+
+	measure 'Actual Cost (mio. kr.)' = DIVIDE([Actual Cost (seneste)], 1000000)
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: fc690fdf-9984-4aeb-b3d4-b328b928f043
+
+	measure 'ETC (seneste)' = CALCULATE(SUM(FactSnapshot[estimate_to_complete]), FactSnapshot[is_latest] = TRUE())
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		displayFolder: Mål
+		lineageTag: 482d3a43-f2f4-4e91-bbcd-cdbfdf8adcdd
+
+	measure 'ETC (mio. kr.)' = DIVIDE([ETC (seneste)], 1000000)
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: 4c966311-f313-4c8c-ac35-094f9d37b73c
+
+	measure 'EAC (mio. kr.)' = DIVIDE([Seneste EAC], 1000000)
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: 3aa882ee-9ac2-40a1-8e33-1acdde15f695
+
+	measure 'Forventet overskridelse' = CALCULATE(-SUM(FactSnapshot[budget_variance]), FactSnapshot[is_latest] = TRUE(), FactSnapshot[budget_variance] < 0)
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		displayFolder: Mål
+		lineageTag: 0abcac8b-dcf7-45b5-ab79-637604f7888e
+
+	measure 'Forventet overskridelse (mio. kr.)' = DIVIDE([Forventet overskridelse], 1000000)
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: 39d924b0-6c3e-4b0f-9d5a-c5be22550862
+
+	measure 'Kontraktværdi (projekter med EAC)' = SUMX(DimProject, VAR e = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE()) RETURN IF(NOT ISBLANK(e) && DimProject[contract_value] > 0, DimProject[contract_value]))
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		displayFolder: Mål
+		lineageTag: 6d331d4f-5d80-4742-b2af-dd89414c64ab
+
+	measure 'Forventet bruttoavance' = SUMX(DimProject, VAR e = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE()) RETURN IF(NOT ISBLANK(e) && DimProject[contract_value] > 0, DimProject[contract_value] - e))
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		displayFolder: Mål
+		lineageTag: 13e709ba-fbca-4158-bc03-92d47e8ebf80
+
+	measure 'Forventet bruttoavance %' = DIVIDE([Forventet bruttoavance], [Kontraktværdi (projekter med EAC)])
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: Mål
+		lineageTag: 3c65cfe5-5f03-4212-b858-760f35024ff1
+
+	column snapshot_id
+		dataType: string
+		isHidden
+		lineageTag: 118e8867-7830-4919-97e8-2fdc47be9e39
+		summarizeBy: none
+		sourceColumn: snapshot_id
+
+	column project_id
+		dataType: string
+		isHidden
+		lineageTag: 7d3b3a11-4d4b-4e42-8f96-96b089045dc2
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column period_end
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 62beaa5e-923f-4726-8f2d-148399650d34
+		summarizeBy: none
+		sourceColumn: period_end
+
+		variation Variation
+			isDefault
+			relationship: 1b3f22f8-1155-4320-ac6c-706b5aad5863
+			defaultHierarchy: LocalDateTable_3d3d24ec-b137-4f1d-beed-96b894467897.Datohierarki
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: ef68f3ca-bd6f-43d3-9105-1250f7947291
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column actual_cost
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: cebfec52-bff2-4485-9aad-b2dc1651e9a4
+		summarizeBy: sum
+		sourceColumn: actual_cost
+
+	column estimate_to_complete
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: dd6b02c1-b1f9-40d4-b92d-5c92bdab598f
+		summarizeBy: sum
+		sourceColumn: estimate_to_complete
+
+	column estimate_at_completion
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: 10f2a604-0606-4e8b-bd94-67bc455900d8
+		summarizeBy: sum
+		sourceColumn: estimate_at_completion
+
+	column budget_variance
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: c6e82f1b-06fe-4272-b09f-3f3e09106916
+		summarizeBy: sum
+		sourceColumn: budget_variance
+
+	column percent_complete
+		dataType: double
+		formatString: 0.0
+		lineageTag: 73d85211-f8f3-45f0-ab61-c46587d90079
+		summarizeBy: sum
+		sourceColumn: percent_complete
+
+	column actual_hours
+		dataType: double
+		formatString: #,0
+		lineageTag: 6757458a-7849-4a98-9d4f-8aff9c86c8d8
+		summarizeBy: sum
+		sourceColumn: actual_hours
+
+	column cost_performance_index
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9891aba6-afd8-459e-99b4-f40d55b1dd3b
+		summarizeBy: sum
+		sourceColumn: cost_performance_index
+
+	column earned_value
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: 3a1f1622-796d-44ae-922a-be2bc32d61eb
+		summarizeBy: sum
+		sourceColumn: earned_value
+
+	column is_latest
+		dataType: boolean
+		lineageTag: 3e8a3421-f86e-440a-9c5f-534acba79cdf
+		summarizeBy: none
+		sourceColumn: is_latest
+
+	partition FactSnapshot = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema="analytics", Item="v_fact_financial_snapshot"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {
+				        {"snapshot_id", type text},
+				        {"project_id", type text},
+				        {"period_end", type date},
+				        {"date_key", Int64.Type},
+				        {"actual_cost", type number},
+				        {"estimate_to_complete", type number},
+				        {"estimate_at_completion", type number},
+				        {"budget_variance", type number},
+				        {"percent_complete", type number},
+				        {"actual_hours", type number},
+				        {"cost_performance_index", type number},
+				        {"earned_value", type number},
+				        {"is_latest", type logical}
+				    })
+				in
+				    Typed
+

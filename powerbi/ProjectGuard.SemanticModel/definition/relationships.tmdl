@@ -1,0 +1,83 @@
+relationship e26a7437-ec5c-54c6-b31a-352421c3627d
+	fromColumn: FactSnapshot.project_id
+	toColumn: DimProject.project_id
+
+relationship 319f3b1d-6ba1-5b78-afb9-ff3c382a8696
+	fromColumn: FactAssessment.project_id
+	toColumn: DimProject.project_id
+
+relationship 6be9d568-b368-55fd-8fe8-65eb21e3c431
+	fromColumn: FactAlert.project_id
+	toColumn: DimProject.project_id
+
+relationship f76210b4-804a-5949-af62-42f1e02fb80e
+	fromColumn: ProjectCurrent.project_id
+	toColumn: DimProject.project_id
+
+relationship 00579045-b59e-5296-9462-d9564477edae
+	fromColumn: FactSnapshot.date_key
+	toColumn: DimDate.DateKey
+
+relationship 4eaef77b-ef18-5a43-9578-eebfd99d7d6d
+	fromColumn: FactAssessment.date_key
+	toColumn: DimDate.DateKey
+
+relationship 59e104da-5ed9-5bd7-95eb-e3b821b31298
+	fromColumn: FactAlert.date_key
+	toColumn: DimDate.DateKey
+
+relationship 2a004c02-3ac3-48cc-9150-6cffeb32727d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProject.start_date
+	toColumn: LocalDateTable_2fe147da-8817-4091-9fe7-b99a2b1ac111.Date
+
+relationship 70e62d1e-f3e5-4ae1-84f3-1ce591c629c3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProject.planned_end_date
+	toColumn: LocalDateTable_a8a74ef6-8992-4ae7-a9c9-948ba8d5a0d1.Date
+
+relationship ede1c7ee-a195-4b15-bdcc-b2805340a712
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_5c4642a5-0637-42b3-8d3d-29cd670030c4.Date
+
+relationship 1b3f22f8-1155-4320-ac6c-706b5aad5863
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactSnapshot.period_end
+	toColumn: LocalDateTable_3d3d24ec-b137-4f1d-beed-96b894467897.Date
+
+relationship 10a6946f-d6b4-4637-a91a-0241c38e1b84
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactAssessment.period_end
+	toColumn: LocalDateTable_a2af1bd4-2c60-4e4b-9044-3addb29409e2.Date
+
+relationship fa22701c-c2e7-4d70-bb18-5c269b7e089b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactAssessment.assessed_at
+	toColumn: LocalDateTable_c248de68-2b20-4fd2-bcce-a5281d3e856d.Date
+
+relationship f9d5f099-8b86-4b34-8f3c-248bf1209951
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactAlert.created_at
+	toColumn: LocalDateTable_fc878e4c-c2ad-420d-9ce1-68cfc5a37dd7.Date
+
+relationship 59d04886-6faf-418e-8d13-5299099b48b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactAlert.closed_at
+	toColumn: LocalDateTable_f7b83022-3117-444a-9915-7279960fb761.Date
+
+relationship 0cd0521f-fd53-4433-8f2d-0363fdbff971
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ProjectCurrent.period_end
+	toColumn: LocalDateTable_77be4fc8-7e37-484f-9348-9acf0e61440f.Date
+
+relationship 44dbf450-273d-4f33-9994-6b01aa6d4b5b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ExtByggeomkostningsindeks.Kvartalsstart
+	toColumn: LocalDateTable_35d3e1b7-342e-411e-b0db-9c0bdcf127af.Date
+
+relationship f31ce999-6cfd-4cea-b415-33c7b6c9eea6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ExtLoenindeks.Kvartalsstart
+	toColumn: LocalDateTable_f4cb3d7f-fdf2-46e8-85ab-861e8765171e.Date
+

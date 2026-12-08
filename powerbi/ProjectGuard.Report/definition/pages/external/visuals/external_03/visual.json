@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "external_03",
   "position": {
     "x": 16,
     "y": 398,
     "z": 3000,
-    "width": 840,
     "height": 306,
+    "width": 840,
     "tabOrder": 3000
   },
   "visual": {
@@ -28,26 +28,8 @@
               },
               "queryRef": "ExtLoenindeks.Kvartalsstart",
               "nativeQueryRef": "Kvartalsstart",
+              "active": true,
               "displayName": "Kvartal"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ExtLoenindeks"
-                    }
-                  },
-                  "Property": "Lønindeks"
-                }
-              },
-              "queryRef": "ExtLoenindeks.Lønindeks",
-              "nativeQueryRef": "Lønindeks",
-              "displayName": "Indeks"
             }
           ]
         },
@@ -67,6 +49,25 @@
               "queryRef": "ExtLoenindeks.Branche",
               "nativeQueryRef": "Branche",
               "displayName": "Branche"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExtLoenindeks"
+                    }
+                  },
+                  "Property": "Lønindeks"
+                }
+              },
+              "queryRef": "ExtLoenindeks.Lønindeks",
+              "nativeQueryRef": "Lønindeks",
+              "displayName": "Indeks"
             }
           ]
         }

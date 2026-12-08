@@ -21,7 +21,7 @@ export default function OverviewPage() {
         <Kpi label="Budgetafvigelse (budget − EAC)" value={mio(data.budget_variance)} tone={data.budget_variance < 0 ? "bad" : "good"} />
         <Kpi label="Højrisikoprojekter (ML)" value={String(data.high_risk_projects)} tone={data.high_risk_projects ? "bad" : "default"} hint="Seneste vurdering = høj" />
         <Kpi label="Aktive risikoalarmer" value={String(data.active_alerts)} tone={data.active_alerts ? "bad" : "default"} />
-        <Kpi label="Gns. risiko seneste måned" value={trend.length ? prob(trend[trend.length - 1].avg_probability) : "–"} />
+        <Kpi label="Gns. risiko, aktive projekter" value={prob(data.avg_current_probability)} hint="Seneste vurdering pr. projekt" />
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">

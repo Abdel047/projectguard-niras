@@ -1,0 +1,137 @@
+/// Risikovurderinger (Project Risk Assessment, core). ML-model på syntetiske data.
+table FactAssessment
+	lineageTag: f5ddd839-ac72-44f7-9af3-6066ae553170
+
+	measure 'Antal vurderinger' = COUNTROWS(FactAssessment)
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: 4ff573f9-bcc0-4c65-ab1c-801610fa52e8
+
+	measure 'Gns. risikosandsynlighed' = AVERAGE(FactAssessment[probability])
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: Mål
+		lineageTag: 92c26349-eae2-43cb-b053-a84351c0c673
+
+	measure 'Vurderinger med høj risiko' = CALCULATE(COUNTROWS(FactAssessment), FactAssessment[risk_level] = "HIGH")
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: 2d9cae82-bdea-49e8-b3e0-4757b9ff5324
+
+	measure 'ML og EAC-regel uenige' = CALCULATE(COUNTROWS(FactAssessment), FILTER(FactAssessment, FactAssessment[ml_flag] <> FactAssessment[baseline_flag]))
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: 8ef800ff-3af6-48f0-80ab-f161e0a00fa1
+
+	column assessment_id
+		dataType: string
+		isHidden
+		lineageTag: 23cb4413-04e5-49e9-b484-7fb568d92923
+		summarizeBy: none
+		sourceColumn: assessment_id
+
+	column project_id
+		dataType: string
+		isHidden
+		lineageTag: 1dd9db33-4305-49c3-b4db-8479093b7c7a
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column snapshot_id
+		dataType: string
+		isHidden
+		lineageTag: 8aaa1efa-9144-4c30-95f4-6b4cb0a2ede5
+		summarizeBy: none
+		sourceColumn: snapshot_id
+
+	column period_end
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 6f51bdc7-5842-4a7e-8c8e-04fdb278c53d
+		summarizeBy: none
+		sourceColumn: period_end
+
+		variation Variation
+			isDefault
+			relationship: 10a6946f-d6b4-4637-a91a-0241c38e1b84
+			defaultHierarchy: LocalDateTable_a2af1bd4-2c60-4e4b-9044-3addb29409e2.Datohierarki
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 2256171e-dea8-4fe2-9a68-354c3cf62125
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column risk_type
+		dataType: string
+		lineageTag: 1af4d052-dd62-4274-8118-27f89d0b7c45
+		summarizeBy: none
+		sourceColumn: risk_type
+
+	column probability
+		dataType: double
+		formatString: 0.00
+		lineageTag: f7187e7c-fcc6-4fd3-a4e0-5bfafbde47f4
+		summarizeBy: sum
+		sourceColumn: probability
+
+	column risk_level
+		dataType: string
+		lineageTag: e95979e8-981f-4a81-b49f-fd6ecb4f2da2
+		summarizeBy: none
+		sourceColumn: risk_level
+
+	column model_version
+		dataType: string
+		lineageTag: 81b73ddc-9c5e-4e07-9211-1bac6d401b2f
+		summarizeBy: none
+		sourceColumn: model_version
+
+	column baseline_flag
+		dataType: boolean
+		lineageTag: c0ffd885-79af-477c-a767-e345a64f55e8
+		summarizeBy: none
+		sourceColumn: baseline_flag
+
+	column ml_flag
+		dataType: boolean
+		lineageTag: c701559f-7d57-4065-af6b-ed9f8d7d1fcf
+		summarizeBy: none
+		sourceColumn: ml_flag
+
+	column assessed_at
+		dataType: dateTime
+		lineageTag: 176c7e6f-fdab-4052-8948-669af40e9254
+		summarizeBy: none
+		sourceColumn: assessed_at
+
+		variation Variation
+			isDefault
+			relationship: fa22701c-c2e7-4d70-bb18-5c269b7e089b
+			defaultHierarchy: LocalDateTable_c248de68-2b20-4fd2-bcce-a5281d3e856d.Datohierarki
+
+	partition FactAssessment = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema="analytics", Item="v_fact_risk_assessment"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {
+				        {"assessment_id", type text},
+				        {"project_id", type text},
+				        {"snapshot_id", type text},
+				        {"period_end", type date},
+				        {"date_key", Int64.Type},
+				        {"risk_type", type text},
+				        {"probability", type number},
+				        {"risk_level", type text},
+				        {"model_version", type text},
+				        {"baseline_flag", type logical},
+				        {"ml_flag", type logical},
+				        {"assessed_at", type datetime}
+				    })
+				in
+				    Typed
+

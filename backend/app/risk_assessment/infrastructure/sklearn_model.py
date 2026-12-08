@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import json
+from pathlib import Path
 
 import joblib
 import pandas as pd
@@ -28,7 +27,8 @@ class SklearnRiskModel:
         if report.exists():
             data = json.loads(report.read_text(encoding="utf-8"))
             if data.get("metadata", {}).get("model_version") == self.metadata["model_version"]:
-                self.evaluation = {k: data[k] for k in ("cv_on_train", "test", "early_detection", "generated") if k in data}
+                keys = ("cv_on_train", "test", "early_detection", "generated")
+                self.evaluation = {k: data[k] for k in keys if k in data}
 
     @property
     def version(self) -> str:

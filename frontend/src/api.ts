@@ -42,6 +42,7 @@ export interface Alert {
 export interface Overview {
   active_projects: number; total_budget: number; actual_cost: number; estimate_at_completion: number;
   budget_variance: number; high_risk_projects: number; active_alerts: number;
+  avg_current_probability: number;
   risk_trend: { month: string; avg_probability: number; high: number; medium: number; low: number }[];
   top_risks: { project_id: string; project_number: string; name: string; project_manager: string;
     probability: number; risk_level: RiskLevel; budget_variance: number; percent_complete: number }[];

@@ -1,0 +1,137 @@
+/// Risikoalarmer (Risk Action Management).
+table FactAlert
+	lineageTag: 8fa6c035-8389-400d-a888-7221298f545d
+
+	measure 'Antal alarmer' = COUNTROWS(FactAlert)
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: 83146efd-1968-40ad-9b63-b867069ebd17
+
+	measure 'Åbne alarmer' = CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> "CLOSED")
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: 655823d8-2bac-458a-a595-c347776a96e0
+
+	measure 'Kritiske åbne alarmer' = CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> "CLOSED", FactAlert[priority] = "CRITICAL")
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: be7b0808-25ae-4c81-968b-e82b0d077fff
+
+	measure 'Alarmer uden handling' = CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> "CLOSED", FactAlert[action_count] = 0)
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: daf948ad-3951-443d-9466-3c44f73c9f4c
+
+	measure 'Gns. dage åben' = AVERAGE(FactAlert[days_open])
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: 2984dd4f-4be9-472d-9879-1009f0ae987f
+
+	measure 'Handlinger pr. alarm' = DIVIDE(SUM(FactAlert[action_count]), COUNTROWS(FactAlert))
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: e6c41696-f41a-457a-bb7d-b393efb2a13b
+
+	column alert_id
+		dataType: string
+		isHidden
+		lineageTag: 3167dc0c-ef6f-4c6f-892e-7784a736ab3b
+		summarizeBy: none
+		sourceColumn: alert_id
+
+	column project_id
+		dataType: string
+		isHidden
+		lineageTag: ea19da87-42ec-4634-8976-30cdb29c10b4
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column risk_type
+		dataType: string
+		lineageTag: 0be8b161-f46e-4585-8ad8-e5c7cdac26b7
+		summarizeBy: none
+		sourceColumn: risk_type
+
+	column priority
+		dataType: string
+		lineageTag: bd6b830a-419f-4a78-b001-84faaa28db6d
+		summarizeBy: none
+		sourceColumn: priority
+
+	column status
+		dataType: string
+		lineageTag: 5ee4dbd3-d2ed-49e5-a5b4-bc3d754b7b9c
+		summarizeBy: none
+		sourceColumn: status
+
+	column owner
+		dataType: string
+		lineageTag: 91c9adb5-700b-4393-9f06-4f6c6b071e44
+		summarizeBy: none
+		sourceColumn: owner
+
+	column created_at
+		dataType: dateTime
+		lineageTag: 3f5dd7e4-aef9-4693-ae01-50cedc562965
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: f9d5f099-8b86-4b34-8f3c-248bf1209951
+			defaultHierarchy: LocalDateTable_fc878e4c-c2ad-420d-9ce1-68cfc5a37dd7.Datohierarki
+
+	column closed_at
+		dataType: dateTime
+		lineageTag: ae175ed7-a028-4a40-b7c9-0b8fd5c2bbdf
+		summarizeBy: none
+		sourceColumn: closed_at
+
+		variation Variation
+			isDefault
+			relationship: 59d04886-6faf-418e-8d13-5299099b48b1
+			defaultHierarchy: LocalDateTable_f7b83022-3117-444a-9915-7279960fb761.Datohierarki
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: eb92d367-96c1-418e-8114-ddf83e224d4d
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column days_open
+		dataType: double
+		formatString: 0.0
+		lineageTag: f00b3822-39fb-45b0-9bd0-83f4cc48187d
+		summarizeBy: sum
+		sourceColumn: days_open
+
+	column action_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: ab0e690a-33cb-45d2-b682-6a54c31924fb
+		summarizeBy: sum
+		sourceColumn: action_count
+
+	partition FactAlert = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema="analytics", Item="v_fact_risk_alert"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {
+				        {"alert_id", type text},
+				        {"project_id", type text},
+				        {"risk_type", type text},
+				        {"priority", type text},
+				        {"status", type text},
+				        {"owner", type text},
+				        {"created_at", type datetime},
+				        {"closed_at", type datetime},
+				        {"date_key", Int64.Type},
+				        {"days_open", type number},
+				        {"action_count", Int64.Type}
+				    })
+				in
+				    Typed
+

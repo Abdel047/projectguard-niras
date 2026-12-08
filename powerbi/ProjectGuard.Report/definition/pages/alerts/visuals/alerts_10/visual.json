@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "alerts_10",
   "position": {
     "x": 16,
     "y": 260,
     "z": 10000,
-    "width": 400,
     "height": 444,
+    "width": 400,
     "tabOrder": 10000
   },
   "visual": {
@@ -28,26 +28,8 @@
               },
               "queryRef": "FactAlert.status",
               "nativeQueryRef": "status",
+              "active": true,
               "displayName": "Status"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactAlert"
-                    }
-                  },
-                  "Property": "Antal alarmer"
-                }
-              },
-              "queryRef": "FactAlert.Antal alarmer",
-              "nativeQueryRef": "Antal alarmer",
-              "displayName": "Alarmer"
             }
           ]
         },
@@ -67,6 +49,25 @@
               "queryRef": "FactAlert.priority",
               "nativeQueryRef": "priority",
               "displayName": "Prioritet"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAlert"
+                    }
+                  },
+                  "Property": "Antal alarmer"
+                }
+              },
+              "queryRef": "FactAlert.Antal alarmer",
+              "nativeQueryRef": "Antal alarmer",
+              "displayName": "Alarmer"
             }
           ]
         }

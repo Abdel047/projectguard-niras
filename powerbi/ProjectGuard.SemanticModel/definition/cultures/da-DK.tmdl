@@ -1,0 +1,881 @@
+cultureInfo da-DK
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "projectcurrent.project_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "project_type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Projekttype": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.antal_projekter_aktuel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "Antal projekter (aktuel)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Projekter": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.risk_level": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "risk_level"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Risikoniveau": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Niveau": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.project_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "project_number"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Projekt": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Navn": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.project_manager": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "project_manager"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Projektleder": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.percent_complete": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "percent_complete"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fremdrift %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.cost_performance_index": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "cost_performance_index"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CPI": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.budget_variance": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "budget_variance"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Budget − EAC": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.probability": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "probability"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sandsynlighed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "projectcurrent.baseline_flag": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ProjectCurrent",
+			          "ConceptualProperty": "baseline_flag"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "EAC-regel": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimproject.project_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimProject",
+			          "ConceptualProperty": "project_type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Projekttype": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimproject.project_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimProject",
+			          "ConceptualProperty": "project_number"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Projekt": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimproject.samlet_working_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimProject",
+			          "ConceptualProperty": "Samlet working budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Budget": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimproject.name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimProject",
+			          "ConceptualProperty": "name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Navn": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factsnapshot.forventet_overskridelse_mio__kr_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactSnapshot",
+			          "ConceptualProperty": "Forventet overskridelse (mio. kr.)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Forventet overskridelse, mio. kr.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factsnapshot.actual_cost_seneste": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactSnapshot",
+			          "ConceptualProperty": "Actual Cost (seneste)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Actual Cost": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factsnapshot.etc_seneste": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactSnapshot",
+			          "ConceptualProperty": "ETC (seneste)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ETC": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factsnapshot.seneste_eac": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactSnapshot",
+			          "ConceptualProperty": "Seneste EAC"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "EAC": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factsnapshot.forventet_budgetafvigelse": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactSnapshot",
+			          "ConceptualProperty": "Forventet budgetafvigelse"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Budget − EAC": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factsnapshot.forventet_bruttoavance_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactSnapshot",
+			          "ConceptualProperty": "Forventet bruttoavance %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bruttoavance %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factsnapshot.faktisk_omkostning": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactSnapshot",
+			          "ConceptualProperty": "Faktisk omkostning"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Faktisk omkostning": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimdate.måned": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimDate",
+			          "ConceptualProperty": "Måned"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Måned": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factassessment.gns__risikosandsynlighed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAssessment",
+			          "ConceptualProperty": "Gns. risikosandsynlighed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gns. sandsynlighed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factassessment.antal_vurderinger": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAssessment",
+			          "ConceptualProperty": "Antal vurderinger"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vurderinger": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factassessment.risk_level": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAssessment",
+			          "ConceptualProperty": "risk_level"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Niveau": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "ML-niveau": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factassessment.baseline_flag": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAssessment",
+			          "ConceptualProperty": "baseline_flag"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "EAC-regel advarer (Sand/Falsk)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factalert.status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAlert",
+			          "ConceptualProperty": "status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factalert.antal_alarmer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAlert",
+			          "ConceptualProperty": "Antal alarmer"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Alarmer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factalert.priority": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAlert",
+			          "ConceptualProperty": "priority"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Prioritet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factalert.owner": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAlert",
+			          "ConceptualProperty": "owner"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ansvarlig": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factalert.created_at": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAlert",
+			          "ConceptualProperty": "created_at"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Oprettet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factalert.days_open": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAlert",
+			          "ConceptualProperty": "days_open"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dage åben": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factalert.action_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactAlert",
+			          "ConceptualProperty": "action_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Handlinger": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "extbyggeomkostningsindeks.kvartalsstart": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ExtByggeomkostningsindeks",
+			          "ConceptualProperty": "Kvartalsstart"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kvartal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "extbyggeomkostningsindeks.byggeomkostningsindeks": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ExtByggeomkostningsindeks",
+			          "ConceptualProperty": "Byggeomkostningsindeks"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Indeks": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "extbyggeomkostningsindeks.art": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ExtByggeomkostningsindeks",
+			          "ConceptualProperty": "Art"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Art": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "extloenindeks.kvartalsstart": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ExtLoenindeks",
+			          "ConceptualProperty": "Kvartalsstart"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kvartal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "extloenindeks.lønindeks": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ExtLoenindeks",
+			          "ConceptualProperty": "Lønindeks"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Indeks": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "extloenindeks.branche": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ExtLoenindeks",
+			          "ConceptualProperty": "Branche"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Branche": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "alerts_03",
   "position": {
     "x": 428,
     "y": 76,
     "z": 3000,
-    "width": 400,
     "height": 72,
+    "width": 400,
     "tabOrder": 3000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimProject.project_manager",
-              "nativeQueryRef": "project_manager"
+              "nativeQueryRef": "project_manager",
+              "active": true
             }
           ]
         }

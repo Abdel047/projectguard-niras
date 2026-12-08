@@ -1,0 +1,62 @@
+/// Danmarks Statistik, SBLON10P: Standardberegnet lønindeks for virksomheder og organisationer (DB25-brancher N, F og A-V), fra 2020K1. Ekstern kontekst – ikke NIRAS' lønudvikling.
+table ExtLoenindeks
+	lineageTag: 71a25737-6e15-4cd0-8371-15d73f5ae4f9
+
+	measure Lønindeks = AVERAGE(ExtLoenindeks[Indeks])
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: fc1af74b-1532-45fd-83c9-446fd7df0290
+
+	column Branche
+		dataType: string
+		lineageTag: 868ab0f9-814f-4c00-bff2-295d6b6ac579
+		summarizeBy: none
+		sourceColumn: Branche
+
+	column Kvartal
+		dataType: string
+		lineageTag: d958c07d-abde-4daf-b154-57c2442119d3
+		summarizeBy: none
+		sourceColumn: Kvartal
+
+	column Indeks
+		dataType: double
+		formatString: 0.0
+		lineageTag: d54e539c-1643-4c4a-a2e7-855322925e84
+		summarizeBy: sum
+		sourceColumn: Indeks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kvartalsstart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 12986786-10e5-45dd-bda0-a9f7b1e8854f
+		summarizeBy: none
+		sourceColumn: Kvartalsstart
+
+		variation Variation
+			isDefault
+			relationship: f31ce999-6cfd-4cea-b415-33c7b6c9eea6
+			defaultHierarchy: LocalDateTable_f4cb3d7f-fdf2-46e8-85ab-861e8765171e.Datohierarki
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition ExtLoenindeks = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(Web.Contents("https://api.statbank.dk/v1/data/SBLON10P/CSV",
+				        [Query = [lang = "da", BRANCHE1020 = "N,F,A-V", VARIA1 = "100", Tid = "*"]]),
+				        [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Headers, {"BRANCHE1020", "TID", "INDHOLD"}),
+				    Renamed = Table.RenameColumns(Selected, {{"BRANCHE1020", "Branche"}, {"TID", "Kvartal"}, {"INDHOLD", "Indeks"}}),
+				    Valid = Table.SelectRows(Renamed, each [Indeks] <> ".."),
+				    Numbers = Table.TransformColumns(Valid, {{"Indeks", each Number.FromText(_, "da-DK"), type number}}),
+				    WithStart = Table.AddColumn(Numbers, "Kvartalsstart", each #date(Number.FromText(Text.Start([Kvartal], 4)),
+				        (Number.FromText(Text.End([Kvartal], 1)) - 1) * 3 + 1, 1), type date),
+				    Recent = Table.SelectRows(WithStart, each [Kvartalsstart] >= #date(2020, 1, 1))
+				in
+				    Recent
+

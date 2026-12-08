@@ -1,0 +1,61 @@
+/// Danmarks Statistik, BYG43: Byggeomkostningsindeks for boliger, i alt (2021=100), fra 2020K1. Ekstern kontekst.
+table ExtByggeomkostningsindeks
+	lineageTag: ae6faeb9-e290-4214-bf8b-c121e97808cd
+
+	measure Byggeomkostningsindeks = AVERAGE(ExtByggeomkostningsindeks[Indeks])
+		formatString: 0.0
+		displayFolder: Mål
+		lineageTag: 3cb34575-4445-4680-957c-d8fc6e52eff7
+
+	column Art
+		dataType: string
+		lineageTag: 919e12a4-8360-41c2-af09-13be28d265ea
+		summarizeBy: none
+		sourceColumn: Art
+
+	column Kvartal
+		dataType: string
+		lineageTag: f9bf81c5-ba2f-4525-aa65-0e8c41adc3aa
+		summarizeBy: none
+		sourceColumn: Kvartal
+
+	column Indeks
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5d8f3b40-a8e1-44b2-ac5e-9ed89e9e83df
+		summarizeBy: sum
+		sourceColumn: Indeks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kvartalsstart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb626c28-1cd7-4608-8540-bf1719026b9c
+		summarizeBy: none
+		sourceColumn: Kvartalsstart
+
+		variation Variation
+			isDefault
+			relationship: 44dbf450-273d-4f33-9994-6b01aa6d4b5b
+			defaultHierarchy: LocalDateTable_35d3e1b7-342e-411e-b0db-9c0bdcf127af.Datohierarki
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition ExtByggeomkostningsindeks = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(Web.Contents("https://api.statbank.dk/v1/data/BYG43/CSV",
+				        [Query = [lang = "da", HINDEKS = "01", DINDEKS = "10000", ART = "1002,1004,1006", TAL = "100", Tid = "*"]]),
+				        [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Headers, {"ART", "TID", "INDHOLD"}),
+				    Renamed = Table.RenameColumns(Selected, {{"ART", "Art"}, {"TID", "Kvartal"}, {"INDHOLD", "Indeks"}}),
+				    Numbers = Table.TransformColumns(Renamed, {{"Indeks", each Number.FromText(_, "da-DK"), type number}}),
+				    WithStart = Table.AddColumn(Numbers, "Kvartalsstart", each #date(Number.FromText(Text.Start([Kvartal], 4)),
+				        (Number.FromText(Text.End([Kvartal], 1)) - 1) * 3 + 1, 1), type date),
+				    Recent = Table.SelectRows(WithStart, each [Kvartalsstart] >= #date(2020, 1, 1))
+				in
+				    Recent
+

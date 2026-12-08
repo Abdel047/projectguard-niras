@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "portfolio_10",
   "position": {
     "x": 16,
     "y": 260,
     "z": 10000,
-    "width": 440,
     "height": 444,
+    "width": 440,
     "tabOrder": 10000
   },
   "visual": {
@@ -28,26 +28,8 @@
               },
               "queryRef": "ProjectCurrent.project_type",
               "nativeQueryRef": "project_type",
+              "active": true,
               "displayName": "Projekttype"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectCurrent"
-                    }
-                  },
-                  "Property": "Antal projekter (aktuel)"
-                }
-              },
-              "queryRef": "ProjectCurrent.Antal projekter (aktuel)",
-              "nativeQueryRef": "Antal projekter (aktuel)",
-              "displayName": "Projekter"
             }
           ]
         },
@@ -67,6 +49,25 @@
               "queryRef": "ProjectCurrent.risk_level",
               "nativeQueryRef": "risk_level",
               "displayName": "Risikoniveau"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "Antal projekter (aktuel)"
+                }
+              },
+              "queryRef": "ProjectCurrent.Antal projekter (aktuel)",
+              "nativeQueryRef": "Antal projekter (aktuel)",
+              "displayName": "Projekter"
             }
           ]
         }

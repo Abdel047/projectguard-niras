@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "finance_14",
   "position": {
     "x": 468,
     "y": 360,
     "z": 14000,
-    "width": 796,
     "height": 344,
+    "width": 796,
     "tabOrder": 14000
   },
   "visual": {
@@ -153,8 +153,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "visualContainerObjects": {

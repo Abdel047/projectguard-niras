@@ -1,0 +1,39 @@
+model Model
+	culture: da-DK
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: da-DK
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DimProject","DimDate","FactSnapshot","FactAssessment","FactAlert","ProjectCurrent","ExtByggeomkostningsindeks","ExtLoenindeks","Server","Database"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimProject
+ref table DimDate
+ref table FactSnapshot
+ref table FactAssessment
+ref table FactAlert
+ref table ProjectCurrent
+ref table ExtByggeomkostningsindeks
+ref table ExtLoenindeks
+ref table DateTableTemplate_4bd7bba8-2e18-4499-a413-be8b3d53d607
+ref table LocalDateTable_2fe147da-8817-4091-9fe7-b99a2b1ac111
+ref table LocalDateTable_a8a74ef6-8992-4ae7-a9c9-948ba8d5a0d1
+ref table LocalDateTable_5c4642a5-0637-42b3-8d3d-29cd670030c4
+ref table LocalDateTable_3d3d24ec-b137-4f1d-beed-96b894467897
+ref table LocalDateTable_a2af1bd4-2c60-4e4b-9044-3addb29409e2
+ref table LocalDateTable_c248de68-2b20-4fd2-bcce-a5281d3e856d
+ref table LocalDateTable_fc878e4c-c2ad-420d-9ce1-68cfc5a37dd7
+ref table LocalDateTable_f7b83022-3117-444a-9915-7279960fb761
+ref table LocalDateTable_77be4fc8-7e37-484f-9348-9acf0e61440f
+ref table LocalDateTable_35d3e1b7-342e-411e-b0db-9c0bdcf127af
+ref table LocalDateTable_f4cb3d7f-fdf2-46e8-85ab-861e8765171e
+
+ref cultureInfo da-DK
+

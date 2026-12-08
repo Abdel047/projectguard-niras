@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "finance_02",
   "position": {
     "x": 16,
     "y": 76,
     "z": 2000,
-    "width": 400,
     "height": 72,
+    "width": 400,
     "tabOrder": 2000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimProject.project_type",
-              "nativeQueryRef": "project_type"
+              "nativeQueryRef": "project_type",
+              "active": true
             }
           ]
         }

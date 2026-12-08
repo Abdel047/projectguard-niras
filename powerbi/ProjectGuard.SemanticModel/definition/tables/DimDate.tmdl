@@ -1,0 +1,61 @@
+/// Datodimension genereret i Power Query.
+table DimDate
+	lineageTag: 96f36905-c2bb-428a-aa84-c02450cf1936
+
+	column Date
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: bf60e12d-7593-424d-9e59-1ec3faf31d31
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: ede1c7ee-a195-4b15-bdcc-b2805340a712
+			defaultHierarchy: LocalDateTable_5c4642a5-0637-42b3-8d3d-29cd670030c4.Datohierarki
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 6fba2ffb-ce3c-4e14-be40-8631ad684206
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column År
+		dataType: int64
+		formatString: 0
+		lineageTag: b344bb5f-18b0-49c8-80a3-f0cbe2524f92
+		summarizeBy: sum
+		sourceColumn: År
+
+		annotation SummarizationSetBy = Automatic
+
+	column Måned
+		dataType: string
+		lineageTag: 957110b9-f983-4785-acd6-b449c22ae533
+		summarizeBy: none
+		sourceColumn: Måned
+
+	column Kvartal
+		dataType: string
+		lineageTag: 422d1140-c264-447b-b3cf-8ba27c6371e1
+		summarizeBy: none
+		sourceColumn: Kvartal
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Start = #date(2024, 1, 1),
+				    Days = Duration.Days(#date(2027, 12, 31) - Start) + 1,
+				    Dates = Table.FromList(List.Dates(Start, Days, #duration(1, 0, 0, 0)), Splitter.SplitByNothing(), {"Date"}),
+				    Typed = Table.TransformColumnTypes(Dates, {{"Date", type date}}),
+				    Key = Table.AddColumn(Typed, "DateKey", each Date.Year([Date]) * 10000 + Date.Month([Date]) * 100 + Date.Day([Date]), Int64.Type),
+				    Year = Table.AddColumn(Key, "År", each Date.Year([Date]), Int64.Type),
+				    Month = Table.AddColumn(Year, "Måned", each Date.ToText([Date], "yyyy-MM"), type text),
+				    Quarter = Table.AddColumn(Month, "Kvartal", each Text.From(Date.Year([Date])) & "K" & Text.From(Date.QuarterOfYear([Date])), type text)
+				in
+				    Quarter
+

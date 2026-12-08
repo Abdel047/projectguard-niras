@@ -1,0 +1,158 @@
+/// Læsemodel: seneste snapshot og seneste vurdering pr. projekt.
+table ProjectCurrent
+	lineageTag: 82d06a56-b071-4898-91b1-3d98b31c7c62
+
+	measure 'Projekter med høj risiko' = CALCULATE(COUNTROWS(ProjectCurrent), ProjectCurrent[risk_level] = "HIGH")
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: 8153fb4d-506d-407b-b766-40840ee35704
+
+	measure 'Andel med høj risiko' = DIVIDE([Projekter med høj risiko], COUNTROWS(ProjectCurrent))
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: Mål
+		lineageTag: 25eb8d6e-a5eb-42a4-85e3-781fa3dc02dc
+
+	measure 'Antal projekter (aktuel)' = COUNTROWS(ProjectCurrent)
+		formatString: #,0
+		displayFolder: Mål
+		lineageTag: 00cea4b8-3198-4fe6-858f-b1ca4cdde1c8
+
+	column project_id
+		dataType: string
+		isHidden
+		lineageTag: 48300364-472b-4850-9930-4a9c8ce3eca4
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column project_number
+		dataType: string
+		lineageTag: 3e2b009c-02a0-4a7d-999b-7cab66bc8af6
+		summarizeBy: none
+		sourceColumn: project_number
+
+	column name
+		dataType: string
+		lineageTag: d1483d9c-b793-41ec-aeef-2a107b2a2f58
+		summarizeBy: none
+		sourceColumn: name
+
+	column project_type
+		dataType: string
+		lineageTag: 50b52256-b61f-4ce6-b4c2-1c88ce7d9004
+		summarizeBy: none
+		sourceColumn: project_type
+
+	column project_manager
+		dataType: string
+		lineageTag: 3aaaa42b-399d-4cc9-8f41-a673b0a13bab
+		summarizeBy: none
+		sourceColumn: project_manager
+
+	column status
+		dataType: string
+		lineageTag: 4115921a-6c51-4e18-aec2-8257340e3c5d
+		summarizeBy: none
+		sourceColumn: status
+
+	column working_budget
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: 712af680-2382-4711-9c8d-d7571e8f429f
+		summarizeBy: sum
+		sourceColumn: working_budget
+
+	column period_end
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: cdd5cf3c-1c7c-4be6-987f-c1cecc410385
+		summarizeBy: none
+		sourceColumn: period_end
+
+		variation Variation
+			isDefault
+			relationship: 0cd0521f-fd53-4433-8f2d-0363fdbff971
+			defaultHierarchy: LocalDateTable_77be4fc8-7e37-484f-9348-9acf0e61440f.Datohierarki
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column actual_cost
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: 87a6c186-a5cd-4c0e-8afc-0bca84bbeda2
+		summarizeBy: sum
+		sourceColumn: actual_cost
+
+	column estimate_at_completion
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: d0ea42fb-b8d9-4c53-87da-2790e0d3c917
+		summarizeBy: sum
+		sourceColumn: estimate_at_completion
+
+	column budget_variance
+		dataType: double
+		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
+		lineageTag: 66c92d5d-625d-4c48-95d0-4c73b77bbc7d
+		summarizeBy: sum
+		sourceColumn: budget_variance
+
+	column percent_complete
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7340e222-d3bf-4766-a0fd-3ad88d02bba1
+		summarizeBy: sum
+		sourceColumn: percent_complete
+
+	column cost_performance_index
+		dataType: double
+		formatString: 0.00
+		lineageTag: a8ec7b11-dd47-4c3e-af73-9411e14f79a5
+		summarizeBy: sum
+		sourceColumn: cost_performance_index
+
+	column probability
+		dataType: double
+		formatString: 0.00
+		lineageTag: 336418c4-63dc-467e-81a6-53d288d9c136
+		summarizeBy: sum
+		sourceColumn: probability
+
+	column risk_level
+		dataType: string
+		lineageTag: f0ad55c3-fe0e-4b43-988f-8bce5fc71ee2
+		summarizeBy: none
+		sourceColumn: risk_level
+
+	column baseline_flag
+		dataType: boolean
+		lineageTag: f8d74263-cc72-47e0-a805-23009490072c
+		summarizeBy: none
+		sourceColumn: baseline_flag
+
+	partition ProjectCurrent = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema="analytics", Item="v_project_current"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {
+				        {"project_id", type text},
+				        {"project_number", type text},
+				        {"name", type text},
+				        {"project_type", type text},
+				        {"project_manager", type text},
+				        {"status", type text},
+				        {"working_budget", type number},
+				        {"period_end", type date},
+				        {"actual_cost", type number},
+				        {"estimate_at_completion", type number},
+				        {"budget_variance", type number},
+				        {"percent_complete", type number},
+				        {"cost_performance_index", type number},
+				        {"probability", type number},
+				        {"risk_level", type text},
+				        {"baseline_flag", type logical}
+				    })
+				in
+				    Typed
+

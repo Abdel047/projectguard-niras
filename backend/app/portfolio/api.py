@@ -26,7 +26,8 @@ def overview(_: CurrentUser = Depends(READ)):
                    coalesce(sum(actual_cost), 0)              AS actual_cost,
                    coalesce(sum(estimate_at_completion), 0)   AS estimate_at_completion,
                    coalesce(sum(budget_variance), 0)          AS budget_variance,
-                   count(*) FILTER (WHERE risk_level = 'HIGH') AS high_risk_projects
+                   count(*) FILTER (WHERE risk_level = 'HIGH') AS high_risk_projects,
+                   coalesce(avg(probability), 0)              AS avg_current_probability
             FROM analytics.v_project_current WHERE status = 'ACTIVE'
         """)).mappings().one()
         alerts = s.execute(text(
