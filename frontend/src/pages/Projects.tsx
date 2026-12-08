@@ -33,7 +33,7 @@ function CreateProject({ onClose }: { onClose: () => void }) {
 
   return (
     <form onSubmit={submit} className="card mb-6 p-5">
-      <h2 className="mb-4 text-sm font-semibold">Opret projekt</h2>
+      <h2 className="section-title mb-4">Opret projekt</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {field("project_number", "Projektnummer", "text", { placeholder: "PG-27001", pattern: "[A-Za-z0-9\\-_.]+" })}
         {field("name", "Projektnavn")}
@@ -50,7 +50,7 @@ function CreateProject({ onClose }: { onClose: () => void }) {
         {field("planned_hours", "Planlagte timer", "number", { min: "1", step: "0.1" })}
         {field("contract_value", "Kontraktværdi (kr.)", "number", { min: "0", step: "0.01" })}
       </div>
-      {error && <p className="mt-4 rounded-md bg-red-50 p-2 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-4 notice border-lava-600 bg-lava-50 text-lava-800">{error}</p>}
       <div className="mt-5 flex gap-2">
         <button className="btn-primary" disabled={busy}>{busy ? "Gemmer…" : "Opret projekt"}</button>
         <button type="button" className="btn-secondary" onClick={onClose}>Annullér</button>
@@ -82,12 +82,12 @@ export default function ProjectsPage() {
         action={can("ADMIN", "CONTROLLER") && !creating && <button className="btn-primary" onClick={() => setCreating(true)}>+ Opret projekt</button>} />
       {creating && <CreateProject onClose={() => setCreating(false)} />}
 
-      <div className="card mb-4 flex flex-wrap gap-3 p-4">
-        <input className="input max-w-xs" placeholder="Søg på nummer, navn eller projektleder" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select className="input w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
+      <div className="filterbar">
+        <input aria-label="Søg i projekter" className="input max-w-xs" placeholder="Søg på nummer, navn eller projektleder" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <select aria-label="Filtrér på status" className="input w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">Alle statusser</option><option value="ACTIVE">Aktive</option><option value="COMPLETED">Afsluttede</option>
         </select>
-        <select className="input w-auto" value={type} onChange={(e) => setType(e.target.value)}>
+        <select aria-label="Filtrér på projekttype" className="input w-auto" value={type} onChange={(e) => setType(e.target.value)}>
           <option value="">Alle typer</option>
           {Object.entries(PROJECT_TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
@@ -97,27 +97,27 @@ export default function ProjectsPage() {
         {projects.loading && !projects.data ? <Loading /> : projects.error ? <div className="p-4"><ErrorBox message={projects.error} onRetry={projects.reload} /></div> :
           !projects.data?.length ? <Empty title="Ingen projekter matcher filtrene" text="Ret søgningen, eller opret et nyt projekt." /> : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200">
-              <thead className="bg-slate-50"><tr>
+            <table className="min-w-full">
+              <thead><tr>
                 <th className="th">Projekt</th><th className="th">Type</th><th className="th">Status</th>
                 <th className="th text-right">Budget</th><th className="th text-right">Fremdrift</th><th className="th text-right">Budgetforbrug</th>
                 <th className="th text-right">Afvigelse (EAC)</th><th className="th text-right">Risiko</th>
               </tr></thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-rock-200">
                 {projects.data.map((p) => {
                   const a = latest.get(p.id);
                   const burn = p.latest ? (p.latest.actual_cost / p.working_budget) * 100 : null;
                   return (
-                    <tr key={p.id} className="hover:bg-slate-50">
-                      <td className="td"><Link to={`/projects/${p.id}`} className="font-medium text-teal-800 hover:underline">{p.project_number}</Link>
-                        <div className="text-xs text-slate-500">{p.name} · {p.project_manager}</div></td>
-                      <td className="td text-slate-600">{PROJECT_TYPES[p.project_type] ?? p.project_type}</td>
+                    <tr key={p.id} className="hover:bg-spirit-50">
+                      <td className="td"><Link to={`/projects/${p.id}`} className="link">{p.project_number}</Link>
+                        <div className="text-xs text-rock-500">{p.name} · {p.project_manager}</div></td>
+                      <td className="td text-rock-500">{PROJECT_TYPES[p.project_type] ?? p.project_type}</td>
                       <td className="td"><StatusBadge status={p.status} /></td>
                       <td className="td text-right tabular-nums">{mio(p.working_budget)}</td>
                       <td className="td text-right tabular-nums">{p.latest ? pct(p.latest.percent_complete) : "–"}</td>
-                      <td className={`td text-right tabular-nums ${burn !== null && p.latest && burn > p.latest.percent_complete + 10 ? "text-red-700" : ""}`}>{burn !== null ? pct(burn) : "–"}</td>
-                      <td className={`td text-right tabular-nums ${p.latest && p.latest.budget_variance < 0 ? "text-red-700" : ""}`}>{p.latest ? mio(p.latest.budget_variance) : "–"}</td>
-                      <td className="td text-right">{a ? <span className="inline-flex items-center gap-2"><span className="tabular-nums text-slate-600">{prob(a.probability)}</span><RiskBadge level={a.risk_level} /></span> : <span className="text-slate-400">Ikke vurderet</span>}</td>
+                      <td className={`td text-right tabular-nums ${burn !== null && p.latest && burn > p.latest.percent_complete + 10 ? "text-lava-700" : ""}`}>{burn !== null ? pct(burn) : "–"}</td>
+                      <td className={`td text-right tabular-nums ${p.latest && p.latest.budget_variance < 0 ? "text-lava-700" : ""}`}>{p.latest ? mio(p.latest.budget_variance) : "–"}</td>
+                      <td className="td text-right">{a ? <span className="inline-flex items-center gap-2"><span className="tabular-nums text-rock-500">{prob(a.probability)}</span><RiskBadge level={a.risk_level} /></span> : <span className="text-rock-400">Ikke vurderet</span>}</td>
                     </tr>
                   );
                 })}

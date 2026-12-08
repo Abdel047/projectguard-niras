@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Overview } from "../api";
-import { Empty, ErrorBox, Kpi, Loading, PageHeader, RiskBadge, mio, pct, prob, useApi } from "../lib";
+import { Empty, ErrorBox, Kpi, Loading, PageHeader, RiskBadge, mio, pct, prob, useApi, CHART, RISK_HEX } from "../lib";
 
 export default function OverviewPage() {
   const { data, error, loading, reload } = useApi<Overview>("/api/portfolio/overview");
@@ -26,34 +26,34 @@ export default function OverviewPage() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="card p-5">
-          <h2 className="text-sm font-semibold">Risikoudvikling over tid</h2>
-          <p className="mb-4 text-xs text-slate-500">Antal vurderinger pr. risikoniveau pr. måned</p>
+          <h2 className="section-title">Risikoudvikling over tid</h2>
+          <p className="mb-4 text-xs text-rock-500">Antal vurderinger pr. risikoniveau pr. måned</p>
           {trend.length === 0 ? <Empty title="Ingen vurderinger endnu" /> : (
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={trend}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={CHART.grid} vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 11, fill: CHART.axis }} />
+                <YAxis tick={{ fontSize: 11, fill: CHART.axis }} allowDecimals={false} />
                 <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="low" name="Lav" stackId="a" fill="#10b981" />
-                <Bar dataKey="medium" name="Middel" stackId="a" fill="#f59e0b" />
-                <Bar dataKey="high" name="Høj" stackId="a" fill="#dc2626" />
+                <Legend wrapperStyle={{ fontSize: 12 }} itemSorter={null} />
+                <Bar isAnimationActive={false} dataKey="low" name="Lav" stackId="a" fill={RISK_HEX.LOW} />
+                <Bar isAnimationActive={false} dataKey="medium" name="Middel" stackId="a" fill={RISK_HEX.MEDIUM} />
+                <Bar isAnimationActive={false} dataKey="high" name="Høj" stackId="a" fill={RISK_HEX.HIGH} />
               </BarChart>
             </ResponsiveContainer>
           )}
         </section>
         <section className="card p-5">
-          <h2 className="text-sm font-semibold">Gennemsnitlig sandsynlighed for budgetoverskridelse</h2>
-          <p className="mb-4 text-xs text-slate-500">Alle vurderinger pr. måned</p>
+          <h2 className="section-title">Gennemsnitlig sandsynlighed for budgetoverskridelse</h2>
+          <p className="mb-4 text-xs text-rock-500">Alle vurderinger pr. måned</p>
           {trend.length === 0 ? <Empty title="Ingen vurderinger endnu" /> : (
             <ResponsiveContainer width="100%" height={240}>
               <LineChart data={trend}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} />
+                <CartesianGrid strokeDasharray="3 3" stroke={CHART.grid} vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 11, fill: CHART.axis }} />
+                <YAxis tick={{ fontSize: 11, fill: CHART.axis }} domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)} %`} />
                 <Tooltip formatter={(v) => prob(Number(v))} />
-                <Line type="monotone" dataKey="avg_probability" name="Gns. sandsynlighed" stroke="#0f766e" strokeWidth={2} dot={false} />
+                <Line isAnimationActive={false} type="monotone" dataKey="avg_probability" name="Gns. sandsynlighed" stroke={CHART.spirit} strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           )}
@@ -61,23 +61,23 @@ export default function OverviewPage() {
       </div>
 
       <section className="card mt-6 overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="text-sm font-semibold">Projekter med højest risiko</h2>
+        <div className="section-head">
+          <h2 className="section-title">Projekter med højest risiko</h2>
         </div>
         {data.top_risks.length === 0 ? <Empty title="Ingen vurderede projekter" /> : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200">
-              <thead className="bg-slate-50"><tr>
+            <table className="min-w-full">
+              <thead><tr>
                 <th className="th">Projekt</th><th className="th">Projektleder</th><th className="th text-right">Fremdrift</th>
                 <th className="th text-right">Budgetafvigelse</th><th className="th text-right">Sandsynlighed</th><th className="th">Niveau</th>
               </tr></thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-rock-200">
                 {data.top_risks.map((r) => (
-                  <tr key={r.project_id} className="hover:bg-slate-50">
-                    <td className="td"><Link className="font-medium text-teal-800 hover:underline" to={`/projects/${r.project_id}`}>{r.project_number}</Link> <span className="text-slate-600">{r.name}</span></td>
-                    <td className="td text-slate-600">{r.project_manager}</td>
+                  <tr key={r.project_id} className="hover:bg-spirit-50">
+                    <td className="td"><Link className="link" to={`/projects/${r.project_id}`}>{r.project_number}</Link> <span className="text-rock-500">{r.name}</span></td>
+                    <td className="td text-rock-500">{r.project_manager}</td>
                     <td className="td text-right tabular-nums">{pct(r.percent_complete)}</td>
-                    <td className={`td text-right tabular-nums ${r.budget_variance < 0 ? "text-red-700" : ""}`}>{mio(r.budget_variance)}</td>
+                    <td className={`td text-right tabular-nums ${r.budget_variance < 0 ? "text-lava-700" : ""}`}>{mio(r.budget_variance)}</td>
                     <td className="td text-right font-medium tabular-nums">{prob(r.probability)}</td>
                     <td className="td"><RiskBadge level={r.risk_level} /></td>
                   </tr>

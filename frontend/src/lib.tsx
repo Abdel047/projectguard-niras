@@ -38,39 +38,50 @@ export const FEATURE_LABELS: Record<string, string> = {
   cost_velocity: "Omkostningstakt (seneste periode)", log_budget: "Projektstørrelse",
 };
 
-const LEVEL_STYLE: Record<RiskLevel, string> = {
-  HIGH: "bg-red-50 text-red-700 ring-red-600/20",
-  MEDIUM: "bg-amber-50 text-amber-800 ring-amber-600/20",
-  LOW: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+// Rød og orange er reserveret til risiko og prioritet; arbejdsstatus vises i petrol/grå.
+// Statusmarkører: kantet mærke med farvet kvadrat. Farve bruges aldrig alene – teksten bærer betydningen.
+const LEVEL: Record<RiskLevel, [string, string, string]> = {
+  HIGH: ["Høj", "bg-lava-600", "text-lava-700"],
+  MEDIUM: ["Middel", "bg-sun-500", "text-sun-700"],
+  LOW: ["Lav", "bg-life-600", "text-life-700"],
 };
-const LEVEL_LABEL: Record<RiskLevel, string> = { HIGH: "Høj", MEDIUM: "Middel", LOW: "Lav" };
+export const RISK_HEX: Record<RiskLevel, string> = { HIGH: "#BA1223", MEDIUM: "#F68B1F", LOW: "#36706B" };
+export const CHART = { grid: "#D1D3D4", axis: "#58595B", ink: "#333132", spirit: "#004C64", accent: "#58C5C7", risk: "#BA1223" };
 
-export function Badge({ className, children }: { className: string; children: ReactNode }) {
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${className}`}>{children}</span>;
+export function Tag({ dot, text = "text-rock-700", children }: { dot: string; text?: string; children: ReactNode }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap ${text}`}>
+      <span aria-hidden className={`h-2.5 w-2.5 shrink-0 ${dot}`} />{children}
+    </span>
+  );
 }
-export const RiskBadge = ({ level }: { level: RiskLevel | null | undefined }) =>
-  level ? <Badge className={LEVEL_STYLE[level]}>{LEVEL_LABEL[level]}</Badge> : <span className="text-slate-400">–</span>;
+export const RiskBadge = ({ level }: { level: RiskLevel | null | undefined }) => {
+  if (!level) return <span className="text-rock-400">–</span>;
+  const [label, dot, text] = LEVEL[level];
+  return <Tag dot={dot} text={text}>{label}</Tag>;
+};
 
-const STATUS: Record<string, [string, string]> = {
-  OPEN: ["Åben", "bg-red-50 text-red-700 ring-red-600/20"],
-  IN_PROGRESS: ["I gang", "bg-sky-50 text-sky-700 ring-sky-600/20"],
-  CLOSED: ["Afsluttet", "bg-slate-100 text-slate-600 ring-slate-500/20"],
-  ACTIVE: ["Aktiv", "bg-teal-50 text-teal-700 ring-teal-600/20"],
-  COMPLETED: ["Afsluttet", "bg-slate-100 text-slate-600 ring-slate-500/20"],
-  CRITICAL: ["Kritisk", "bg-red-600 text-white ring-red-700"],
-  HIGH: ["Høj", "bg-orange-50 text-orange-700 ring-orange-600/20"],
+const STATUS: Record<string, [string, string, string?]> = {
+  OPEN: ["Åben", "bg-spirit-700"],
+  IN_PROGRESS: ["I gang", "bg-spirit-400"],
+  CLOSED: ["Afsluttet", "bg-rock-300"],
+  ACTIVE: ["Aktiv", "bg-spirit-400"],
+  COMPLETED: ["Afsluttet", "bg-rock-300"],
+  CRITICAL: ["Kritisk", "bg-lava-600", "text-lava-700"],
+  HIGH: ["Høj prioritet", "bg-sun-500", "text-sun-700"],
 };
 export const StatusBadge = ({ status }: { status: string }) => {
-  const [label, cls] = STATUS[status] ?? [status, "bg-slate-100 text-slate-600 ring-slate-500/20"];
-  return <Badge className={cls}>{label}</Badge>;
+  const [label, dot, text] = STATUS[status] ?? [status, "bg-rock-300"];
+  return <Tag dot={dot} text={text}>{label}</Tag>;
 };
 
-export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
+export function PageHeader({ title, subtitle, action, eyebrow }: { title: string; subtitle?: string; action?: ReactNode; eyebrow?: string }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-rock-200 pb-4">
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+        {eyebrow && <p className="mb-1 text-xs font-semibold text-rock-500">{eyebrow}</p>}
+        <h1 className="text-2xl font-bold text-rock-800">{title}</h1>
+        {subtitle && <p className="mt-1 max-w-3xl text-sm text-rock-500">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -78,29 +89,31 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
 }
 
 export const Loading = () => (
-  <div className="flex items-center gap-3 p-8 text-sm text-slate-500">
-    <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-teal-700" /> Henter data…
+  <div className="flex items-center gap-3 p-8 text-sm text-rock-500" role="status">
+    <span className="h-4 w-4 animate-spin rounded-full border-2 border-rock-200 border-t-spirit-700" /> Henter data…
   </div>
 );
 export const ErrorBox = ({ message, onRetry }: { message: string; onRetry?: () => void }) => (
-  <div className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-    {message} {onRetry && <button className="ml-2 font-medium underline" onClick={onRetry}>Prøv igen</button>}
+  <div className="notice border-lava-600 bg-lava-50 text-lava-800" role="alert">
+    {message} {onRetry && <button className="ml-2 font-semibold underline" onClick={onRetry}>Prøv igen</button>}
   </div>
 );
 export const Empty = ({ title, text }: { title: string; text?: string }) => (
   <div className="p-10 text-center">
-    <p className="text-sm font-medium text-slate-700">{title}</p>
-    {text && <p className="mt-1 text-sm text-slate-500">{text}</p>}
+    <p className="text-sm font-semibold text-rock-700">{title}</p>
+    {text && <p className="mt-1 text-sm text-rock-500">{text}</p>}
   </div>
 );
 
+// Kompakt nøgletal: etiket, værdi og evt. forklaring. Ingen ikoner eller farveflader.
 export function Kpi({ label, value, hint, tone = "default" }: { label: string; value: string; hint?: string; tone?: "default" | "bad" | "good" }) {
-  const color = tone === "bad" ? "text-red-700" : tone === "good" ? "text-emerald-700" : "text-slate-900";
+  const color = tone === "bad" ? "text-lava-700" : tone === "good" ? "text-life-700" : "text-rock-800";
+  const bar = tone === "bad" ? "border-t-lava-600" : tone === "good" ? "border-t-life-600" : "border-t-rock-800";
   return (
-    <div className="card p-4">
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className={`mt-1 text-2xl font-semibold tabular-nums ${color}`}>{value}</p>
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+    <div className={`border border-t-[3px] border-rock-200 bg-white px-4 py-3 ${bar}`}>
+      <p className="text-xs font-semibold text-rock-500">{label}</p>
+      <p className={`mt-1 text-xl font-bold tabular-nums ${color}`}>{value}</p>
+      {hint && <p className="mt-0.5 text-xs text-rock-500">{hint}</p>}
     </div>
   );
 }

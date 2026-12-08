@@ -32,27 +32,27 @@ function AlertDetail({ alert, project, onChanged }: { alert: Alert; project?: Pr
     <div className="card p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold">{project ? <Link className="text-teal-800 hover:underline" to={`/projects/${project.id}`}>{project.project_number} · {project.name}</Link> : "Projekt"}</h2>
-          <p className="mt-1 text-xs text-slate-500">Budgetoverskridelse · oprettet {dateTimeDk(alert.created_at)} · ansvarlig {alert.owner}</p>
+          <h2 className="text-base font-semibold">{project ? <Link className="link" to={`/projects/${project.id}`}>{project.project_number} · {project.name}</Link> : "Projekt"}</h2>
+          <p className="mt-1 text-xs text-rock-500">Budgetoverskridelse · oprettet {dateTimeDk(alert.created_at)} · ansvarlig {alert.owner}</p>
         </div>
         <div className="flex gap-2"><StatusBadge status={alert.priority} /><StatusBadge status={alert.status} /></div>
       </div>
       <p className="mt-4 text-sm">Seneste sandsynlighed for budgetoverskridelse: <span className="font-semibold">{prob(alert.latest_probability)}</span></p>
 
-      <h3 className="mt-6 text-xs font-semibold text-slate-500 uppercase">Korrigerende handlinger</h3>
-      {alert.actions.length === 0 ? <p className="mt-2 text-sm text-slate-500">Ingen handlinger registreret endnu.</p> : (
-        <ul className="mt-2 divide-y divide-slate-100 rounded-md border border-slate-200">
+      <h3 className="mt-6 text-xs font-semibold text-rock-500 uppercase">Korrigerende handlinger</h3>
+      {alert.actions.length === 0 ? <p className="mt-2 text-sm text-rock-500">Ingen handlinger registreret endnu.</p> : (
+        <ul className="mt-2 divide-y divide-rock-200 border border-rock-200">
           {alert.actions.map((a) => (
             <li key={a.id} className="p-3 text-sm">
               <p>{a.description}</p>
-              <p className="mt-1 text-xs text-slate-500">Ansvarlig: {a.responsible}{a.due_date && ` · frist ${dateDk(a.due_date)}`} · registreret af {a.registered_by} {dateTimeDk(a.registered_at)}</p>
+              <p className="mt-1 text-xs text-rock-500">Ansvarlig: {a.responsible}{a.due_date && ` · frist ${dateDk(a.due_date)}`} · registreret af {a.registered_by} {dateTimeDk(a.registered_at)}</p>
             </li>
           ))}
         </ul>
       )}
 
       {manage && (
-        <form onSubmit={addAction} className="mt-4 space-y-3 rounded-md bg-slate-50 p-4">
+        <form onSubmit={addAction} className="mt-4 space-y-3 border border-rock-200 bg-rock-50 p-4">
           <label className="label" htmlFor="desc">Ny handling</label>
           <textarea id="desc" className="input" rows={2} value={desc} onChange={(e) => setDesc(e.target.value)} required minLength={3} placeholder="Fx: Gennemgå ETC med fagansvarlige og forbered ændringsordre" />
           <div className="grid gap-3 sm:grid-cols-2">
@@ -69,11 +69,11 @@ function AlertDetail({ alert, project, onChanged }: { alert: Alert; project?: Pr
           <button className="btn-secondary" disabled={busy}>Afslut alarm</button>
         </form>
       )}
-      {error && <p className="mt-3 rounded-md bg-red-50 p-2 text-sm text-red-700">{error}</p>}
-      {alert.closure_note && <p className="mt-4 rounded-md bg-slate-100 p-3 text-sm">Afsluttet {alert.closed_at && dateTimeDk(alert.closed_at)}: {alert.closure_note}</p>}
+      {error && <p className="mt-3 notice border-lava-600 bg-lava-50 text-lava-800">{error}</p>}
+      {alert.closure_note && <p className="mt-4 notice border-rock-400 bg-rock-100">Afsluttet {alert.closed_at && dateTimeDk(alert.closed_at)}: {alert.closure_note}</p>}
 
-      <h3 className="mt-6 text-xs font-semibold text-slate-500 uppercase">Historik</h3>
-      <ol className="mt-2 space-y-1 text-xs text-slate-600">
+      <h3 className="mt-6 text-xs font-semibold text-rock-500 uppercase">Historik</h3>
+      <ol className="mt-2 space-y-1 text-xs text-rock-500">
         {alert.history.map((h, i) => <li key={i}>{dateTimeDk(h.changed_at)} · {h.from_status ?? "–"} → {h.to_status} · {h.changed_by}{h.note && ` · ${h.note}`}</li>)}
       </ol>
     </div>
@@ -94,25 +94,25 @@ export default function AlertsPage() {
       <PageHeader title="Risk Alerts" subtitle="Alarmer oprettes automatisk ved høj risiko. Højst én aktiv alarm pr. projekt og risikotype." />
       <div className="grid gap-6 lg:grid-cols-5">
         <div className="card overflow-hidden lg:col-span-2">
-          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-            <h2 className="text-sm font-semibold">Alarmer</h2>
-            <select className="input w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <div className="section-head px-4">
+            <h2 className="section-title">Alarmer</h2>
+            <select aria-label="Filtrér alarmer på status" className="input w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
               <option value="">Alle</option><option value="OPEN">Åbne</option><option value="IN_PROGRESS">I gang</option><option value="CLOSED">Afsluttede</option>
             </select>
           </div>
           {alerts.loading && !alerts.data ? <Loading /> : alerts.error ? <div className="p-4"><ErrorBox message={alerts.error} /></div> :
             !alerts.data?.length ? <Empty title="Ingen alarmer" text="Der er ingen alarmer med det valgte filter." /> : (
-            <ul className="max-h-[680px] divide-y divide-slate-100 overflow-auto">
+            <ul className="max-h-[680px] divide-y divide-rock-200 overflow-auto">
               {[...alerts.data].sort((a, b) => Number(b.priority === "CRITICAL") - Number(a.priority === "CRITICAL") || b.latest_probability - a.latest_probability).map((a) => {
                 const p = byId.get(a.project_id);
                 return (
                   <li key={a.id}>
-                    <button onClick={() => nav(`/risk-alerts/${a.id}`)} className={`w-full px-4 py-3 text-left hover:bg-slate-50 ${a.id === id ? "bg-teal-50/60" : ""}`}>
+                    <button onClick={() => nav(`/risk-alerts/${a.id}`)} className={`w-full px-4 py-3 text-left hover:bg-spirit-50 ${a.id === id ? "bg-spirit-50" : ""}`}>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-medium">{p?.project_number ?? "…"} <span className="font-normal text-slate-500">{p?.name}</span></span>
+                        <span className="text-sm font-medium">{p?.project_number ?? "…"} <span className="font-normal text-rock-500">{p?.name}</span></span>
                         <StatusBadge status={a.status} />
                       </div>
-                      <div className="mt-1 flex items-center gap-2 text-xs text-slate-500">
+                      <div className="mt-1 flex items-center gap-2 text-xs text-rock-500">
                         <StatusBadge status={a.priority} /> {prob(a.latest_probability)} · {a.owner} · {a.actions.length} handling(er)
                       </div>
                     </button>

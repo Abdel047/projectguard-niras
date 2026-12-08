@@ -1,16 +1,91 @@
 @import "tailwindcss";
 
+/*
+  ProjectGuard designsystem – NIRAS-inspireret (se docs/DESIGN_SYSTEM.md).
+  [N]   = aflæst i niras.dk's CSS-variabler 8/12-2026.
+  [afl] = afledt tone, beregnet af gruppen til tekst/baggrunde (kontrast kontrolleret, se dokumentet).
+  Tailwinds standardfarver er slået fra, så der ikke sniger sig generiske farver ind.
+*/
 @theme {
-  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+
+  /* Rock – neutral (NIRAS rock-1xx) */
+  --color-rock-50: #f5f5f5;   /* [afl] sidebaggrund */
+  --color-rock-100: #ececec;  /* [afl] tabelhoved, deaktiverede felter */
+  --color-rock-200: #d1d3d4;  /* [N] rock-122, linjer */
+  --color-rock-300: #b1b3b6;  /* [N] rock-133, feltkanter */
+  --color-rock-400: #808285;  /* [N] rock-144, kun ikke-bærende tekst */
+  --color-rock-500: #58595b;  /* [N] rock-155, sekundær tekst */
+  --color-rock-600: #4a494a;  /* [afl] */
+  --color-rock-700: #3e3c3d;  /* [afl] */
+  --color-rock-800: #333132;  /* [N] rock-166, brødtekst og topbar */
+  --color-rock-900: #262425;  /* [afl] */
+
+  /* Spirit – petrol (NIRAS spirit-3xx og blue) */
+  --color-spirit-50: #f1f9f8;  /* [afl] markeret række */
+  --color-spirit-100: #e3f3f1; /* [N] spirit-311 */
+  --color-spirit-200: #c9e9e6; /* [N] spirit-322 */
+  --color-spirit-300: #9cc6ca; /* [N] spirit-333 */
+  --color-spirit-400: #58c5c7; /* [N] blue: accent og fokusring, ikke tekst */
+  --color-spirit-500: #7195a6; /* [N] spirit-344 */
+  --color-spirit-600: #2d657d; /* [N] spirit-355 */
+  --color-spirit-700: #004c64; /* [N] spirit-366: primærknap og links */
+  --color-spirit-800: #003a4d; /* [afl] hover */
+  --color-spirit-900: #002b39; /* [afl] */
+
+  /* Lava – rød (NIRAS red / lava100): høj risiko og fejl */
+  --color-lava-50: #fbeced;   /* [afl] */
+  --color-lava-100: #f6d6d9;  /* [afl] */
+  --color-lava-200: #eab0b6;  /* [afl] */
+  --color-lava-600: #ba1223;  /* [N] */
+  --color-lava-700: #ba1223;  /* [N] tekst */
+  --color-lava-800: #8f0e1b;  /* [afl] */
+
+  /* Sun – orange (NIRAS orange #f68b1f): middel risiko */
+  --color-sun-50: #fef4e8;    /* [afl] */
+  --color-sun-100: #fde4c6;   /* [afl] */
+  --color-sun-500: #f68b1f;   /* [N] kun flader og markører, ikke tekst */
+  --color-sun-700: #9a5208;   /* [afl] tekst */
+  --color-sun-900: #5c3105;   /* [afl] */
+
+  /* Life – grøn (NIRAS life-2xx): lav risiko og bekræftelser */
+  --color-life-50: #ebefe4;   /* [N] life-211 */
+  --color-life-100: #dbe4b5;  /* [N] life-222 */
+  --color-life-500: #7ca37f;  /* [N] life-244 */
+  --color-life-600: #36706b;  /* [N] life-255 */
+  --color-life-700: #36706b;  /* [N] tekst */
+  --color-life-800: #1f4843;  /* [N] life-266 */
+
+  /* Samme fallback-stak som niras.dk. Soho Gothic Pro er en licenseret skrift og indlejres ikke. */
+  --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", Menlo, monospace;
+
+  /* Kantet formsprog som niras.dk (knapperne har border-radius 0) */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+}
+
+@layer base {
+  body { @apply bg-rock-50 text-rock-800; }
+  :focus-visible { outline: 2px solid var(--color-spirit-400); outline-offset: 2px; }
 }
 
 @layer components {
-  .card { @apply rounded-lg border border-slate-200 bg-white shadow-sm; }
-  .btn { @apply inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 bg-teal-700 text-white hover:bg-teal-800; }
-  .btn-secondary { @apply inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
-  .input { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 focus:outline-none; }
-  .label { @apply mb-1 block text-xs font-medium text-slate-600; }
-  .th { @apply px-4 py-2.5 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase; }
-  .td { @apply px-4 py-3 text-sm; }
+  .card { @apply border border-rock-200 bg-white; }
+  .section-head { @apply flex flex-wrap items-center justify-between gap-3 border-b border-rock-200 px-5 py-3; }
+  .section-title { @apply text-sm font-bold text-rock-800; }
+  .btn-primary { @apply inline-flex items-center gap-2 border border-spirit-700 bg-spirit-700 px-4 py-2 text-sm font-bold text-white hover:bg-spirit-800 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-secondary { @apply inline-flex items-center gap-2 border border-rock-800 bg-white px-4 py-2 text-sm font-bold text-rock-800 hover:bg-rock-100 disabled:cursor-not-allowed disabled:opacity-50; }
+  .input { @apply w-full border border-rock-300 bg-white px-3 py-2 text-sm text-rock-800 focus:border-spirit-700 focus:outline-none disabled:bg-rock-100 disabled:text-rock-500; }
+  .label { @apply mb-1 block text-xs font-semibold text-rock-500; }
+  .th { @apply border-b border-rock-300 bg-rock-100 px-4 py-2 text-left text-xs font-bold whitespace-nowrap text-rock-700; }
+  .td { @apply px-4 py-2.5 text-sm; }
+  .link { @apply font-semibold text-spirit-700 underline-offset-2 hover:underline; }
+  .filterbar { @apply mb-4 flex flex-wrap items-end gap-3 border border-rock-200 bg-white px-4 py-3; }
+  .notice { @apply border-l-4 px-4 py-3 text-sm; }
 }

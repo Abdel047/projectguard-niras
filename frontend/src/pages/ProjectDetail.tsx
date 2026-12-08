@@ -5,7 +5,7 @@ import { post, type Alert, type Assessment, type Project } from "../api";
 import { useAuth } from "../auth";
 import {
   Empty, ErrorBox, FEATURE_LABELS, Kpi, Loading, PageHeader, PROJECT_TYPES, RiskBadge, StatusBadge,
-  dateDk, mio, money, pct, prob, useApi,
+  dateDk, mio, money, pct, prob, useApi, CHART,
 } from "../lib";
 
 function SnapshotForm({ projectId, onSaved }: { projectId: string; onSaved: () => void }) {
@@ -29,8 +29,8 @@ function SnapshotForm({ projectId, onSaved }: { projectId: string; onSaved: () =
   );
   return (
     <form onSubmit={submit} className="card p-5">
-      <h2 className="text-sm font-semibold">Registrér økonomisk snapshot</h2>
-      <p className="mb-4 text-xs text-slate-500">Registreringen udløser automatisk en ny risikovurdering.</p>
+      <h2 className="section-title">Registrér økonomisk snapshot</h2>
+      <p className="mb-4 text-xs text-rock-500">Registreringen udløser automatisk en ny risikovurdering.</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {input("period_end", "Periodens udgang", "date")}
         {input("actual_cost", "Akkumuleret Actual Cost (kr.)", "number", { min: "0", step: "0.01" })}
@@ -38,7 +38,7 @@ function SnapshotForm({ projectId, onSaved }: { projectId: string; onSaved: () =
         {input("percent_complete", "Færdiggørelsesgrad (%)", "number", { min: "0", max: "100", step: "0.01" })}
         {input("actual_hours", "Akkumulerede timer", "number", { min: "0", step: "0.1" })}
       </div>
-      {error && <p className="mt-3 rounded-md bg-red-50 p-2 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-3 notice border-lava-600 bg-lava-50 text-lava-800">{error}</p>}
       <button className="btn-primary mt-4" disabled={busy}>{busy ? "Gemmer og vurderer…" : "Gem snapshot"}</button>
     </form>
   );
@@ -72,13 +72,13 @@ export default function ProjectDetailPage() {
 
   return (
     <>
-      <Link to="/projects" className="text-sm text-slate-500 hover:text-slate-800">← Projects</Link>
+      <Link to="/projects" className="text-sm text-rock-500 hover:text-rock-800">← Projects</Link>
       <PageHeader title={`${p.project_number} · ${p.name}`}
         subtitle={`${PROJECT_TYPES[p.project_type] ?? p.project_type} · ${p.project_manager} · ${dateDk(p.start_date)} – ${dateDk(p.planned_end_date)}`}
         action={<StatusBadge status={p.status} />} />
 
       {activeAlert && (
-        <div className="mb-6 flex items-center justify-between rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+        <div className="notice mb-6 flex flex-wrap items-center justify-between gap-2 border-lava-600 bg-lava-50 text-lava-800">
           <span>Aktiv risikoalarm ({activeAlert.priority === "CRITICAL" ? "kritisk" : "høj"} prioritet) – sandsynlighed {prob(activeAlert.latest_probability)}.</span>
           <Link to={`/risk-alerts/${activeAlert.id}`} className="font-medium underline">Gå til alarm</Link>
         </div>
@@ -94,36 +94,36 @@ export default function ProjectDetailPage() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <section className="card p-5 lg:col-span-2">
-          <h2 className="text-sm font-semibold">Budgetforbrug, fremdrift og risiko over tid</h2>
-          <p className="mb-4 text-xs text-slate-500">Når budgetforbruget løber fra fremdriften, stiger sandsynligheden for overskridelse.</p>
+          <h2 className="section-title">Budgetforbrug, fremdrift og risiko over tid</h2>
+          <p className="mb-4 text-xs text-rock-500">Når budgetforbruget løber fra fremdriften, stiger sandsynligheden for overskridelse.</p>
           {chart.length === 0 ? <Empty title="Ingen snapshots endnu" text="Registrér det første snapshot herunder." /> : (
             <ResponsiveContainer width="100%" height={260}>
               <LineChart data={chart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                <XAxis dataKey="period" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} domain={[0, 100]} unit="%" />
+                <CartesianGrid strokeDasharray="3 3" stroke={CHART.grid} vertical={false} />
+                <XAxis dataKey="period" tick={{ fontSize: 11, fill: CHART.axis }} />
+                <YAxis tick={{ fontSize: 11, fill: CHART.axis }} domain={[0, (max: number) => Math.max(100, Math.ceil(max / 10) * 10)]} tickFormatter={(v) => `${v} %`} />
                 <Tooltip formatter={(v) => `${v} %`} />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line dataKey="burn" name="Budgetforbrug" stroke="#334155" strokeWidth={2} dot={false} />
-                <Line dataKey="progress" name="Fremdrift" stroke="#0ea5e9" strokeWidth={2} dot={false} />
-                <Line dataKey="risk" name="ML-sandsynlighed" stroke="#dc2626" strokeWidth={2} strokeDasharray="5 3" dot={{ r: 2 }} />
+                <Legend wrapperStyle={{ fontSize: 12 }} itemSorter={null} />
+                <Line isAnimationActive={false} dataKey="burn" name="Budgetforbrug" stroke={CHART.ink} strokeWidth={2} dot={false} />
+                <Line isAnimationActive={false} dataKey="progress" name="Fremdrift" stroke="#2D657D" strokeWidth={2.5} dot={false} />
+                <Line isAnimationActive={false} dataKey="risk" name="ML-sandsynlighed" stroke={CHART.risk} strokeWidth={2} strokeDasharray="5 3" dot={{ r: 2 }} />
               </LineChart>
             </ResponsiveContainer>
           )}
         </section>
         <section className="card p-5">
-          <h2 className="text-sm font-semibold">Hvorfor denne vurdering?</h2>
-          <p className="mb-4 text-xs text-slate-500">Største bidrag til seneste score (procentpoint ift. et typisk projekt)</p>
+          <h2 className="section-title">Hvorfor denne vurdering?</h2>
+          <p className="mb-4 text-xs text-rock-500">Største bidrag til seneste score (procentpoint ift. et typisk projekt)</p>
           {!latestA ? <Empty title="Ingen vurdering" /> : (
             <ul className="space-y-3">
               {latestA.factors.map((f) => (
                 <li key={f.feature}>
-                  <div className="flex justify-between text-xs"><span className="text-slate-700">{FEATURE_LABELS[f.feature] ?? f.feature}</span>
-                    <span className={`tabular-nums font-medium ${f.contribution > 0 ? "text-red-700" : "text-emerald-700"}`}>{f.contribution > 0 ? "+" : ""}{f.contribution.toLocaleString("da-DK")} pp</span></div>
-                  <div className="mt-1 h-1.5 rounded bg-slate-100"><div className={`h-1.5 rounded ${f.contribution > 0 ? "bg-red-500" : "bg-emerald-500"}`} style={{ width: `${Math.min(100, Math.abs(f.contribution) * 2)}%` }} /></div>
+                  <div className="flex justify-between text-xs"><span className="text-rock-700">{FEATURE_LABELS[f.feature] ?? f.feature}</span>
+                    <span className={`tabular-nums font-medium ${f.contribution > 0 ? "text-lava-700" : "text-life-700"}`}>{f.contribution > 0 ? "+" : ""}{f.contribution.toLocaleString("da-DK")} pp</span></div>
+                  <div className="mt-1 h-1.5 bg-rock-100"><div className={`h-1.5 ${f.contribution > 0 ? "bg-lava-600" : "bg-life-600"}`} style={{ width: `${Math.min(100, Math.abs(f.contribution) * 2)}%` }} /></div>
                 </li>
               ))}
-              <li className="pt-2 text-xs text-slate-500">Traditionel EAC-regel: {latestA.baseline_flag ? "flager projektet" : "flager ikke projektet"}</li>
+              <li className="pt-2 text-xs text-rock-500">Traditionel EAC-regel: {latestA.baseline_flag ? "flager projektet" : "flager ikke projektet"}</li>
             </ul>
           )}
         </section>
@@ -132,15 +132,15 @@ export default function ProjectDetailPage() {
       {p.status === "ACTIVE" && can("ADMIN", "PROJECT_MANAGER", "CONTROLLER") && <div className="mt-6"><SnapshotForm projectId={p.id} onSaved={reloadAll} /></div>}
 
       <section className="card mt-6 overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-4"><h2 className="text-sm font-semibold">Historik: snapshots og vurderinger</h2></div>
+        <div className="section-head"><h2 className="section-title">Historik: snapshots og vurderinger</h2></div>
         {!p.snapshots?.length ? <Empty title="Ingen historik endnu" /> : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200">
-              <thead className="bg-slate-50"><tr>
+            <table className="min-w-full">
+              <thead><tr>
                 <th className="th">Periode</th><th className="th text-right">Actual Cost</th><th className="th text-right">ETC</th><th className="th text-right">EAC</th>
                 <th className="th text-right">Afvigelse</th><th className="th text-right">Fremdrift</th><th className="th text-right">CPI</th><th className="th text-right">Timer</th><th className="th">ML-risiko</th>
               </tr></thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-rock-200">
                 {[...p.snapshots].reverse().map((s) => {
                   const a = assessments.data?.find((x) => x.snapshot_id === s.id);
                   return (
@@ -149,7 +149,7 @@ export default function ProjectDetailPage() {
                       <td className="td text-right tabular-nums">{money(s.actual_cost)}</td>
                       <td className="td text-right tabular-nums">{money(s.estimate_to_complete)}</td>
                       <td className="td text-right tabular-nums">{money(s.estimate_at_completion)}</td>
-                      <td className={`td text-right tabular-nums ${s.budget_variance < 0 ? "text-red-700" : ""}`}>{money(s.budget_variance)}</td>
+                      <td className={`td text-right tabular-nums ${s.budget_variance < 0 ? "text-lava-700" : ""}`}>{money(s.budget_variance)}</td>
                       <td className="td text-right tabular-nums">{pct(s.percent_complete, 1)}</td>
                       <td className="td text-right tabular-nums">{s.cost_performance_index?.toLocaleString("da-DK") ?? "–"}</td>
                       <td className="td text-right tabular-nums">{s.actual_hours.toLocaleString("da-DK")}</td>
