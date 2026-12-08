@@ -22,7 +22,7 @@
                     "value": "Definitioner",
                     "textStyle": {
                       "fontSize": "15pt",
-                      "color": "#14324F",
+                      "color": "#333132",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "EAC = faktisk omkostning + estimat til færdiggørelse (ETC).",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -45,7 +45,7 @@
                     "value": "Budget − EAC < 0 betyder forventet overskridelse.",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -56,7 +56,7 @@
                     "value": "CPI = earned value / faktisk omkostning (< 1 = dyrere end planlagt).",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -67,7 +67,7 @@
                     "value": "Sandsynlighed = ML-modellens bud på, at slutomkostningen overstiger working budget med mere end 5 %.",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -75,10 +75,21 @@
               {
                 "textRuns": [
                   {
-                    "value": "EAC-regel = simpel baseline: rapporteret EAC over budget.",
+                    "value": "EAC-regel = simpel baseline: rapporteret EAC over budget × 1,05.",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Forventet bruttoavance % = (kontraktværdi − EAC) / kontraktværdi.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#333132"
                     }
                   }
                 ]

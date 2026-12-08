@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "external_02",
   "position": {
     "x": 16,
     "y": 80,
     "z": 2000,
-    "height": 624,
     "width": 840,
+    "height": 306,
     "tabOrder": 2000
   },
   "visual": {
@@ -28,27 +28,7 @@
               },
               "queryRef": "ExtByggeomkostningsindeks.Kvartalsstart",
               "nativeQueryRef": "Kvartalsstart",
-              "active": true,
               "displayName": "Kvartal"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ExtByggeomkostningsindeks"
-                    }
-                  },
-                  "Property": "Art"
-                }
-              },
-              "queryRef": "ExtByggeomkostningsindeks.Art",
-              "nativeQueryRef": "Art",
-              "displayName": "Art"
             }
           ]
         },
@@ -70,6 +50,25 @@
               "displayName": "Indeks"
             }
           ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExtByggeomkostningsindeks"
+                    }
+                  },
+                  "Property": "Art"
+                }
+              },
+              "queryRef": "ExtByggeomkostningsindeks.Art",
+              "nativeQueryRef": "Art",
+              "displayName": "Art"
+            }
+          ]
         }
       }
     },
@@ -82,7 +81,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14324F'"
+                      "Value": "'#333132'"
                     }
                   }
                 }
@@ -123,7 +122,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F6FB2'"
+                      "Value": "'#004C64'"
                     }
                   }
                 }
@@ -164,7 +163,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8A99A8'"
+                      "Value": "'#58C5C7'"
                     }
                   }
                 }
@@ -214,7 +213,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Byggeomkostningsindeks for boliger, 2020K1 → seneste kvartal (2021 = 100)'"
+                  "Value": "'Byggeomkostningsindeks for boliger, 2020K1 → seneste kvartal (BYG43, 2021 = 100)'"
                 }
               }
             },
@@ -230,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2A3A'"
+                      "Value": "'#333132'"
                     }
                   }
                 }

@@ -1,749 +1,9 @@
 {
-  "compatibilityLevel": 1606,
+  "name": "ProjectGuard",
+  "compatibilityLevel": 1600,
   "model": {
-    "annotations": [
-      {
-        "name": "PBI_TimeIntelligenceEnabled",
-        "value": "0"
-      },
-      {
-        "name": "PBI_QueryOrder",
-        "value": "[\"DimProject\",\"DimDate\",\"FactSnapshot\",\"FactAssessment\",\"FactAlert\",\"ProjectCurrent\",\"ExtByggeomkostningsindeks\",\"Server\",\"Database\"]"
-      },
-      {
-        "name": "PBI_ProTooling",
-        "value": "[\"DevMode\"]"
-      }
-    ],
     "culture": "da-DK",
-    "cultures": [
-      {
-        "name": "da-DK",
-        "linguisticMetadata": {
-          "content": {
-            "Entities": {
-              "dimdate.måned": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "DimDate",
-                    "ConceptualProperty": "Måned"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Måned": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "dimproject.name": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "DimProject",
-                    "ConceptualProperty": "name"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Navn": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "dimproject.project_number": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "DimProject",
-                    "ConceptualProperty": "project_number"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Projekt": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "extbyggeomkostningsindeks.art": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ExtByggeomkostningsindeks",
-                    "ConceptualProperty": "Art"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Art": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "extbyggeomkostningsindeks.byggeomkostningsindeks": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ExtByggeomkostningsindeks",
-                    "ConceptualProperty": "Byggeomkostningsindeks"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Indeks": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "extbyggeomkostningsindeks.kvartalsstart": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ExtByggeomkostningsindeks",
-                    "ConceptualProperty": "Kvartalsstart"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Kvartal": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factalert.action_count": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAlert",
-                    "ConceptualProperty": "action_count"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Handlinger": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factalert.antal_alarmer": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAlert",
-                    "ConceptualProperty": "Antal alarmer"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Alarmer": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factalert.created_at": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAlert",
-                    "ConceptualProperty": "created_at"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Oprettet": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factalert.days_open": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAlert",
-                    "ConceptualProperty": "days_open"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Dage åben": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factalert.owner": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAlert",
-                    "ConceptualProperty": "owner"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Ansvarlig": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factalert.priority": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAlert",
-                    "ConceptualProperty": "priority"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Prioritet": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factalert.status": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAlert",
-                    "ConceptualProperty": "status"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Status": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factassessment.antal_vurderinger": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAssessment",
-                    "ConceptualProperty": "Antal vurderinger"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Vurderinger": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factassessment.baseline_flag": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAssessment",
-                    "ConceptualProperty": "baseline_flag"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "EAC-regel advarer (Sand/Falsk)": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factassessment.gns__risikosandsynlighed": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAssessment",
-                    "ConceptualProperty": "Gns. risikosandsynlighed"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Gns. sandsynlighed": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factassessment.risk_level": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactAssessment",
-                    "ConceptualProperty": "risk_level"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Niveau": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  },
-                  {
-                    "ML-niveau": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "factsnapshot.faktisk_omkostning": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "FactSnapshot",
-                    "ConceptualProperty": "Faktisk omkostning"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Faktisk omkostning": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.antal_projekter_aktuel": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "Antal projekter (aktuel)"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Projekter": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.baseline_flag": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "baseline_flag"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "EAC-regel": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.budget_variance": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "budget_variance"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Budget − EAC": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.cost_performance_index": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "cost_performance_index"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "CPI": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.name": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "name"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Navn": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.percent_complete": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "percent_complete"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Fremdrift %": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.probability": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "probability"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Sandsynlighed": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.project_manager": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "project_manager"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Projektleder": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.project_number": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "project_number"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Projekt": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.project_type": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "project_type"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Projekttype": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              },
-              "projectcurrent.risk_level": {
-                "Definition": {
-                  "Binding": {
-                    "ConceptualEntity": "ProjectCurrent",
-                    "ConceptualProperty": "risk_level"
-                  }
-                },
-                "State": "Generated",
-                "Terms": [
-                  {
-                    "Risikoniveau": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  },
-                  {
-                    "Niveau": {
-                      "Source": {
-                        "Agent": "PowerBI.VisualColumnRename",
-                        "Type": "External"
-                      },
-                      "State": "Suggested",
-                      "Weight": 0.9
-                    }
-                  }
-                ]
-              }
-            },
-            "Language": "en-US",
-            "Version": "2.0.0"
-          },
-          "contentType": "json"
-        }
-      }
-    ],
-    "dataAccessOptions": {
-      "legacyRedirects": true,
-      "returnErrorValuesAsNull": true
-    },
     "defaultPowerBIDataSourceVersion": "powerBI_V3",
-    "expressions": [
-      {
-        "name": "Server",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Text"
-          }
-        ],
-        "description": "PostgreSQL-server (host:port). Lokalt: localhost:5432.",
-        "expression": "\"localhost:5432\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
-        "kind": "m",
-        "lineageTag": "0429c0c8-56c7-4022-86bc-6350db969aaf"
-      },
-      {
-        "name": "Database",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Text"
-          }
-        ],
-        "description": "Databasenavn.",
-        "expression": "\"projectguard\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
-        "kind": "m",
-        "lineageTag": "5eb08196-edda-4d3f-8ed9-ea5232be51f2"
-      }
-    ],
-    "relationships": [
-      {
-        "name": "e26a7437-ec5c-54c6-b31a-352421c3627d",
-        "fromColumn": "project_id",
-        "fromTable": "FactSnapshot",
-        "toColumn": "project_id",
-        "toTable": "DimProject"
-      },
-      {
-        "name": "319f3b1d-6ba1-5b78-afb9-ff3c382a8696",
-        "fromColumn": "project_id",
-        "fromTable": "FactAssessment",
-        "toColumn": "project_id",
-        "toTable": "DimProject"
-      },
-      {
-        "name": "6be9d568-b368-55fd-8fe8-65eb21e3c431",
-        "fromColumn": "project_id",
-        "fromTable": "FactAlert",
-        "toColumn": "project_id",
-        "toTable": "DimProject"
-      },
-      {
-        "name": "f76210b4-804a-5949-af62-42f1e02fb80e",
-        "fromColumn": "project_id",
-        "fromTable": "ProjectCurrent",
-        "toColumn": "project_id",
-        "toTable": "DimProject"
-      },
-      {
-        "name": "00579045-b59e-5296-9462-d9564477edae",
-        "fromColumn": "date_key",
-        "fromTable": "FactSnapshot",
-        "toColumn": "DateKey",
-        "toTable": "DimDate"
-      },
-      {
-        "name": "4eaef77b-ef18-5a43-9578-eebfd99d7d6d",
-        "fromColumn": "date_key",
-        "fromTable": "FactAssessment",
-        "toColumn": "DateKey",
-        "toTable": "DimDate"
-      },
-      {
-        "name": "59e104da-5ed9-5bd7-95eb-e3b821b31298",
-        "fromColumn": "date_key",
-        "fromTable": "FactAlert",
-        "toColumn": "DateKey",
-        "toTable": "DimDate"
-      }
-    ],
-    "sourceQueryCulture": "da-DK",
     "tables": [
       {
         "name": "DimProject",
@@ -751,118 +11,87 @@
           {
             "name": "project_id",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "86ea7b32-d287-4b92-a7f1-3f86b3104c27",
             "sourceColumn": "project_id",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "project_number",
             "dataType": "string",
-            "lineageTag": "bd6dc7fa-3d07-4910-825c-2e42cc816863",
             "sourceColumn": "project_number",
             "summarizeBy": "none"
           },
           {
             "name": "name",
             "dataType": "string",
-            "lineageTag": "95ec674a-4808-471f-99de-f74b92cd1492",
             "sourceColumn": "name",
             "summarizeBy": "none"
           },
           {
             "name": "project_type",
             "dataType": "string",
-            "lineageTag": "9d9e8b56-c7f2-40d9-b9f1-d25732110059",
             "sourceColumn": "project_type",
             "summarizeBy": "none"
           },
           {
             "name": "project_manager",
             "dataType": "string",
-            "lineageTag": "417b05c7-62f1-47b3-8a7a-da1c5e4118a4",
             "sourceColumn": "project_manager",
             "summarizeBy": "none"
           },
           {
             "name": "start_date",
             "dataType": "dateTime",
-            "formatString": "dd-mm-yyyy",
-            "lineageTag": "788e106c-a166-4a3a-9a64-0dd87347b340",
             "sourceColumn": "start_date",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "dd-mm-yyyy"
           },
           {
             "name": "planned_end_date",
             "dataType": "dateTime",
-            "formatString": "dd-mm-yyyy",
-            "lineageTag": "59be1a9d-e628-4a9e-94af-ab9d60eed38a",
             "sourceColumn": "planned_end_date",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "dd-mm-yyyy"
           },
           {
             "name": "status",
             "dataType": "string",
-            "lineageTag": "93783cc7-c7ea-4794-b913-8e74ccf489e2",
             "sourceColumn": "status",
             "summarizeBy": "none"
           },
           {
             "name": "currency",
             "dataType": "string",
-            "lineageTag": "3b0e6c76-7619-4581-9c8d-824f9aeaae32",
             "sourceColumn": "currency",
             "summarizeBy": "none"
           },
           {
             "name": "working_budget",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "e645bf36-f92e-4759-8794-49f53dfa86da",
             "sourceColumn": "working_budget",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "planned_hours",
             "dataType": "double",
-            "formatString": "#,0",
-            "lineageTag": "4841a876-e9f0-49c0-b45f-47a041142830",
             "sourceColumn": "planned_hours",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0"
           },
           {
             "name": "contract_value",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "b688c25a-b645-4d5d-b0d6-1121c28f16b8",
             "sourceColumn": "contract_value",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "planned_duration_days",
             "dataType": "int64",
-            "formatString": "#,0",
-            "lineageTag": "bd54f86e-e45a-481a-8d6d-60b66deb33ac",
             "sourceColumn": "planned_duration_days",
-            "summarizeBy": "sum"
-          }
-        ],
-        "description": "Projekter (Project Financial Management). Syntetiske demo-data.",
-        "lineageTag": "fec7c69a-96ee-4217-9fe9-28ebbc61967d",
-        "measures": [
-          {
-            "name": "Antal projekter",
-            "displayFolder": "Mål",
-            "expression": "COUNTROWS(DimProject)",
-            "formatString": "#,0",
-            "lineageTag": "d39a5d97-d01e-4325-ad9e-b44c1baab5ef"
-          },
-          {
-            "name": "Samlet working budget",
-            "displayFolder": "Mål",
-            "expression": "SUM(DimProject[working_budget])",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "354f2779-f9fa-4cd2-96e8-05167975663b"
+            "summarizeBy": "sum",
+            "formatString": "#,0"
           }
         ],
         "partitions": [
@@ -870,82 +99,86 @@
             "name": "DimProject",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(Server, Database),",
                 "    Data = Source{[Schema=\"analytics\", Item=\"v_dim_project\"]}[Data],",
                 "    Typed = Table.TransformColumnTypes(Data, {",
-                "        {\"project_id\", type text},",
-                "        {\"project_number\", type text},",
-                "        {\"name\", type text},",
-                "        {\"project_type\", type text},",
-                "        {\"project_manager\", type text},",
-                "        {\"start_date\", type date},",
-                "        {\"planned_end_date\", type date},",
-                "        {\"status\", type text},",
-                "        {\"currency\", type text},",
-                "        {\"working_budget\", type number},",
-                "        {\"planned_hours\", type number},",
-                "        {\"contract_value\", type number},",
-                "        {\"planned_duration_days\", Int64.Type}",
+                "        {\"project_id\", type text},\n        {\"project_number\", type text},\n        {\"name\", type text},\n        {\"project_type\", type text},\n        {\"project_manager\", type text},\n        {\"start_date\", type date},\n        {\"planned_end_date\", type date},\n        {\"status\", type text},\n        {\"currency\", type text},\n        {\"working_budget\", type number},\n        {\"planned_hours\", type number},\n        {\"contract_value\", type number},\n        {\"planned_duration_days\", Int64.Type}",
                 "    })",
                 "in",
                 "    Typed"
-              ],
-              "type": "m"
+              ]
             }
           }
-        ]
+        ],
+        "measures": [
+          {
+            "name": "Antal projekter",
+            "expression": "COUNTROWS(DimProject)",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Samlet working budget",
+            "expression": "SUM(DimProject[working_budget])",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Samlet working budget (mio. kr.)",
+            "expression": "DIVIDE([Samlet working budget], 1000000)",
+            "formatString": "0.0",
+            "displayFolder": "Mål"
+          }
+        ],
+        "description": "Projekter (Project Financial Management). Syntetiske demo-data."
       },
       {
         "name": "DimDate",
+        "description": "Datodimension genereret i Power Query.",
         "columns": [
           {
             "name": "Date",
             "dataType": "dateTime",
-            "formatString": "dd-mm-yyyy",
-            "lineageTag": "3edeb620-ae66-45da-978b-c24b9cba5b62",
             "sourceColumn": "Date",
+            "formatString": "dd-mm-yyyy",
             "summarizeBy": "none"
           },
           {
             "name": "DateKey",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "51cfe3aa-e280-453c-ac8b-aabfb0301ca1",
             "sourceColumn": "DateKey",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "År",
             "dataType": "int64",
-            "formatString": "0",
-            "lineageTag": "22f14492-e6c8-481c-a6e4-3c67cf2e5a10",
             "sourceColumn": "År",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0"
           },
           {
             "name": "Måned",
             "dataType": "string",
-            "lineageTag": "8a96b1ab-9ac0-403e-a7af-a45f47a631ab",
             "sourceColumn": "Måned",
             "summarizeBy": "none"
           },
           {
             "name": "Kvartal",
             "dataType": "string",
-            "lineageTag": "44c568aa-014f-4c3f-be6a-9d4b0c9b819a",
             "sourceColumn": "Kvartal",
             "summarizeBy": "none"
           }
         ],
-        "description": "Datodimension genereret i Power Query.",
-        "lineageTag": "9491a249-1980-4578-b288-a7a4075dc94a",
         "partitions": [
           {
             "name": "DimDate",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Start = #date(2024, 1, 1),",
@@ -958,8 +191,7 @@
                 "    Quarter = Table.AddColumn(Month, \"Kvartal\", each Text.From(Date.Year([Date])) & \"K\" & Text.From(Date.QuarterOfYear([Date])), type text)",
                 "in",
                 "    Quarter"
-              ],
-              "type": "m"
+              ]
             }
           }
         ]
@@ -970,151 +202,92 @@
           {
             "name": "snapshot_id",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "b655caa5-4ac0-48e7-b2c3-3b9dc13e0d4e",
             "sourceColumn": "snapshot_id",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "project_id",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "7a7e8c06-f563-4607-bd89-2932aaee1ca7",
             "sourceColumn": "project_id",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "period_end",
             "dataType": "dateTime",
-            "formatString": "dd-mm-yyyy",
-            "lineageTag": "92f70647-cd61-4bf1-b62f-faa6844846b3",
             "sourceColumn": "period_end",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "dd-mm-yyyy"
           },
           {
             "name": "date_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "42326e7a-da1e-4740-bbb7-1cee91b65354",
             "sourceColumn": "date_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "actual_cost",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "aecad7b9-fd88-458e-b717-b460d7ee905b",
             "sourceColumn": "actual_cost",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "estimate_to_complete",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "81ac5edb-6383-47c8-a76d-75054d30ca76",
             "sourceColumn": "estimate_to_complete",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "estimate_at_completion",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "e6ab0aba-4362-41d2-8795-3b290fc9a1f2",
             "sourceColumn": "estimate_at_completion",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "budget_variance",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "08464ef2-7779-409c-b1e9-3713ab87e02b",
             "sourceColumn": "budget_variance",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "percent_complete",
             "dataType": "double",
-            "formatString": "0.0",
-            "lineageTag": "ab62e041-1cc8-4176-bcfc-b7efd5369445",
             "sourceColumn": "percent_complete",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "0.0"
           },
           {
             "name": "actual_hours",
             "dataType": "double",
-            "formatString": "#,0",
-            "lineageTag": "2acfa581-f51c-4be2-a20e-1a8b823defcd",
             "sourceColumn": "actual_hours",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0"
           },
           {
             "name": "cost_performance_index",
             "dataType": "double",
-            "formatString": "0.00",
-            "lineageTag": "e17f7671-448d-47aa-824a-f2472065fe36",
             "sourceColumn": "cost_performance_index",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "0.00"
           },
           {
             "name": "earned_value",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "463d2d5b-181d-45a7-8d8c-61854e2b4dff",
             "sourceColumn": "earned_value",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "is_latest",
             "dataType": "boolean",
-            "lineageTag": "f1cf23fd-fe1d-4d1d-a87a-1b9d33f99592",
             "sourceColumn": "is_latest",
             "summarizeBy": "none"
-          }
-        ],
-        "description": "Økonomiske øjebliksbilleder. Budget hentes fra DimProject, så det ikke dobbelttælles.",
-        "lineageTag": "17eab42e-04cc-48cf-afd5-523728f0375c",
-        "measures": [
-          {
-            "name": "Seneste EAC",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE())",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "70c5c7ac-7531-4cb4-a92d-6017362b295f"
-          },
-          {
-            "name": "Forventet budgetafvigelse",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(SUM(FactSnapshot[budget_variance]), FactSnapshot[is_latest] = TRUE())",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "eaa69078-6bb0-40bc-807f-5b328e3d0f9f"
-          },
-          {
-            "name": "Gns. CPI (seneste)",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(AVERAGE(FactSnapshot[cost_performance_index]), FactSnapshot[is_latest] = TRUE())",
-            "formatString": "0.00",
-            "lineageTag": "0b8eb3be-d8a9-45d3-b2bd-5f41111f11bd"
-          },
-          {
-            "name": "Projekter med EAC over budget",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(DISTINCTCOUNT(FactSnapshot[project_id]), FactSnapshot[is_latest] = TRUE(), FactSnapshot[budget_variance] < 0)",
-            "formatString": "#,0",
-            "lineageTag": "f900fe23-f33d-4816-a556-94004672f5fb"
-          },
-          {
-            "name": "Faktisk omkostning",
-            "displayFolder": "Mål",
-            "expression": "SUM(FactSnapshot[actual_cost])",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "c07dfba6-4c7a-4223-9a59-c0c1f2487465"
-          },
-          {
-            "name": "Forventet budgetafvigelse (mio. kr.)",
-            "displayFolder": "Mål",
-            "expression": "DIVIDE([Forventet budgetafvigelse], 1000000)",
-            "formatString": "0.0",
-            "lineageTag": "88d88c4a-6747-46c4-a18b-3e2c2e714e02"
           }
         ],
         "partitions": [
@@ -1122,32 +295,119 @@
             "name": "FactSnapshot",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(Server, Database),",
                 "    Data = Source{[Schema=\"analytics\", Item=\"v_fact_financial_snapshot\"]}[Data],",
                 "    Typed = Table.TransformColumnTypes(Data, {",
-                "        {\"snapshot_id\", type text},",
-                "        {\"project_id\", type text},",
-                "        {\"period_end\", type date},",
-                "        {\"date_key\", Int64.Type},",
-                "        {\"actual_cost\", type number},",
-                "        {\"estimate_to_complete\", type number},",
-                "        {\"estimate_at_completion\", type number},",
-                "        {\"budget_variance\", type number},",
-                "        {\"percent_complete\", type number},",
-                "        {\"actual_hours\", type number},",
-                "        {\"cost_performance_index\", type number},",
-                "        {\"earned_value\", type number},",
-                "        {\"is_latest\", type logical}",
+                "        {\"snapshot_id\", type text},\n        {\"project_id\", type text},\n        {\"period_end\", type date},\n        {\"date_key\", Int64.Type},\n        {\"actual_cost\", type number},\n        {\"estimate_to_complete\", type number},\n        {\"estimate_at_completion\", type number},\n        {\"budget_variance\", type number},\n        {\"percent_complete\", type number},\n        {\"actual_hours\", type number},\n        {\"cost_performance_index\", type number},\n        {\"earned_value\", type number},\n        {\"is_latest\", type logical}",
                 "    })",
                 "in",
                 "    Typed"
-              ],
-              "type": "m"
+              ]
             }
           }
-        ]
+        ],
+        "measures": [
+          {
+            "name": "Seneste EAC",
+            "expression": "CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE())",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Forventet budgetafvigelse",
+            "expression": "CALCULATE(SUM(FactSnapshot[budget_variance]), FactSnapshot[is_latest] = TRUE())",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Forventet budgetafvigelse (mio. kr.)",
+            "expression": "DIVIDE([Forventet budgetafvigelse], 1000000)",
+            "formatString": "0.0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Gns. CPI (seneste)",
+            "expression": "CALCULATE(AVERAGE(FactSnapshot[cost_performance_index]), FactSnapshot[is_latest] = TRUE())",
+            "formatString": "0.00",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Projekter med EAC over budget",
+            "expression": "CALCULATE(DISTINCTCOUNT(FactSnapshot[project_id]), FactSnapshot[is_latest] = TRUE(), FactSnapshot[budget_variance] < 0)",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Faktisk omkostning",
+            "expression": "SUM(FactSnapshot[actual_cost])",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Actual Cost (seneste)",
+            "expression": "CALCULATE(SUM(FactSnapshot[actual_cost]), FactSnapshot[is_latest] = TRUE())",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Actual Cost (mio. kr.)",
+            "expression": "DIVIDE([Actual Cost (seneste)], 1000000)",
+            "formatString": "0.0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "ETC (seneste)",
+            "expression": "CALCULATE(SUM(FactSnapshot[estimate_to_complete]), FactSnapshot[is_latest] = TRUE())",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "ETC (mio. kr.)",
+            "expression": "DIVIDE([ETC (seneste)], 1000000)",
+            "formatString": "0.0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "EAC (mio. kr.)",
+            "expression": "DIVIDE([Seneste EAC], 1000000)",
+            "formatString": "0.0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Forventet overskridelse",
+            "expression": "CALCULATE(-SUM(FactSnapshot[budget_variance]), FactSnapshot[is_latest] = TRUE(), FactSnapshot[budget_variance] < 0)",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Forventet overskridelse (mio. kr.)",
+            "expression": "DIVIDE([Forventet overskridelse], 1000000)",
+            "formatString": "0.0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Kontraktværdi (projekter med EAC)",
+            "expression": "SUMX(DimProject, VAR e = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE()) RETURN IF(NOT ISBLANK(e) && DimProject[contract_value] > 0, DimProject[contract_value]))",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Forventet bruttoavance",
+            "expression": "SUMX(DimProject, VAR e = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE()) RETURN IF(NOT ISBLANK(e) && DimProject[contract_value] > 0, DimProject[contract_value] - e))",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Forventet bruttoavance %",
+            "expression": "DIVIDE([Forventet bruttoavance], [Kontraktværdi (projekter med EAC)])",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "displayFolder": "Mål"
+          }
+        ],
+        "description": "Økonomiske øjebliksbilleder. Budget hentes fra DimProject, så det ikke dobbelttælles."
       },
       {
         "name": "FactAssessment",
@@ -1155,124 +415,80 @@
           {
             "name": "assessment_id",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "2361a831-2af5-4547-a116-0a5761f588c8",
             "sourceColumn": "assessment_id",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "project_id",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "571aa709-efdd-427e-89ce-ba934d67237b",
             "sourceColumn": "project_id",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "snapshot_id",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "ab8ee1d2-dc09-4b13-94a6-2be61a084753",
             "sourceColumn": "snapshot_id",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "period_end",
             "dataType": "dateTime",
-            "formatString": "dd-mm-yyyy",
-            "lineageTag": "b3aa33bf-c4c3-4c73-ad0a-1b4700ce5ff0",
             "sourceColumn": "period_end",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "dd-mm-yyyy"
           },
           {
             "name": "date_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "2544b667-a777-4a63-84e0-159ba6dc9be0",
             "sourceColumn": "date_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "risk_type",
             "dataType": "string",
-            "lineageTag": "e365fe27-10ba-4c1b-9afa-a7a194a6ee10",
             "sourceColumn": "risk_type",
             "summarizeBy": "none"
           },
           {
             "name": "probability",
             "dataType": "double",
-            "formatString": "0.00",
-            "lineageTag": "a7fc9c1b-dccd-47a2-a48f-12c73d3ea736",
             "sourceColumn": "probability",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "0.00"
           },
           {
             "name": "risk_level",
             "dataType": "string",
-            "lineageTag": "357e56be-e020-45fb-b1f0-1d6a38eba7eb",
             "sourceColumn": "risk_level",
             "summarizeBy": "none"
           },
           {
             "name": "model_version",
             "dataType": "string",
-            "lineageTag": "b9edf9d0-3414-46f1-a96e-59bd8bd00fe5",
             "sourceColumn": "model_version",
             "summarizeBy": "none"
           },
           {
             "name": "baseline_flag",
             "dataType": "boolean",
-            "lineageTag": "916135ca-12dc-4647-bad9-6a0fc94c53a3",
             "sourceColumn": "baseline_flag",
             "summarizeBy": "none"
           },
           {
             "name": "ml_flag",
             "dataType": "boolean",
-            "lineageTag": "d0cda925-7269-4da8-8d2d-454777dbbdc2",
             "sourceColumn": "ml_flag",
             "summarizeBy": "none"
           },
           {
             "name": "assessed_at",
             "dataType": "dateTime",
-            "lineageTag": "9217ab20-deff-49db-bc9a-7b5005898d69",
             "sourceColumn": "assessed_at",
             "summarizeBy": "none"
-          }
-        ],
-        "description": "Risikovurderinger (Project Risk Assessment, core). ML-model på syntetiske data.",
-        "lineageTag": "84017a3b-6b27-4128-ba88-ad329f110f6c",
-        "measures": [
-          {
-            "name": "Antal vurderinger",
-            "displayFolder": "Mål",
-            "expression": "COUNTROWS(FactAssessment)",
-            "formatString": "#,0",
-            "lineageTag": "97a38927-1950-4ef5-b97f-fc66ee4a83fb"
-          },
-          {
-            "name": "Gns. risikosandsynlighed",
-            "displayFolder": "Mål",
-            "expression": "AVERAGE(FactAssessment[probability])",
-            "formatString": "0.0 %;-0.0 %;0.0 %",
-            "lineageTag": "c016b2ea-538f-449c-99f7-2edefa0ec288"
-          },
-          {
-            "name": "Vurderinger med høj risiko",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(COUNTROWS(FactAssessment), FactAssessment[risk_level] = \"HIGH\")",
-            "formatString": "#,0",
-            "lineageTag": "2c83c26b-c88b-4812-8663-db0d8ae385ba"
-          },
-          {
-            "name": "ML og EAC-regel uenige",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(COUNTROWS(FactAssessment), FILTER(FactAssessment, FactAssessment[ml_flag] <> FactAssessment[baseline_flag]))",
-            "formatString": "#,0",
-            "lineageTag": "38f6376c-c47f-4505-b236-2bee0fabf97c"
           }
         ],
         "partitions": [
@@ -1280,31 +496,47 @@
             "name": "FactAssessment",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(Server, Database),",
                 "    Data = Source{[Schema=\"analytics\", Item=\"v_fact_risk_assessment\"]}[Data],",
                 "    Typed = Table.TransformColumnTypes(Data, {",
-                "        {\"assessment_id\", type text},",
-                "        {\"project_id\", type text},",
-                "        {\"snapshot_id\", type text},",
-                "        {\"period_end\", type date},",
-                "        {\"date_key\", Int64.Type},",
-                "        {\"risk_type\", type text},",
-                "        {\"probability\", type number},",
-                "        {\"risk_level\", type text},",
-                "        {\"model_version\", type text},",
-                "        {\"baseline_flag\", type logical},",
-                "        {\"ml_flag\", type logical},",
-                "        {\"assessed_at\", type datetime}",
+                "        {\"assessment_id\", type text},\n        {\"project_id\", type text},\n        {\"snapshot_id\", type text},\n        {\"period_end\", type date},\n        {\"date_key\", Int64.Type},\n        {\"risk_type\", type text},\n        {\"probability\", type number},\n        {\"risk_level\", type text},\n        {\"model_version\", type text},\n        {\"baseline_flag\", type logical},\n        {\"ml_flag\", type logical},\n        {\"assessed_at\", type datetime}",
                 "    })",
                 "in",
                 "    Typed"
-              ],
-              "type": "m"
+              ]
             }
           }
-        ]
+        ],
+        "measures": [
+          {
+            "name": "Antal vurderinger",
+            "expression": "COUNTROWS(FactAssessment)",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Gns. risikosandsynlighed",
+            "expression": "AVERAGE(FactAssessment[probability])",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Vurderinger med høj risiko",
+            "expression": "CALCULATE(COUNTROWS(FactAssessment), FactAssessment[risk_level] = \"HIGH\")",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "ML og EAC-regel uenige",
+            "expression": "CALCULATE(COUNTROWS(FactAssessment), FILTER(FactAssessment, FactAssessment[ml_flag] <> FactAssessment[baseline_flag]))",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          }
+        ],
+        "description": "Risikovurderinger (Project Risk Assessment, core). ML-model på syntetiske data."
       },
       {
         "name": "FactAlert",
@@ -1312,130 +544,73 @@
           {
             "name": "alert_id",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "83af27af-eece-4434-8f54-b8adb7a5f7cb",
             "sourceColumn": "alert_id",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "project_id",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "ba63b2e7-b29d-4d5d-8a9c-b525b1745a62",
             "sourceColumn": "project_id",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "risk_type",
             "dataType": "string",
-            "lineageTag": "fe33b01d-882b-4239-a4a5-7fe68c555342",
             "sourceColumn": "risk_type",
             "summarizeBy": "none"
           },
           {
             "name": "priority",
             "dataType": "string",
-            "lineageTag": "97991a5d-c1ac-4760-ad49-142953b63f14",
             "sourceColumn": "priority",
             "summarizeBy": "none"
           },
           {
             "name": "status",
             "dataType": "string",
-            "lineageTag": "a6502149-64e5-4b85-9081-9c167fa9091e",
             "sourceColumn": "status",
             "summarizeBy": "none"
           },
           {
             "name": "owner",
             "dataType": "string",
-            "lineageTag": "2e67de46-6636-4e68-8e31-c6a9bbdb219a",
             "sourceColumn": "owner",
             "summarizeBy": "none"
           },
           {
             "name": "created_at",
             "dataType": "dateTime",
-            "lineageTag": "281e3f85-585d-49f3-bd59-5696cce184f1",
             "sourceColumn": "created_at",
             "summarizeBy": "none"
           },
           {
             "name": "closed_at",
             "dataType": "dateTime",
-            "lineageTag": "fcbed9d9-5829-4a9a-a7c5-8d018d7920ad",
             "sourceColumn": "closed_at",
             "summarizeBy": "none"
           },
           {
             "name": "date_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "92495b2a-3d11-4010-8e89-81f61a571af4",
             "sourceColumn": "date_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "days_open",
             "dataType": "double",
-            "formatString": "0.0",
-            "lineageTag": "803ba12c-ee15-49fe-867b-73ea44714b93",
             "sourceColumn": "days_open",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "0.0"
           },
           {
             "name": "action_count",
             "dataType": "int64",
-            "formatString": "#,0",
-            "lineageTag": "7a3cc116-9fc7-4b18-afcf-22e610d9b665",
             "sourceColumn": "action_count",
-            "summarizeBy": "sum"
-          }
-        ],
-        "description": "Risikoalarmer (Risk Action Management).",
-        "lineageTag": "136dacd5-19d3-4038-98fb-575637f03ae1",
-        "measures": [
-          {
-            "name": "Antal alarmer",
-            "displayFolder": "Mål",
-            "expression": "COUNTROWS(FactAlert)",
-            "formatString": "#,0",
-            "lineageTag": "4b3c832f-76c3-4898-ae67-e7ac89b8e3a1"
-          },
-          {
-            "name": "Åbne alarmer",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> \"CLOSED\")",
-            "formatString": "#,0",
-            "lineageTag": "b54bd874-ad09-4096-99e2-40c458ebd03c"
-          },
-          {
-            "name": "Kritiske åbne alarmer",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> \"CLOSED\", FactAlert[priority] = \"CRITICAL\")",
-            "formatString": "#,0",
-            "lineageTag": "1a6e80bf-5279-4478-a300-6081fefde953"
-          },
-          {
-            "name": "Alarmer uden handling",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> \"CLOSED\", FactAlert[action_count] = 0)",
-            "formatString": "#,0",
-            "lineageTag": "022f42ca-2e7c-4935-85f4-48d68e4d7b5e"
-          },
-          {
-            "name": "Gns. dage åben",
-            "displayFolder": "Mål",
-            "expression": "AVERAGE(FactAlert[days_open])",
-            "formatString": "0.0",
-            "lineageTag": "ff9bd9d5-5fa7-40e6-a983-ebfcf2e3eee4"
-          },
-          {
-            "name": "Handlinger pr. alarm",
-            "displayFolder": "Mål",
-            "expression": "DIVIDE(SUM(FactAlert[action_count]), COUNTROWS(FactAlert))",
-            "formatString": "0.0",
-            "lineageTag": "6ad4e547-8e87-48ff-ac29-35ab437f5652"
+            "summarizeBy": "sum",
+            "formatString": "#,0"
           }
         ],
         "partitions": [
@@ -1443,30 +618,59 @@
             "name": "FactAlert",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(Server, Database),",
                 "    Data = Source{[Schema=\"analytics\", Item=\"v_fact_risk_alert\"]}[Data],",
                 "    Typed = Table.TransformColumnTypes(Data, {",
-                "        {\"alert_id\", type text},",
-                "        {\"project_id\", type text},",
-                "        {\"risk_type\", type text},",
-                "        {\"priority\", type text},",
-                "        {\"status\", type text},",
-                "        {\"owner\", type text},",
-                "        {\"created_at\", type datetime},",
-                "        {\"closed_at\", type datetime},",
-                "        {\"date_key\", Int64.Type},",
-                "        {\"days_open\", type number},",
-                "        {\"action_count\", Int64.Type}",
+                "        {\"alert_id\", type text},\n        {\"project_id\", type text},\n        {\"risk_type\", type text},\n        {\"priority\", type text},\n        {\"status\", type text},\n        {\"owner\", type text},\n        {\"created_at\", type datetime},\n        {\"closed_at\", type datetime},\n        {\"date_key\", Int64.Type},\n        {\"days_open\", type number},\n        {\"action_count\", Int64.Type}",
                 "    })",
                 "in",
                 "    Typed"
-              ],
-              "type": "m"
+              ]
             }
           }
-        ]
+        ],
+        "measures": [
+          {
+            "name": "Antal alarmer",
+            "expression": "COUNTROWS(FactAlert)",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Åbne alarmer",
+            "expression": "CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> \"CLOSED\")",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Kritiske åbne alarmer",
+            "expression": "CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> \"CLOSED\", FactAlert[priority] = \"CRITICAL\")",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Alarmer uden handling",
+            "expression": "CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> \"CLOSED\", FactAlert[action_count] = 0)",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Gns. dage åben",
+            "expression": "AVERAGE(FactAlert[days_open])",
+            "formatString": "0.0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Handlinger pr. alarm",
+            "expression": "DIVIDE(SUM(FactAlert[action_count]), COUNTROWS(FactAlert))",
+            "formatString": "0.0",
+            "displayFolder": "Mål"
+          }
+        ],
+        "description": "Risikoalarmer (Risk Action Management)."
       },
       {
         "name": "ProjectCurrent",
@@ -1474,148 +678,107 @@
           {
             "name": "project_id",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "8868225c-0e89-4144-b8b8-098ba27013cf",
             "sourceColumn": "project_id",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "project_number",
             "dataType": "string",
-            "lineageTag": "7c5effdd-4d25-4e53-b443-f4473b7bdb90",
             "sourceColumn": "project_number",
             "summarizeBy": "none"
           },
           {
             "name": "name",
             "dataType": "string",
-            "lineageTag": "f88d8120-8dc7-47a0-9d06-ec35a4a79004",
             "sourceColumn": "name",
             "summarizeBy": "none"
           },
           {
             "name": "project_type",
             "dataType": "string",
-            "lineageTag": "5b5e7dd3-b4db-40c7-84d7-de99da92e919",
             "sourceColumn": "project_type",
             "summarizeBy": "none"
           },
           {
             "name": "project_manager",
             "dataType": "string",
-            "lineageTag": "42baebeb-3816-4c41-a52c-af55b6137339",
             "sourceColumn": "project_manager",
             "summarizeBy": "none"
           },
           {
             "name": "status",
             "dataType": "string",
-            "lineageTag": "ac0cc1bb-262e-470a-85d4-d893c0d6a48c",
             "sourceColumn": "status",
             "summarizeBy": "none"
           },
           {
             "name": "working_budget",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "3c2e19da-ecdc-488f-b740-6e59bd42cd82",
             "sourceColumn": "working_budget",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "period_end",
             "dataType": "dateTime",
-            "formatString": "dd-mm-yyyy",
-            "lineageTag": "78213c4a-25e8-4321-8fbd-07d06b248850",
             "sourceColumn": "period_end",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "dd-mm-yyyy"
           },
           {
             "name": "actual_cost",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "ea1505be-ea01-41d2-a3b5-dde4317dd12a",
             "sourceColumn": "actual_cost",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "estimate_at_completion",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "bf5dfb48-eada-4913-a047-e8cfc8821604",
             "sourceColumn": "estimate_at_completion",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "budget_variance",
             "dataType": "double",
-            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\"",
-            "lineageTag": "3c23c429-e5ef-4a57-8883-d50e59a6d61b",
             "sourceColumn": "budget_variance",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "#,0 \"kr.\";-#,0 \"kr.\";#,0 \"kr.\""
           },
           {
             "name": "percent_complete",
             "dataType": "double",
-            "formatString": "0.0",
-            "lineageTag": "95521df0-9733-4b5e-9522-f19d69e9a0ac",
             "sourceColumn": "percent_complete",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "0.0"
           },
           {
             "name": "cost_performance_index",
             "dataType": "double",
-            "formatString": "0.00",
-            "lineageTag": "2832d836-a16b-4332-a07e-fc091c74e3b7",
             "sourceColumn": "cost_performance_index",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "0.00"
           },
           {
             "name": "probability",
             "dataType": "double",
-            "formatString": "0.00",
-            "lineageTag": "9154a924-ba74-4c00-a173-0191602e5450",
             "sourceColumn": "probability",
-            "summarizeBy": "sum"
+            "summarizeBy": "sum",
+            "formatString": "0.00"
           },
           {
             "name": "risk_level",
             "dataType": "string",
-            "lineageTag": "db16a308-989a-4eff-b680-943d037e590e",
             "sourceColumn": "risk_level",
             "summarizeBy": "none"
           },
           {
             "name": "baseline_flag",
             "dataType": "boolean",
-            "lineageTag": "30e73b52-89eb-4747-83b7-962885c99b04",
             "sourceColumn": "baseline_flag",
             "summarizeBy": "none"
-          }
-        ],
-        "description": "Læsemodel: seneste snapshot og seneste vurdering pr. projekt.",
-        "lineageTag": "8db60c18-791b-4ac2-a36c-ea3c54e4e897",
-        "measures": [
-          {
-            "name": "Projekter med høj risiko",
-            "displayFolder": "Mål",
-            "expression": "CALCULATE(COUNTROWS(ProjectCurrent), ProjectCurrent[risk_level] = \"HIGH\")",
-            "formatString": "#,0",
-            "lineageTag": "b2aeeb71-4779-44a1-aaff-0bfb879c7e90"
-          },
-          {
-            "name": "Andel med høj risiko",
-            "displayFolder": "Mål",
-            "expression": "DIVIDE([Projekter med høj risiko], COUNTROWS(ProjectCurrent))",
-            "formatString": "0.0 %;-0.0 %;0.0 %",
-            "lineageTag": "945bed6f-cc5f-410d-9802-c7dcae1d1d46"
-          },
-          {
-            "name": "Antal projekter (aktuel)",
-            "displayFolder": "Mål",
-            "expression": "COUNTROWS(ProjectCurrent)",
-            "formatString": "#,0",
-            "lineageTag": "d84449ef-492e-4e14-b5b2-ded5cab006d2"
           }
         ],
         "partitions": [
@@ -1623,79 +786,79 @@
             "name": "ProjectCurrent",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(Server, Database),",
                 "    Data = Source{[Schema=\"analytics\", Item=\"v_project_current\"]}[Data],",
                 "    Typed = Table.TransformColumnTypes(Data, {",
-                "        {\"project_id\", type text},",
-                "        {\"project_number\", type text},",
-                "        {\"name\", type text},",
-                "        {\"project_type\", type text},",
-                "        {\"project_manager\", type text},",
-                "        {\"status\", type text},",
-                "        {\"working_budget\", type number},",
-                "        {\"period_end\", type date},",
-                "        {\"actual_cost\", type number},",
-                "        {\"estimate_at_completion\", type number},",
-                "        {\"budget_variance\", type number},",
-                "        {\"percent_complete\", type number},",
-                "        {\"cost_performance_index\", type number},",
-                "        {\"probability\", type number},",
-                "        {\"risk_level\", type text},",
-                "        {\"baseline_flag\", type logical}",
+                "        {\"project_id\", type text},\n        {\"project_number\", type text},\n        {\"name\", type text},\n        {\"project_type\", type text},\n        {\"project_manager\", type text},\n        {\"status\", type text},\n        {\"working_budget\", type number},\n        {\"period_end\", type date},\n        {\"actual_cost\", type number},\n        {\"estimate_at_completion\", type number},\n        {\"budget_variance\", type number},\n        {\"percent_complete\", type number},\n        {\"cost_performance_index\", type number},\n        {\"probability\", type number},\n        {\"risk_level\", type text},\n        {\"baseline_flag\", type logical}",
                 "    })",
                 "in",
                 "    Typed"
-              ],
-              "type": "m"
+              ]
             }
           }
-        ]
+        ],
+        "measures": [
+          {
+            "name": "Projekter med høj risiko",
+            "expression": "CALCULATE(COUNTROWS(ProjectCurrent), ProjectCurrent[risk_level] = \"HIGH\")",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Andel med høj risiko",
+            "expression": "DIVIDE([Projekter med høj risiko], COUNTROWS(ProjectCurrent))",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "displayFolder": "Mål"
+          },
+          {
+            "name": "Antal projekter (aktuel)",
+            "expression": "COUNTROWS(ProjectCurrent)",
+            "formatString": "#,0",
+            "displayFolder": "Mål"
+          }
+        ],
+        "description": "Læsemodel: seneste snapshot og seneste vurdering pr. projekt."
       },
       {
         "name": "ExtByggeomkostningsindeks",
+        "description": "Danmarks Statistik, BYG43: Byggeomkostningsindeks for boliger, i alt (2021=100), fra 2020K1. Ekstern kontekst.",
         "columns": [
           {
             "name": "Art",
             "dataType": "string",
-            "lineageTag": "762256b8-c04a-4300-9aa4-3e52c763c555",
             "sourceColumn": "Art",
             "summarizeBy": "none"
           },
           {
             "name": "Kvartal",
             "dataType": "string",
-            "lineageTag": "acd01441-5b59-46ca-827a-0c5ddbfbbf45",
             "sourceColumn": "Kvartal",
             "summarizeBy": "none"
           },
           {
             "name": "Indeks",
             "dataType": "double",
-            "formatString": "0.0",
-            "lineageTag": "cc762884-12e5-4167-be1c-67c0ffb47beb",
             "sourceColumn": "Indeks",
-            "summarizeBy": "average"
+            "summarizeBy": "average",
+            "formatString": "0.0"
           },
           {
             "name": "Kvartalsstart",
             "dataType": "dateTime",
-            "formatString": "yyyy-mm",
-            "lineageTag": "193f7fde-dfa8-4746-9637-de0941343cc1",
             "sourceColumn": "Kvartalsstart",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm"
           }
         ],
-        "description": "Danmarks Statistik, BYG43: Byggeomkostningsindeks for boliger, i alt (2021=100), fra 2020K1. Ekstern kontekst.",
-        "lineageTag": "95ddc640-1ecf-4a82-a6dc-2484f1b5a5a0",
         "measures": [
           {
             "name": "Byggeomkostningsindeks",
-            "displayFolder": "Mål",
             "expression": "AVERAGE(ExtByggeomkostningsindeks[Indeks])",
             "formatString": "0.0",
-            "lineageTag": "6fd27433-5509-46c8-9a5c-562084716f01"
+            "displayFolder": "Mål"
           }
         ],
         "partitions": [
@@ -1703,6 +866,7 @@
             "name": "ExtByggeomkostningsindeks",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Raw = Csv.Document(Web.Contents(\"https://api.statbank.dk/v1/data/BYG43/CSV\",",
@@ -1717,11 +881,174 @@
                 "    Recent = Table.SelectRows(WithStart, each [Kvartalsstart] >= #date(2020, 1, 1))",
                 "in",
                 "    Recent"
-              ],
-              "type": "m"
+              ]
             }
           }
         ]
+      },
+      {
+        "name": "ExtLoenindeks",
+        "description": "Danmarks Statistik, SBLON10P: Standardberegnet lønindeks for virksomheder og organisationer (DB25-brancher N, F og A-V), fra 2020K1. Ekstern kontekst – ikke NIRAS' lønudvikling.",
+        "columns": [
+          {
+            "name": "Branche",
+            "dataType": "string",
+            "sourceColumn": "Branche",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kvartal",
+            "dataType": "string",
+            "sourceColumn": "Kvartal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Indeks",
+            "dataType": "double",
+            "sourceColumn": "Indeks",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Kvartalsstart",
+            "dataType": "dateTime",
+            "sourceColumn": "Kvartalsstart",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Lønindeks",
+            "expression": "AVERAGE(ExtLoenindeks[Indeks])",
+            "formatString": "0.0",
+            "displayFolder": "Mål"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ExtLoenindeks",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Csv.Document(Web.Contents(\"https://api.statbank.dk/v1/data/SBLON10P/CSV\",",
+                "        [Query = [lang = \"da\", BRANCHE1020 = \"N,F,A-V\", VARIA1 = \"100\", Tid = \"*\"]]),",
+                "        [Delimiter = \";\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),",
+                "    Selected = Table.SelectColumns(Headers, {\"BRANCHE1020\", \"TID\", \"INDHOLD\"}),",
+                "    Renamed = Table.RenameColumns(Selected, {{\"BRANCHE1020\", \"Branche\"}, {\"TID\", \"Kvartal\"}, {\"INDHOLD\", \"Indeks\"}}),",
+                "    Valid = Table.SelectRows(Renamed, each [Indeks] <> \"..\"),",
+                "    Numbers = Table.TransformColumns(Valid, {{\"Indeks\", each Number.FromText(_, \"da-DK\"), type number}}),",
+                "    WithStart = Table.AddColumn(Numbers, \"Kvartalsstart\", each #date(Number.FromText(Text.Start([Kvartal], 4)),",
+                "        (Number.FromText(Text.End([Kvartal], 1)) - 1) * 3 + 1, 1), type date),",
+                "    Recent = Table.SelectRows(WithStart, each [Kvartalsstart] >= #date(2020, 1, 1))",
+                "in",
+                "    Recent"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e26a7437-ec5c-54c6-b31a-352421c3627d",
+        "fromTable": "FactSnapshot",
+        "fromColumn": "project_id",
+        "fromCardinality": "many",
+        "toTable": "DimProject",
+        "toColumn": "project_id",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "319f3b1d-6ba1-5b78-afb9-ff3c382a8696",
+        "fromTable": "FactAssessment",
+        "fromColumn": "project_id",
+        "fromCardinality": "many",
+        "toTable": "DimProject",
+        "toColumn": "project_id",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "6be9d568-b368-55fd-8fe8-65eb21e3c431",
+        "fromTable": "FactAlert",
+        "fromColumn": "project_id",
+        "fromCardinality": "many",
+        "toTable": "DimProject",
+        "toColumn": "project_id",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "f76210b4-804a-5949-af62-42f1e02fb80e",
+        "fromTable": "ProjectCurrent",
+        "fromColumn": "project_id",
+        "fromCardinality": "many",
+        "toTable": "DimProject",
+        "toColumn": "project_id",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "00579045-b59e-5296-9462-d9564477edae",
+        "fromTable": "FactSnapshot",
+        "fromColumn": "date_key",
+        "fromCardinality": "many",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "4eaef77b-ef18-5a43-9578-eebfd99d7d6d",
+        "fromTable": "FactAssessment",
+        "fromColumn": "date_key",
+        "fromCardinality": "many",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "59e104da-5ed9-5bd7-95eb-e3b821b31298",
+        "fromTable": "FactAlert",
+        "fromColumn": "date_key",
+        "fromCardinality": "many",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "Server",
+        "kind": "m",
+        "expression": "\"localhost:5432\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "description": "PostgreSQL-server (host:port). Lokalt: localhost:5432."
+      },
+      {
+        "name": "Database",
+        "kind": "m",
+        "expression": "\"projectguard\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "description": "Databasenavn."
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_TimeIntelligenceEnabled",
+        "value": "0"
       }
     ]
   }

@@ -34,7 +34,7 @@
                     "value": "ProjectGuard · eksamensprojekt PBA Økonomi og IT, EK 2026 · data fra MVP'ens analytics-views",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#BFD0E0"
+                      "color": "#D1D3D4"
                     }
                   }
                 ]
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14324F'"
+                      "Value": "'#333132'"
                     }
                   }
                 }

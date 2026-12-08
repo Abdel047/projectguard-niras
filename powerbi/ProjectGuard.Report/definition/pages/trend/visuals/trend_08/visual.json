@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "trend_08",
   "position": {
     "x": 648,
     "y": 438,
     "z": 8000,
-    "height": 266,
     "width": 616,
+    "height": 266,
     "tabOrder": 8000
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "DimDate.Måned",
               "nativeQueryRef": "Måned",
-              "active": true,
               "displayName": "Måned"
             }
           ]
@@ -84,7 +83,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2A3A'"
+                      "Value": "'#333132'"
                     }
                   }
                 }

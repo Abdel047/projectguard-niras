@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ekstern kontekst  ·  Byggeomkostninger (Danmarks Statistik, BYG43)",
+                    "value": "Ekstern kontekst  ·  byggeomkostninger og løn (Danmarks Statistik)",
                     "textStyle": {
                       "fontSize": "17pt",
                       "color": "#FFFFFF",
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Kilde: Danmarks Statistik, Statistikbanken tabel BYG43, Byggeomkostningsindeks for boliger, i alt, 2021 = 100  ·  hentes live via Statistikbankens API",
+                    "value": "Kilder: Statistikbanken BYG43 (byggeomkostningsindeks for boliger, 2021 = 100) og SBLON10P (standardberegnet lønindeks, virksomheder og organisationer, DB25)  ·  hentes live via Statistikbankens API",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#BFD0E0"
+                      "color": "#D1D3D4"
                     }
                   }
                 ]
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14324F'"
+                      "Value": "'#333132'"
                     }
                   }
                 }

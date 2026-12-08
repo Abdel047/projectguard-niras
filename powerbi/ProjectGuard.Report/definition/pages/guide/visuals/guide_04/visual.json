@@ -22,7 +22,7 @@
                     "value": "Datagrundlag og begrænsninger",
                     "textStyle": {
                       "fontSize": "15pt",
-                      "color": "#14324F",
+                      "color": "#333132",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Kilde: PostgreSQL-schemaet analytics (views) i ProjectGuard, læst med en read-only rolle (powerbi_reader).",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -45,7 +45,7 @@
                     "value": "Alle projekter, snapshots, vurderinger og alarmer er syntetiske demo-data. Tallene siger intet om NIRAS' faktiske projekter.",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -56,7 +56,7 @@
                     "value": "ML-modellen (random forest, budget-overrun-1.0.0) er trænet på syntetiske data og skal gentrænes på historiske data, før den bruges.",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -67,7 +67,7 @@
                     "value": "Opdatering: Start ProjectGuard (docker compose up), tryk Opdater. Server/database ændres under Transformér data > Rediger parametre.",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]

@@ -22,7 +22,7 @@
                     "value": "Hvem bruger rapporten – og til hvad?",
                     "textStyle": {
                       "fontSize": "15pt",
-                      "color": "#14324F",
+                      "color": "#333132",
                       "fontWeight": "bold"
                     }
                   }
@@ -31,10 +31,21 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sektorledelse/direktion: Hvor i porteføljen er risikoen størst, og hvordan udvikler den sig? (side 1–2)",
+                    "value": "Sektorledelse/direktion: Hvor i porteføljen er risikoen størst, og hvordan udvikler den sig? (side 1 og 3)",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Økonomifunktion: Budget, Actual Cost, ETC, EAC og forventet bruttoavance pr. projekt (side 2)",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -45,7 +56,7 @@
                     "value": "Controller: Hvilke projekter skal gennemgås ved næste projektreview? (side 1)",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -53,10 +64,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Risk Steering Committee: Bliver alarmer fulgt op med handlinger og lukket? (side 3)",
+                    "value": "Risk Steering Committee: Bliver alarmer fulgt op med handlinger og lukket? (side 4)",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]
@@ -64,10 +75,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Alle: ekstern omkostningsudvikling som kontekst (side 4).",
+                    "value": "Alle: ekstern omkostnings- og lønudvikling som kontekst (side 5).",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1B2A3A"
+                      "color": "#333132"
                     }
                   }
                 ]

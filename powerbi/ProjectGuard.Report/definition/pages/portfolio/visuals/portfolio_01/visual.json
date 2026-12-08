@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ProjectGuard  ·  Porteføljeoverblik",
+                    "value": "ProjectGuard – Portfolio Risk Analytics  ·  Porteføljeoverblik",
                     "textStyle": {
                       "fontSize": "17pt",
                       "color": "#FFFFFF",
@@ -34,7 +34,7 @@
                     "value": "SYNTETISKE demo-data fra ProjectGuard-MVP'en – ikke NIRAS-data  ·  risiko = modellens sandsynlighed for omkostning > working budget × 1,05  ·  HIGH ≥ 0,70, MEDIUM ≥ 0,40",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#BFD0E0"
+                      "color": "#D1D3D4"
                     }
                   }
                 ]
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14324F'"
+                      "Value": "'#333132'"
                     }
                   }
                 }

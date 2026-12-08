@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "trend_07",
   "position": {
     "x": 16,
     "y": 438,
     "z": 7000,
-    "height": 266,
     "width": 616,
+    "height": 266,
     "tabOrder": 7000
   },
   "visual": {
@@ -28,27 +28,7 @@
               },
               "queryRef": "FactAssessment.baseline_flag",
               "nativeQueryRef": "baseline_flag",
-              "active": true,
               "displayName": "EAC-regel advarer (Sand/Falsk)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactAssessment"
-                    }
-                  },
-                  "Property": "risk_level"
-                }
-              },
-              "queryRef": "FactAssessment.risk_level",
-              "nativeQueryRef": "risk_level",
-              "displayName": "ML-niveau"
             }
           ]
         },
@@ -70,6 +50,25 @@
               "displayName": "Vurderinger"
             }
           ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAssessment"
+                    }
+                  },
+                  "Property": "risk_level"
+                }
+              },
+              "queryRef": "FactAssessment.risk_level",
+              "nativeQueryRef": "risk_level",
+              "displayName": "ML-niveau"
+            }
+          ]
         }
       }
     },
@@ -82,7 +81,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C8553D'"
+                      "Value": "'#BA1223'"
                     }
                   }
                 }
@@ -123,7 +122,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3A72F'"
+                      "Value": "'#F68B1F'"
                     }
                   }
                 }
@@ -164,7 +163,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4C9F70'"
+                      "Value": "'#36706B'"
                     }
                   }
                 }
@@ -214,7 +213,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2A3A'"
+                      "Value": "'#333132'"
                     }
                   }
                 }
@@ -254,7 +253,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2A3A'"
+                      "Value": "'#333132'"
                     }
                   }
                 }

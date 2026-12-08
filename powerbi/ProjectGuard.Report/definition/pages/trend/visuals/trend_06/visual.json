@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "trend_06",
   "position": {
     "x": 648,
     "y": 156,
     "z": 6000,
-    "height": 270,
     "width": 616,
+    "height": 270,
     "tabOrder": 6000
   },
   "visual": {
@@ -28,27 +28,7 @@
               },
               "queryRef": "DimDate.Måned",
               "nativeQueryRef": "Måned",
-              "active": true,
               "displayName": "Måned"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactAssessment"
-                    }
-                  },
-                  "Property": "risk_level"
-                }
-              },
-              "queryRef": "FactAssessment.risk_level",
-              "nativeQueryRef": "risk_level",
-              "displayName": "Niveau"
             }
           ]
         },
@@ -70,6 +50,25 @@
               "displayName": "Vurderinger"
             }
           ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAssessment"
+                    }
+                  },
+                  "Property": "risk_level"
+                }
+              },
+              "queryRef": "FactAssessment.risk_level",
+              "nativeQueryRef": "risk_level",
+              "displayName": "Niveau"
+            }
+          ]
         }
       }
     },
@@ -82,7 +81,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C8553D'"
+                      "Value": "'#BA1223'"
                     }
                   }
                 }
@@ -123,7 +122,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3A72F'"
+                      "Value": "'#F68B1F'"
                     }
                   }
                 }
@@ -164,7 +163,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4C9F70'"
+                      "Value": "'#36706B'"
                     }
                   }
                 }
@@ -230,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2A3A'"
+                      "Value": "'#333132'"
                     }
                   }
                 }

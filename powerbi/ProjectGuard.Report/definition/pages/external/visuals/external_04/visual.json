@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "external_04",
+  "position": {
+    "x": 872,
+    "y": 80,
+    "z": 4000,
+    "width": 392,
+    "height": 624,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Hvorfor ekstern data?",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#333132",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Byggeri er NIRAS' største sektor (22,5 % af omsætningen, AR 2025 s. 5). Stigende material- og arbejdsomkostninger presser især fastprisprojekter, som NIRAS selv nævner som nøglerisiko (AR 2024 s. 31). Løn er rådgivningsprojekternes største omkostning, så lønindekset for branchen \"Rådgivning, forskning og udvikling\" viser presset på timeprisen.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#333132"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Brug i beslutninger",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#333132",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Controllere og sektorledelse kan se, om porteføljens risikobillede falder sammen med perioder med stærk omkostnings- eller lønstigning, og bruge det ved prissætning af fastprisopgaver og genforhandling af rammeaftaler.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#333132"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Begrænsning",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#333132",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Indeksene er brancheniveau, ikke NIRAS' egne omkostninger eller løn. De indgår ikke som features i ML-modellen, fordi de syntetiske projektdata ikke er knyttet til faktiske kalenderperioder. En sammenhæng med projektrisiko er en hypotese til en pilot med historiske data.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#333132"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

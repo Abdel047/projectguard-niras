@@ -6,7 +6,10 @@ Kør:  python powerbi/build_powerbi.py      (fra repo-roden; kun standardbibliot
 Datakilder:
 - PostgreSQL-schemaet `analytics` (read-only views, ADR-0007) via parametrene Server og Database.
   Log ind med en bruger i rollen powerbi_reader (se docs/DEPLOYMENT.md) – aldrig med app-brugeren.
-- Danmarks Statistik, tabel BYG43 (Byggeomkostningsindeks for boliger) via Statistikbankens åbne API.
+- Danmarks Statistik via Statistikbankens åbne API: BYG43 (byggeomkostningsindeks for boliger) og
+  SBLON10P (standardberegnet lønindeks, virksomheder og organisationer, DB25).
+Farver og tema følger docs/DESIGN_SYSTEM.md (NIRAS-inspireret, uden logo). Temaet gemmes også som
+powerbi/ProjectGuard_NIRAS_theme.json, så det kan genbruges i andre rapporter.
 Alle projektdata er SYNTETISKE demo-data fra MVP'en.
 """
 import json
@@ -27,22 +30,27 @@ PAGE_SCHEMA = f"{SCHEMA}/page/1.0.0/schema.json"
 PAGES_SCHEMA = f"{SCHEMA}/pagesMetadata/1.0.0/schema.json"
 REPORT_SCHEMA = f"{SCHEMA}/report/1.0.0/schema.json"
 
-NAVY = "#14324F"
-INK = "#1B2A3A"
-MUTED = "#5B6B7C"
-HEADER_SUB = "#BFD0E0"
-PAGE_BG = "#EEF2F6"
-CARD_BORDER = "#DCE3EA"
-HIGH = "#C8553D"
+# Farver fra docs/DESIGN_SYSTEM.md (aflæst i niras.dk's CSS 8/12-2026; [afl] = afledt tone)
+NAVY = "#333132"        # rock-166: topbånd og overskrifter
+INK = "#333132"         # rock-166: tekst
+MUTED = "#58595B"       # rock-155: sekundær tekst
+HEADER_SUB = "#D1D3D4"  # rock-122: undertekst i topbånd
+PAGE_BG = "#F5F5F5"     # [afl] sidebaggrund
+CARD_BORDER = "#D1D3D4" # rock-122
+SPIRIT = "#004C64"      # spirit-366: primær dataserie
+ACCENT = "#58C5C7"      # blue: accent
+HIGH = "#BA1223"        # lava: høj risiko / kritisk
+MEDIUM = "#F68B1F"      # orange: middel risiko
+LOW = "#36706B"         # life-255: lav risiko
 
 THEME = {
     "name": "ProjectGuard",
-    # Rækkefølge: neutral blå, teal, grå, orange (bruges til HIGH), gul (MEDIUM)
-    "dataColors": ["#1F6FB2", "#2BA3A3", "#8A99A8", "#C8553D", "#E3A72F", "#4C9F70", "#7A5195", "#5DA5DA"],
-    "background": "#FFFFFF", "foreground": INK, "tableAccent": "#1F6FB2",
-    "good": "#2E8540", "neutral": "#E3A72F", "bad": HIGH,
+    # Neutrale serier først; rød/orange/grøn bruges kun til risiko via faste serie-farver
+    "dataColors": [SPIRIT, ACCENT, MUTED, "#7195A6", "#9CC6CA", "#B1B3B6", "#2D657D", "#7CA37F"],
+    "background": "#FFFFFF", "foreground": INK, "tableAccent": SPIRIT,
+    "good": LOW, "neutral": MEDIUM, "bad": HIGH,
     "textClasses": {
-        "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 24, "color": NAVY},
+        "callout": {"fontFace": "Segoe UI Bold", "fontSize": 22, "color": INK},
         "title": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": INK},
         "header": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": INK},
         "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": MUTED},
@@ -50,7 +58,8 @@ THEME = {
     "visualStyles": {
         "*": {"*": {
             "background": [{"show": True, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
-            "border": [{"show": True, "color": {"solid": {"color": CARD_BORDER}}, "radius": 10}],
+            "border": [{"show": True, "color": {"solid": {"color": CARD_BORDER}}, "radius": 0}],
+            "dropShadow": [{"show": False}],
             "padding": [{"top": 8, "bottom": 8, "left": 12, "right": 12}],
             "title": [{"show": True, "fontColor": {"solid": {"color": INK}}, "fontSize": 12}],
         }},
@@ -58,11 +67,11 @@ THEME = {
             "background": [{"color": {"solid": {"color": PAGE_BG}}, "transparency": 0}],
             "outspace": [{"color": {"solid": {"color": PAGE_BG}}, "transparency": 0}],
         }},
-        "card": {"*": {"labels": [{"color": {"solid": {"color": NAVY}}, "fontSize": 24}],
+        "card": {"*": {"labels": [{"color": {"solid": {"color": INK}}, "fontSize": 22}],
                        "categoryLabels": [{"show": False}]}},
         "tableEx": {"*": {
-            "grid": [{"gridHorizontal": True, "gridHorizontalColor": {"solid": {"color": "#EDF1F5"}}, "rowPadding": 4}],
-            "columnHeaders": [{"fontColor": {"solid": {"color": INK}}, "backColor": {"solid": {"color": "#F4F7FA"}}, "bold": True}],
+            "grid": [{"gridHorizontal": True, "gridHorizontalColor": {"solid": {"color": "#D1D3D4"}}, "rowPadding": 4}],
+            "columnHeaders": [{"fontColor": {"solid": {"color": INK}}, "backColor": {"solid": {"color": "#ECECEC"}}, "bold": True}],
         }},
     },
 }
@@ -119,7 +128,8 @@ dim_project = table("DimProject", "v_dim_project", [
     ("working_budget", "double", KR), ("planned_hours", "double", "#,0"), ("contract_value", "double", KR),
     ("planned_duration_days", "int64", "#,0")],
     [("Antal projekter", "COUNTROWS(DimProject)", "#,0"),
-     ("Samlet working budget", "SUM(DimProject[working_budget])", KR)],
+     ("Samlet working budget", "SUM(DimProject[working_budget])", KR),
+     ("Samlet working budget (mio. kr.)", "DIVIDE([Samlet working budget], 1000000)", "0.0")],
     "Projekter (Project Financial Management). Syntetiske demo-data.")
 
 fact_snapshot = table("FactSnapshot", "v_fact_financial_snapshot", [
@@ -134,7 +144,20 @@ fact_snapshot = table("FactSnapshot", "v_fact_financial_snapshot", [
      ("Gns. CPI (seneste)", "CALCULATE(AVERAGE(FactSnapshot[cost_performance_index]), FactSnapshot[is_latest] = TRUE())", "0.00"),
      ("Projekter med EAC over budget",
       "CALCULATE(DISTINCTCOUNT(FactSnapshot[project_id]), FactSnapshot[is_latest] = TRUE(), FactSnapshot[budget_variance] < 0)", "#,0"),
-     ("Faktisk omkostning", "SUM(FactSnapshot[actual_cost])", KR)],
+     ("Faktisk omkostning", "SUM(FactSnapshot[actual_cost])", KR),
+     ("Actual Cost (seneste)", "CALCULATE(SUM(FactSnapshot[actual_cost]), FactSnapshot[is_latest] = TRUE())", KR),
+     ("Actual Cost (mio. kr.)", "DIVIDE([Actual Cost (seneste)], 1000000)", "0.0"),
+     ("ETC (seneste)", "CALCULATE(SUM(FactSnapshot[estimate_to_complete]), FactSnapshot[is_latest] = TRUE())", KR),
+     ("ETC (mio. kr.)", "DIVIDE([ETC (seneste)], 1000000)", "0.0"),
+     ("EAC (mio. kr.)", "DIVIDE([Seneste EAC], 1000000)", "0.0"),
+     ("Forventet overskridelse",
+      "CALCULATE(-SUM(FactSnapshot[budget_variance]), FactSnapshot[is_latest] = TRUE(), FactSnapshot[budget_variance] < 0)", KR),
+     ("Forventet overskridelse (mio. kr.)", "DIVIDE([Forventet overskridelse], 1000000)", "0.0"),
+     ("Kontraktværdi (projekter med EAC)",
+      "SUMX(DimProject, VAR e = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE()) RETURN IF(NOT ISBLANK(e) && DimProject[contract_value] > 0, DimProject[contract_value]))", KR),
+     ("Forventet bruttoavance",
+      "SUMX(DimProject, VAR e = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE()) RETURN IF(NOT ISBLANK(e) && DimProject[contract_value] > 0, DimProject[contract_value] - e))", KR),
+     ("Forventet bruttoavance %", "DIVIDE([Forventet bruttoavance], [Kontraktværdi (projekter med EAC)])", PCT)],
     "Økonomiske øjebliksbilleder. Budget hentes fra DimProject, så det ikke dobbelttælles.")
 
 fact_assessment = table("FactAssessment", "v_fact_risk_assessment", [
@@ -228,6 +251,37 @@ ext_cost = {
 }
 
 
+ext_wage = {
+    "name": "ExtLoenindeks",
+    "description": ("Danmarks Statistik, SBLON10P: Standardberegnet lønindeks for virksomheder og organisationer "
+                    "(DB25-brancher N, F og A-V), fra 2020K1. Ekstern kontekst – ikke NIRAS' lønudvikling."),
+    "columns": [
+        {"name": "Branche", "dataType": "string", "sourceColumn": "Branche", "summarizeBy": "none"},
+        {"name": "Kvartal", "dataType": "string", "sourceColumn": "Kvartal", "summarizeBy": "none"},
+        {"name": "Indeks", "dataType": "double", "sourceColumn": "Indeks", "summarizeBy": "average", "formatString": "0.0"},
+        {"name": "Kvartalsstart", "dataType": "dateTime", "sourceColumn": "Kvartalsstart", "summarizeBy": "none",
+         "formatString": "yyyy-mm"},
+    ],
+    "measures": [{"name": "Lønindeks", "expression": "AVERAGE(ExtLoenindeks[Indeks])",
+                  "formatString": "0.0", "displayFolder": "Mål"}],
+    "partitions": [{"name": "ExtLoenindeks", "mode": "import", "source": {"type": "m", "expression": [
+        "let",
+        "    Raw = Csv.Document(Web.Contents(\"https://api.statbank.dk/v1/data/SBLON10P/CSV\",",
+        "        [Query = [lang = \"da\", BRANCHE1020 = \"N,F,A-V\", VARIA1 = \"100\", Tid = \"*\"]]),",
+        "        [Delimiter = \";\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+        "    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),",
+        "    Selected = Table.SelectColumns(Headers, {\"BRANCHE1020\", \"TID\", \"INDHOLD\"}),",
+        "    Renamed = Table.RenameColumns(Selected, {{\"BRANCHE1020\", \"Branche\"}, {\"TID\", \"Kvartal\"}, {\"INDHOLD\", \"Indeks\"}}),",
+        "    Valid = Table.SelectRows(Renamed, each [Indeks] <> \"..\"),",
+        "    Numbers = Table.TransformColumns(Valid, {{\"Indeks\", each Number.FromText(_, \"da-DK\"), type number}}),",
+        "    WithStart = Table.AddColumn(Numbers, \"Kvartalsstart\", each #date(Number.FromText(Text.Start([Kvartal], 4)),",
+        "        (Number.FromText(Text.End([Kvartal], 1)) - 1) * 3 + 1, 1), type date),",
+        "    Recent = Table.SelectRows(WithStart, each [Kvartalsstart] >= #date(2020, 1, 1))",
+        "in",
+        "    Recent"]}}],
+}
+
+
 def rel(from_table, from_col, to_table, to_col):
     return {"name": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{from_table}.{from_col}->{to_table}.{to_col}")),
             "fromTable": from_table, "fromColumn": from_col, "fromCardinality": "many",
@@ -239,7 +293,7 @@ MODEL = {
     "name": NAME, "compatibilityLevel": 1600,
     "model": {
         "culture": "da-DK", "defaultPowerBIDataSourceVersion": "powerBI_V3",
-        "tables": [dim_project, dim_date, fact_snapshot, fact_assessment, fact_alert, project_current, ext_cost],
+        "tables": [dim_project, dim_date, fact_snapshot, fact_assessment, fact_alert, project_current, ext_cost, ext_wage],
         "relationships": [
             rel("FactSnapshot", "project_id", "DimProject", "project_id"),
             rel("FactAssessment", "project_id", "DimProject", "project_id"),
@@ -362,7 +416,7 @@ class Page:
 
 
 LABELS_ON = {"labels": [{"properties": {"show": lit("true"), "color": solid(INK)}}]}
-RISK_COLORS = {"HIGH": HIGH, "MEDIUM": "#E3A72F", "LOW": "#4C9F70"}
+RISK_COLORS = {"HIGH": HIGH, "MEDIUM": MEDIUM, "LOW": LOW}
 
 
 def series_colors(entity, prop, mapping, extra=None):
@@ -383,7 +437,7 @@ NOTE = ("SYNTETISKE demo-data fra ProjectGuard-MVP'en – ikke NIRAS-data  ·  r
 
 def portfolio():
     p = Page("portfolio", "Portefølje")
-    p.header("ProjectGuard  ·  Porteføljeoverblik", NOTE)
+    p.header("ProjectGuard – Portfolio Risk Analytics  ·  Porteføljeoverblik", NOTE)
     p.slicers()
     p.cards([("ProjectCurrent", "Antal projekter (aktuel)", "Projekter"),
              ("ProjectCurrent", "Projekter med høj risiko", "Høj risiko (seneste vurdering)"),
@@ -406,6 +460,36 @@ def portfolio():
                       col("ProjectCurrent", "risk_level", "Niveau"),
                       col("ProjectCurrent", "baseline_flag", "EAC-regel")]},
           "Projekter efter risiko · højeste først (seneste snapshot og vurdering)", sort=sort_by(prob))
+    return p
+
+
+def finance():
+    p = Page("finance", "Økonomi")
+    p.header("Projektøkonomi  ·  budget, prognose og forventet bruttoavance",
+             "Beløb i mio. kr. fra seneste snapshot pr. projekt  ·  EAC = Actual Cost + ETC  ·  "
+             "bruttoavance = kontraktværdi − EAC  ·  SYNTETISKE demo-data")
+    p.slicers()
+    p.cards([("DimProject", "Samlet working budget (mio. kr.)", "Working Budget, mio. kr."),
+             ("FactSnapshot", "Actual Cost (mio. kr.)", "Actual Cost, mio. kr."),
+             ("FactSnapshot", "ETC (mio. kr.)", "ETC, mio. kr."),
+             ("FactSnapshot", "EAC (mio. kr.)", "EAC, mio. kr.")])
+    p.cards([("FactSnapshot", "Forventet budgetafvigelse (mio. kr.)", "Budget − EAC, mio. kr."),
+             ("FactSnapshot", "Forventet overskridelse (mio. kr.)", "Sum af forventede overskridelser, mio. kr."),
+             ("FactSnapshot", "Projekter med EAC over budget", "Projekter med EAC over budget"),
+             ("FactSnapshot", "Forventet bruttoavance %", "Forventet bruttoavance %")], y=256)
+    p.add("clusteredBarChart", 16, 360, 440, 344,
+          {"Category": [col("DimProject", "project_type", "Projekttype")],
+           "Y": [measure("FactSnapshot", "Forventet overskridelse (mio. kr.)", "Forventet overskridelse, mio. kr.")]},
+          "Hvor ligger de forventede overskridelser? (mio. kr. pr. projekttype)", objects=LABELS_ON)
+    var = measure("FactSnapshot", "Forventet budgetafvigelse", "Budget − EAC")
+    p.add("tableEx", 468, 360, 796, 344,
+          {"Values": [col("DimProject", "project_number", "Projekt"), col("DimProject", "project_type", "Type"),
+                      measure("DimProject", "Samlet working budget", "Budget"),
+                      measure("FactSnapshot", "Actual Cost (seneste)", "Actual Cost"),
+                      measure("FactSnapshot", "ETC (seneste)", "ETC"),
+                      measure("FactSnapshot", "Seneste EAC", "EAC"), var,
+                      measure("FactSnapshot", "Forventet bruttoavance %", "Bruttoavance %")]},
+          "Projekter efter budgetafvigelse · største forventede overskridelse først", sort=sort_by(var, "Ascending"))
     return p
 
 
@@ -447,7 +531,7 @@ def alerts():
     p.add("clusteredBarChart", 16, 260, 400, 444,
           {"Category": [col("FactAlert", "status", "Status")], "Y": [n], "Series": [col("FactAlert", "priority", "Prioritet")]},
           "Alarmer pr. status og prioritet",
-          objects=series_colors("FactAlert", "priority", {"CRITICAL": "#8E2C1C", "HIGH": HIGH}, LABELS_ON))
+          objects=series_colors("FactAlert", "priority", {"CRITICAL": HIGH, "HIGH": MEDIUM}, LABELS_ON))
     created = col("FactAlert", "created_at", "Oprettet")
     p.add("tableEx", 428, 260, 836, 444,
           {"Values": [col("DimProject", "project_number", "Projekt"), col("DimProject", "name", "Navn"),
@@ -460,27 +544,38 @@ def alerts():
 
 def external():
     p = Page("external", "Ekstern kontekst")
-    p.header("Ekstern kontekst  ·  Byggeomkostninger (Danmarks Statistik, BYG43)",
-             "Kilde: Danmarks Statistik, Statistikbanken tabel BYG43, Byggeomkostningsindeks for boliger, i alt, 2021 = 100  ·  "
-             "hentes live via Statistikbankens API")
-    p.add("lineChart", 16, 80, 840, 624,
+    p.header("Ekstern kontekst  ·  byggeomkostninger og løn (Danmarks Statistik)",
+             "Kilder: Statistikbanken BYG43 (byggeomkostningsindeks for boliger, 2021 = 100) og SBLON10P "
+             "(standardberegnet lønindeks, virksomheder og organisationer, DB25)  ·  hentes live via Statistikbankens API")
+    p.add("lineChart", 16, 80, 840, 306,
           {"Category": [col("ExtByggeomkostningsindeks", "Kvartalsstart", "Kvartal")],
            "Y": [measure("ExtByggeomkostningsindeks", "Byggeomkostningsindeks", "Indeks")],
            "Series": [col("ExtByggeomkostningsindeks", "Art", "Art")]},
-          "Byggeomkostningsindeks for boliger, 2020K1 → seneste kvartal (2021 = 100)",
+          "Byggeomkostningsindeks for boliger, 2020K1 → seneste kvartal (BYG43, 2021 = 100)",
           objects=series_colors("ExtByggeomkostningsindeks", "Art",
-                                {"I alt": NAVY, "Materialer": "#1F6FB2", "Arbejdsomkostninger": "#8A99A8"}))
+                                {"I alt": INK, "Materialer": SPIRIT, "Arbejdsomkostninger": ACCENT}))
+    p.add("lineChart", 16, 398, 840, 306,
+          {"Category": [col("ExtLoenindeks", "Kvartalsstart", "Kvartal")],
+           "Y": [measure("ExtLoenindeks", "Lønindeks", "Indeks")],
+           "Series": [col("ExtLoenindeks", "Branche", "Branche")]},
+          "Standardberegnet lønindeks, private virksomheder, 2020K1 → seneste kvartal (SBLON10P)",
+          objects=series_colors("ExtLoenindeks", "Branche",
+                                {"N Rådgivning, forskning og udvikling": SPIRIT, "F Byggeri og anlæg": ACCENT,
+                                 "A-V Brancher i alt": MUTED}))
     p.add("textbox", 872, 80, 392, 624, objects={"general": [{"properties": {"paragraphs": paragraphs(
         ("Hvorfor ekstern data?", 14, NAVY, True),
         ("Byggeri er NIRAS' største sektor (22,5 % af omsætningen, AR 2025 s. 5). Stigende material- og "
          "arbejdsomkostninger presser især fastprisprojekter, som NIRAS selv nævner som nøglerisiko "
-         "(AR 2024 s. 31).", 11, INK, False),
+         "(AR 2024 s. 31). Løn er rådgivningsprojekternes største omkostning, så lønindekset for "
+         "branchen \"Rådgivning, forskning og udvikling\" viser presset på timeprisen.", 11, INK, False),
         ("Brug i beslutninger", 14, NAVY, True),
         ("Controllere og sektorledelse kan se, om porteføljens risikobillede falder sammen med perioder med "
-         "stærk omkostningsstigning, og bruge det ved prissætning og genforhandling.", 11, INK, False),
+         "stærk omkostnings- eller lønstigning, og bruge det ved prissætning af fastprisopgaver og "
+         "genforhandling af rammeaftaler.", 11, INK, False),
         ("Begrænsning", 14, NAVY, True),
-        ("Indekset gælder boligbyggeri og er ikke en feature i ML-modellen. Sammenhængen med projektrisiko er "
-         "ikke testet; den er en hypotese til videreudvikling.", 11, INK, False))}}]},
+        ("Indeksene er brancheniveau, ikke NIRAS' egne omkostninger eller løn. De indgår ikke som features i "
+         "ML-modellen, fordi de syntetiske projektdata ikke er knyttet til faktiske kalenderperioder. En "
+         "sammenhæng med projektrisiko er en hypotese til en pilot med historiske data.", 11, INK, False))}}]},
         container={"padding": [{"properties": {"top": lit("14D"), "left": lit("18D"), "right": lit("18D"), "bottom": lit("10D")}}]})
     return p
 
@@ -492,10 +587,11 @@ def guide():
     blocks = [
         (16, 80, 616, 300, [
             ("Hvem bruger rapporten – og til hvad?", 15, NAVY, True),
-            ("Sektorledelse/direktion: Hvor i porteføljen er risikoen størst, og hvordan udvikler den sig? (side 1–2)", 12, INK, False),
+            ("Sektorledelse/direktion: Hvor i porteføljen er risikoen størst, og hvordan udvikler den sig? (side 1 og 3)", 12, INK, False),
+            ("Økonomifunktion: Budget, Actual Cost, ETC, EAC og forventet bruttoavance pr. projekt (side 2)", 12, INK, False),
             ("Controller: Hvilke projekter skal gennemgås ved næste projektreview? (side 1)", 12, INK, False),
-            ("Risk Steering Committee: Bliver alarmer fulgt op med handlinger og lukket? (side 3)", 12, INK, False),
-            ("Alle: ekstern omkostningsudvikling som kontekst (side 4).", 12, INK, False),
+            ("Risk Steering Committee: Bliver alarmer fulgt op med handlinger og lukket? (side 4)", 12, INK, False),
+            ("Alle: ekstern omkostnings- og lønudvikling som kontekst (side 5).", 12, INK, False),
         ]),
         (648, 80, 616, 300, [
             ("Definitioner", 15, NAVY, True),
@@ -503,7 +599,8 @@ def guide():
             ("Budget − EAC < 0 betyder forventet overskridelse.", 12, INK, False),
             ("CPI = earned value / faktisk omkostning (< 1 = dyrere end planlagt).", 12, INK, False),
             ("Sandsynlighed = ML-modellens bud på, at slutomkostningen overstiger working budget med mere end 5 %.", 12, INK, False),
-            ("EAC-regel = simpel baseline: rapporteret EAC over budget.", 12, INK, False),
+            ("EAC-regel = simpel baseline: rapporteret EAC over budget × 1,05.", 12, INK, False),
+            ("Forventet bruttoavance % = (kontraktværdi − EAC) / kontraktværdi.", 12, INK, False),
         ]),
         (16, 392, 1248, 312, [
             ("Datagrundlag og begrænsninger", 15, NAVY, True),
@@ -531,6 +628,7 @@ def build():
     write_json(DEFINITION / "version.json", {"version": "2.0.0",
                "$schema": f"{SCHEMA}/versionMetadata/1.0.0/schema.json"})
     write_json(REPORT / "StaticResources" / "RegisteredResources" / THEME_FILE, THEME)
+    write_json(BASE / "ProjectGuard_NIRAS_theme.json", THEME)  # genbrugeligt tema (Vis > Temaer > Gennemse)
     write_json(DEFINITION / "report.json", {
         "$schema": REPORT_SCHEMA, "layoutOptimization": "None",
         "themeCollection": {
@@ -542,7 +640,7 @@ def build():
             {"name": "RegisteredResources", "type": "RegisteredResources",
              "items": [{"name": THEME_FILE, "path": THEME_FILE, "type": "CustomTheme"}]}]})
     shutil.rmtree(PAGES, ignore_errors=True)
-    pages = [portfolio(), trend(), alerts(), external(), guide()]
+    pages = [portfolio(), finance(), trend(), alerts(), external(), guide()]
     for page in pages:
         write_json(PAGES / page.name / "page.json", {"$schema": PAGE_SCHEMA, "name": page.name, "displayName": page.display,
                                                      "displayOption": "FitToPage", "height": 720, "width": 1280})

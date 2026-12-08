@@ -34,7 +34,7 @@
                     "value": "Alarm oprettes automatisk ved HIGH  ·  højst én aktiv alarm pr. projekt og risikotype  ·  CRITICAL ved sandsynlighed ≥ 0,85  ·  lukning kræver mindst én handling",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#BFD0E0"
+                      "color": "#D1D3D4"
                     }
                   }
                 ]
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14324F'"
+                      "Value": "'#333132'"
                     }
                   }
                 }

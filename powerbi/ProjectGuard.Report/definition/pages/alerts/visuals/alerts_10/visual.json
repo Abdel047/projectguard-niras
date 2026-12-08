@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "alerts_10",
   "position": {
     "x": 16,
     "y": 260,
     "z": 10000,
-    "height": 444,
     "width": 400,
+    "height": 444,
     "tabOrder": 10000
   },
   "visual": {
@@ -28,27 +28,7 @@
               },
               "queryRef": "FactAlert.status",
               "nativeQueryRef": "status",
-              "active": true,
               "displayName": "Status"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactAlert"
-                    }
-                  },
-                  "Property": "priority"
-                }
-              },
-              "queryRef": "FactAlert.priority",
-              "nativeQueryRef": "priority",
-              "displayName": "Prioritet"
             }
           ]
         },
@@ -70,6 +50,25 @@
               "displayName": "Alarmer"
             }
           ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAlert"
+                    }
+                  },
+                  "Property": "priority"
+                }
+              },
+              "queryRef": "FactAlert.priority",
+              "nativeQueryRef": "priority",
+              "displayName": "Prioritet"
+            }
+          ]
         }
       }
     },
@@ -82,7 +81,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E2C1C'"
+                      "Value": "'#BA1223'"
                     }
                   }
                 }
@@ -123,7 +122,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C8553D'"
+                      "Value": "'#F68B1F'"
                     }
                   }
                 }
@@ -173,7 +172,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2A3A'"
+                      "Value": "'#333132'"
                     }
                   }
                 }
@@ -213,7 +212,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2A3A'"
+                      "Value": "'#333132'"
                     }
                   }
                 }
