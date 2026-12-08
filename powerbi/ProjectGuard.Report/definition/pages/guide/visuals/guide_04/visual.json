@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "guide_04",
+  "position": {
+    "x": 16,
+    "y": 392,
+    "z": 4000,
+    "width": 1248,
+    "height": 312,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Datagrundlag og begrænsninger",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#14324F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Kilde: PostgreSQL-schemaet analytics (views) i ProjectGuard, læst med en read-only rolle (powerbi_reader).",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2A3A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Alle projekter, snapshots, vurderinger og alarmer er syntetiske demo-data. Tallene siger intet om NIRAS' faktiske projekter.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2A3A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "ML-modellen (random forest, budget-overrun-1.0.0) er trænet på syntetiske data og skal gentrænes på historiske data, før den bruges.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2A3A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Opdatering: Start ProjectGuard (docker compose up), tryk Opdater. Server/database ændres under Transformér data > Rediger parametre.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2A3A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

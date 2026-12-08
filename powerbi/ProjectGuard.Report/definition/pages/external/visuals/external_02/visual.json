@@ -1,0 +1,244 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "external_02",
+  "position": {
+    "x": 16,
+    "y": 80,
+    "z": 2000,
+    "height": 624,
+    "width": 840,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExtByggeomkostningsindeks"
+                    }
+                  },
+                  "Property": "Kvartalsstart"
+                }
+              },
+              "queryRef": "ExtByggeomkostningsindeks.Kvartalsstart",
+              "nativeQueryRef": "Kvartalsstart",
+              "active": true,
+              "displayName": "Kvartal"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExtByggeomkostningsindeks"
+                    }
+                  },
+                  "Property": "Art"
+                }
+              },
+              "queryRef": "ExtByggeomkostningsindeks.Art",
+              "nativeQueryRef": "Art",
+              "displayName": "Art"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExtByggeomkostningsindeks"
+                    }
+                  },
+                  "Property": "Byggeomkostningsindeks"
+                }
+              },
+              "queryRef": "ExtByggeomkostningsindeks.Byggeomkostningsindeks",
+              "nativeQueryRef": "Byggeomkostningsindeks",
+              "displayName": "Indeks"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#14324F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "ExtByggeomkostningsindeks"
+                          }
+                        },
+                        "Property": "Art"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'I alt'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F6FB2'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "ExtByggeomkostningsindeks"
+                          }
+                        },
+                        "Property": "Art"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Materialer'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8A99A8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "ExtByggeomkostningsindeks"
+                          }
+                        },
+                        "Property": "Art"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Arbejdsomkostninger'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Byggeomkostningsindeks for boliger, 2020K1 → seneste kvartal (2021 = 100)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2A3A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
