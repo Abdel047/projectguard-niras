@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "prefix": { "value": "pg-test" },
+    "imageTag": { "value": "<commit-sha>" },
+    "ghcrOwner": { "value": "<github-owner-lowercase>" },
+    "postgresAdminPassword": { "value": "<sættes fra pipeline-secret, aldrig i git>" },
+    "jwtSecret": { "value": "<sættes fra pipeline-secret, aldrig i git>" }
+  }
+}
