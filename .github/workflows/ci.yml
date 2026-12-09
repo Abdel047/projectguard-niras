@@ -110,7 +110,15 @@ jobs:
           curl -fsS http://localhost:8080/ > /dev/null
       - name: Containerlogs ved fejl
         if: failure()
-        run: docker compose ps && docker compose logs --tail 200
+        run: |
+          docker compose ps
+          docker compose logs --tail 200
+          # sidste linjer som annotationer, så fejlen kan ses uden at åbne loggen
+          for svc in api db web; do
+            msg=$(docker compose logs --no-color --tail 15 $svc 2>&1 | sed 's/%/%25/g' | tr '
+' '' | sed 's//%0A/g')
+            echo "::error title=Smoke test – $svc::$msg"
+          done
       - name: Ryd op
         if: always()
         run: docker compose down -v
