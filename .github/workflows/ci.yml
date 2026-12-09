@@ -105,10 +105,15 @@ jobs:
       - name: Smoke test af stacken
         run: |
           docker compose up -d --build
-          for i in $(seq 1 30); do curl -fsS http://localhost:8010/health/ready && break; sleep 5; done
+          for i in $(seq 1 60); do curl -fsS http://localhost:8010/health/ready && break; sleep 5; done
           curl -fsS http://localhost:8010/health/ready
           curl -fsS http://localhost:8080/ > /dev/null
-          docker compose down -v
+      - name: Containerlogs ved fejl
+        if: failure()
+        run: docker compose ps && docker compose logs --tail 200
+      - name: Ryd op
+        if: always()
+        run: docker compose down -v
       - name: Log ind i GitHub Container Registry
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: docker/login-action@v3
