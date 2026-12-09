@@ -12,7 +12,7 @@ export default function OverviewPage() {
 
   return (
     <>
-      <PageHeader title="Overview" subtitle="Porteføljens økonomiske status og risikobillede for aktive projekter" />
+      <PageHeader title="Overblik" subtitle="Porteføljens økonomiske status og risikobillede for aktive projekter" />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Kpi label="Aktive projekter" value={String(data.active_projects)} />
         <Kpi label="Samlet Working Budget" value={mio(data.total_budget)} />

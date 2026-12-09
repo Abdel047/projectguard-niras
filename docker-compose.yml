@@ -37,6 +37,7 @@ services:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')"]
       interval: 10s
       retries: 6
+      start_period: 180s  # første opstart migrerer og seeder demo-data
     restart: unless-stopped
 
   web:

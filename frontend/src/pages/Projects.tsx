@@ -78,7 +78,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <PageHeader title="Projects" subtitle="Projekter, budgetgrundlag og seneste økonomiske status"
+      <PageHeader title="Projekter" subtitle="Projekter, budgetgrundlag og seneste økonomiske status"
         action={can("ADMIN", "CONTROLLER") && !creating && <button className="btn-primary" onClick={() => setCreating(true)}>+ Opret projekt</button>} />
       {creating && <CreateProject onClose={() => setCreating(false)} />}
 

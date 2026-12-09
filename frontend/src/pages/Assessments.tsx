@@ -21,7 +21,7 @@ export default function AssessmentsPage() {
 
   return (
     <>
-      <PageHeader title="Risk Assessments" subtitle="Prædiktive vurderinger fra RiskPredictionService. Historiske vurderinger kan ikke ændres." />
+      <PageHeader title="Risikovurderinger" subtitle="Prædiktive vurderinger fra RiskPredictionService. Historiske vurderinger kan ikke ændres." />
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Kpi label="Vurderinger (viste)" value={String(stats.n)} />
         <Kpi label="Høj risiko ifølge ML" value={String(stats.ml)} />

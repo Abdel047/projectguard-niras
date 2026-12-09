@@ -91,7 +91,7 @@ export default function AlertsPage() {
 
   return (
     <>
-      <PageHeader title="Risk Alerts" subtitle="Alarmer oprettes automatisk ved høj risiko. Højst én aktiv alarm pr. projekt og risikotype." />
+      <PageHeader title="Alarmer" subtitle="Alarmer oprettes automatisk ved høj risiko. Højst én aktiv alarm pr. projekt og risikotype." />
       <div className="grid gap-6 lg:grid-cols-5">
         <div className="card overflow-hidden lg:col-span-2">
           <div className="section-head px-4">

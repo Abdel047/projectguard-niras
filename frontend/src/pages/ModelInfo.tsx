@@ -30,7 +30,7 @@ export default function ModelInfoPage() {
 
   return (
     <>
-      <PageHeader title="Model Information" subtitle="Den prædiktive domænetjeneste bag risikovurderingerne: hvad modellen er trænet på, hvor godt den klarer sig på testdata, og hvor grænserne går." />
+      <PageHeader title="Model" subtitle="Den prædiktive domænetjeneste bag risikovurderingerne: hvad modellen er trænet på, hvor godt den klarer sig på testdata, og hvor grænserne går." />
 
       <div className="notice mb-6 border-sun-500 bg-sun-50 text-sun-900">
         Alle tal på siden er beregnet på <strong>syntetiske data</strong> ({data.training_data.replace(/^SYNTETISKE data \(/, "").replace(/\).*$/, "")}). De viser, at metoden virker på data med kendte mønstre, ikke at modellen vil præstere tilsvarende på NIRAS-projekter.

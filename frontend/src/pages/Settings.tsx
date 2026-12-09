@@ -68,7 +68,7 @@ export default function SettingsPage() {
   const { can } = useAuth();
   return (
     <>
-      <PageHeader title="Settings" subtitle="Brugerroller, adgangsrettigheder og risikokonfiguration" />
+      <PageHeader title="Indstillinger" subtitle="Brugerroller, adgangsrettigheder og risikokonfiguration" />
       <div className="space-y-6">
         <Thresholds />
         <section className="card overflow-hidden">

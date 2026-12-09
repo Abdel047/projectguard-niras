@@ -15,7 +15,7 @@ import ModelInfoPage from "./pages/ModelInfo";
 const NAV = [
   { to: "/", label: "Overview", da: "Overblik" },
   { to: "/projects", label: "Projects", da: "Projekter" },
-  { to: "/risk-assessments", label: "Risk Assessments", da: "Vurderinger" },
+  { to: "/risk-assessments", label: "Risk Assessments", da: "Risikovurderinger" },
   { to: "/risk-alerts", label: "Risk Alerts", da: "Alarmer" },
   { to: "/model", label: "Model Information", da: "Model" },
   { to: "/settings", label: "Settings", da: "Indstillinger" },
@@ -61,7 +61,7 @@ function Shell({ children }: { children: ReactNode }) {
               <li key={n.to}>
                 <NavLink to={n.to} end={n.to === "/"}
                   className={({ isActive }) => `block border-b-4 px-3 py-2.5 text-sm font-semibold ${isActive ? "border-spirit-400 text-white" : "border-transparent text-rock-200 hover:text-white"}`}>
-                  {n.label}
+                  {n.da}
                 </NavLink>
               </li>
             ))}
