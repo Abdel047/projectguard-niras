@@ -52,13 +52,14 @@ Designet er inspireret af NIRAS' offentlige hjemmeside uden brug af logoet. Se [
 
 **Modulær monolit** med tre bounded contexts (Domain-Driven Design) og ét PostgreSQL-schema pr. kontekst:
 
-| Bounded context | Subdomæne | Aggregate root | Ansvar |
+| Bounded context (kodepakke) | Subdomæne | Aggregate root | Ansvar |
 |---|---|---|---|
-| Project Financial Management | Supporting | `Project` (+ `FinancialSnapshot`) | Projekter, budgetgrundlag, økonomiske snapshots |
-| Project Risk Assessment | **Core** | `RiskAssessment` | Prædiktiv vurdering, risikoscore og klassifikation |
-| Risk Action Management | Supporting | `RiskAlert` (+ `MitigationAction`) | Alarmer, handlinger, status og historik |
+| Project Financials | Supporting | `Project` (+ `FinancialSnapshot`) | Projekter, budgetgrundlag, økonomiske snapshots |
+| Risk Assessment | **Core** | `RiskAssessment` | Prædiktiv vurdering, risikoscore og klassifikation |
+| Risk Actions | Supporting | `RiskAlert` (+ `MitigationAction`) | Alarmer, handlinger, status og historik |
 | Identity & Audit | Generic | – | Login, roller (RBAC) og audit log |
 
+- Subdomænerne hedder Project Financial Management, Project Financial Risk Assessment og Risk Action Management (Subdomain Map). De tilsvarende bounded contexts hedder Project Financials, Risk Assessment og Risk Actions, svarende til kodepakkerne `project_financials`, `risk_assessment` og `risk_actions`. API-dokumentationen grupperer endpoints efter subdomænenavnene.
 - Kontekster kommunikerer via **domain events** på en in-process message bus. Events gemmes i `integration.domain_event_log` i samme transaktion som aggregatet.
 - Risk Assessment læser projektøkonomi gennem et **Anti-Corruption Layer** (`ProjectFinancialsTranslator`) og kender ikke `Project`-aggregatet.
 - Forretningsregler ligger i domæneklasserne (`backend/app/*/domain`), ikke i API'et.
