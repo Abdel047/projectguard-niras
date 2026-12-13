@@ -26,14 +26,27 @@ flowchart LR
 
 | Side | Indhold |
 |---|---|
-| Overview | Porteføljens KPI'er (budget, Actual Cost, EAC, budgetafvigelse, højrisikoprojekter, aktive alarmer), risikoudvikling og projekter med højest risiko |
-| Projects / projektside | Søgning og filtre, oprettelse af projekter, snapshot-registrering, økonomisk historik, risikohistorik og forklaring af seneste score |
-| Risk Assessments | Alle vurderinger med modelversion og tidspunkt; sammenligning med EAC-reglen |
-| Risk Alerts | Aktive og afsluttede alarmer, korrigerende handlinger, afslutning med begrundelse og statushistorik |
-| Model Information | Modeltype og -version, faktiske testresultater (precision, recall, F1, ROC-AUC, Brier, confusion matrix, lead time) og begrænsninger |
-| Settings | Risikogrænser, rollematrix, brugere og audit log (administrator) |
+| Overblik | Porteføljens KPI'er (budget, Actual Cost, EAC, budgetafvigelse, højrisikoprojekter, aktive alarmer), risikoudvikling og projekter med højest risiko |
+| Projekter / projektside | Søgning og filtre, oprettelse af projekter, snapshot-registrering, økonomisk historik, risikohistorik og forklaring af seneste score |
+| Risikovurderinger | Alle vurderinger med modelversion og tidspunkt; sammenligning med EAC-reglen |
+| Alarmer | Aktive og afsluttede alarmer, korrigerende handlinger, afslutning med begrundelse og statushistorik |
+| Model | Modeltype og -version, faktiske testresultater (precision, recall, F1, ROC-AUC, Brier, confusion matrix, lead time) og begrænsninger |
+| Indstillinger | Risikogrænser, rollematrix, brugere og audit log (administrator) |
 
 Designet er inspireret af NIRAS' offentlige hjemmeside uden brug af logoet. Se [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
+
+## Mappestruktur
+
+| Mappe | Indhold |
+|---|---|
+| `backend/` | FastAPI-API, domænemodel pr. bounded context, migrationer og tests |
+| `frontend/` | React-webapp og nginx-konfiguration |
+| `ml/` | Datagenerator, træning og evalueringsrapport |
+| `data/synthetic/` | Syntetiske projekter og snapshots (seed 42) |
+| `powerbi/` | Power BI-projekt (PBIP) og tema |
+| `docs/` | Arkitekturbeslutninger (ADR), sikkerhed, deployment og designsystem |
+| `infra/` | Azure-infrastruktur som kode (Bicep, kun designet) |
+| `.github/workflows/` | CI- og deploy-pipeline |
 
 ## Arkitektur
 
@@ -111,6 +124,8 @@ cd backend
 pytest -v          # kræver PostgreSQL (docker compose up -d db); opretter selv projectguard_test
 ```
 
+Seneste lokale kørsel (13/12-2026): 33 testcases (32 testfunktioner, én kørt med to inputværdier), alle bestået; ruff uden fejl.
+
 | Niveau | Fil | Indhold |
 |---|---|---|
 | Unit (domæne) | `tests/unit/test_domain_invariants.py` | Value objects, invarianter, aggregaters livscyklus, alarmpolitik |
@@ -132,6 +147,8 @@ Modellen estimerer sandsynligheden for, at endelig omkostning overstiger Working
 ## CI/CD
 
 `.github/workflows/ci.yml`: lint → unit-, integrations- og API-tests mod PostgreSQL-service → dependency scanning → secret scanning → build af images → container scanning → smoke test af hele stacken → publicering til GitHub Container Registry (kun `main`). Images tagges med commit-SHA, så rollback er en redeploy af forrige SHA.
+
+**Status:** Alle trin frem til publiceringen er grønne. Publiceringen af web-imaget afvises af GitHub Container Registry (manglende pakkerettighed), og `deploy.yml` (manuel deploy til Azure med Bicep) er ikke kørt, da der ikke er oprettet et Azure-abonnement.
 
 ## Sikkerhed (kort)
 
