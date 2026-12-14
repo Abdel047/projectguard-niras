@@ -43,7 +43,7 @@ Designet er inspireret af NIRAS' offentlige hjemmeside uden brug af logoet. Se [
 | `frontend/` | React-webapp og nginx-konfiguration |
 | `ml/` | Datagenerator, træning og evalueringsrapport |
 | `data/synthetic/` | Syntetiske projekter og snapshots (seed 42) |
-| `powerbi/` | Power BI-projekt (PBIP) og tema |
+| `powerbi/` | Power BI-projekt (PBIP, tre sider) og tema; den gemte `.pbix` ligger uden for repositoriet i afleveringsmappen |
 | `docs/` | Arkitekturbeslutninger (ADR), sikkerhed, deployment og designsystem |
 | `infra/` | Azure-infrastruktur som kode (Bicep, kun designet) |
 | `.github/workflows/` | CI- og deploy-pipeline |
@@ -83,6 +83,7 @@ Designet er inspireret af NIRAS' offentlige hjemmeside uden brug af logoet. Se [
 | Database | PostgreSQL 17 |
 | ML | pandas, NumPy, scikit-learn (Random Forest, sammenlignet med Logistic Regression og regelbaseline) |
 | BI | Power BI på `analytics`-views i PostgreSQL |
+| Demo-database | Separat MySQL 8.4-læsekopi til MySQL Workbench (uden for repositoriet; PostgreSQL er den eneste operationelle database) |
 | DevSecOps | Git, GitHub Actions, Docker, Docker Compose, pytest, ruff, pip-audit, npm audit, gitleaks, Trivy |
 
 ## Kom i gang (lokalt med Docker)
@@ -125,7 +126,7 @@ cd backend
 pytest -v          # kræver PostgreSQL (docker compose up -d db); opretter selv projectguard_test
 ```
 
-Seneste lokale kørsel (13/12-2026): 33 testcases (32 testfunktioner, én kørt med to inputværdier), alle bestået; ruff uden fejl.
+Seneste lokale kørsel (14/12-2026): 33 testcases (32 testfunktioner, én kørt med to inputværdier), alle bestået; ruff uden fejl.
 
 | Niveau | Fil | Indhold |
 |---|---|---|
@@ -147,7 +148,7 @@ Modellen estimerer sandsynligheden for, at endelig omkostning overstiger Working
 
 ## CI/CD
 
-`.github/workflows/ci.yml`: lint → unit-, integrations- og API-tests mod PostgreSQL-service → dependency scanning → secret scanning → build af images → container scanning → smoke test af hele stacken → publicering til GitHub Container Registry (kun `main`). Images tagges med commit-SHA, så rollback er en redeploy af forrige SHA.
+`.github/workflows/ci.yml`: lint → unit-, integrations- og API-tests mod PostgreSQL-service → dependency scanning → secret scanning → build af images → container scanning → smoke test af hele stacken → publicering til GitHub Container Registry som `projectguard-niras-api` og `projectguard-niras-web` (kun `main`). Images tagges med commit-SHA, så rollback er en redeploy af forrige SHA.
 
 **Status:** Alle trin frem til publiceringen er grønne. Publiceringen af web-imaget afvises af GitHub Container Registry (manglende pakkerettighed), og `deploy.yml` (manuel deploy til Azure med Bicep) er ikke kørt, da der ikke er oprettet et Azure-abonnement.
 

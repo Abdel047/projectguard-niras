@@ -133,11 +133,11 @@ jobs:
         run: |
           owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           for img in api web; do
-            docker tag projectguard-$img:${{ github.sha }} ghcr.io/$owner/projectguard-$img:${{ github.sha }}
-            docker tag projectguard-$img:${{ github.sha }} ghcr.io/$owner/projectguard-$img:latest
+            docker tag projectguard-$img:${{ github.sha }} ghcr.io/$owner/projectguard-niras-$img:${{ github.sha }}
+            docker tag projectguard-$img:${{ github.sha }} ghcr.io/$owner/projectguard-niras-$img:latest
             for tag in ${{ github.sha }} latest; do
-              if ! out=$(docker push ghcr.io/$owner/projectguard-$img:$tag 2>&1); then
-                echo "::error title=Push af projectguard-$img::$(echo "$out" | tail -3 | paste -sd " " -)"
+              if ! out=$(docker push ghcr.io/$owner/projectguard-niras-$img:$tag 2>&1); then
+                echo "::error title=Push af projectguard-niras-$img::$(echo "$out" | tail -3 | paste -sd " " -)"
                 exit 1
               fi
             done

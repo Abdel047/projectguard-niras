@@ -14,8 +14,8 @@ param postgresAdminPassword string
 @secure()
 param jwtSecret string
 
-var apiImage = 'ghcr.io/${ghcrOwner}/projectguard-api:${imageTag}'
-var webImage = 'ghcr.io/${ghcrOwner}/projectguard-web:${imageTag}'
+var apiImage = 'ghcr.io/${ghcrOwner}/projectguard-niras-api:${imageTag}'
+var webImage = 'ghcr.io/${ghcrOwner}/projectguard-niras-web:${imageTag}'
 
 // Observability: logs fra Container Apps samles i Log Analytics
 resource logs 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
