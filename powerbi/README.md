@@ -10,9 +10,9 @@ Begge bruger **Import-tilstand**. Filen indeholder de senest indlæste demo-data
 
 | Side | Indhold | Beslutning |
 |---|---|---|
-| Portefølje | Antal projekter, projekter og andel med høj risiko, åbne alarmer, samlet budgetafvigelse, risikofordeling og prioriteret projektliste | Hvilke projekter skal gennemgås nu? |
-| Økonomi og risiko | Budget, faktisk omkostning og EAC pr. projekttype, gns. CPI, omkostningsudvikling, ML-risikovurderinger og risikoudvikling pr. måned | Bliver økonomien og risikobilledet bedre eller værre? |
-| Ekstern kontekst | Byggeomkostningsindeks (BYG43) og lønindeks (SBLON10P) fra Danmarks Statistik, definitioner og datagrundlag | Hvilket omkostningspres ligger uden for projekterne? |
+| Porteføljeoverblik | Antal projekter, projekter og andel med høj risiko, åbne alarmer, samlet budgetafvigelse, risikofordeling og prioriteret projektliste | Hvilke projekter skal gennemgås nu? |
+| Projektøkonomi og risiko | Budget, faktisk omkostning og EAC pr. projekttype, gns. CPI, omkostningsudvikling, ML-risikovurderinger og risikoudvikling pr. måned | Bliver økonomien og risikobilledet bedre eller værre? |
+| Eksterne markedsforhold | Byggeomkostningsindeks (BYG43) og lønindeks (SBLON10P) fra Danmarks Statistik, definitioner og datagrundlag | Hvilket omkostningspres ligger uden for projekterne? |
 
 **Datakilder:** (1) schemaet `analytics` i ProjectGuard (read-only views, ADR-0007) og (2) Danmarks Statistiks åbne API (BYG43 og SBLON10P).
 

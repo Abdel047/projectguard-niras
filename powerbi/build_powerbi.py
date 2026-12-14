@@ -232,7 +232,7 @@ NOTE = ("Eksamensprojekt, ikke et officielt NIRAS-produkt  ·  SYNTETISKE demo-d
 
 # ---------------------------------------------------------------- sider
 def portfolio():
-    p = Page("portfolio", "Portefølje")
+    p = Page("portfolio", "Porteføljeoverblik")
     p.header("ProjectGuard  ·  Porteføljeoverblik", NOTE)
     p.slicers()
     p.cards([("ProjectCurrent", "Antal projekter (aktuel)", "Projekter"),
@@ -260,7 +260,7 @@ def portfolio():
 
 
 def economy():
-    p = Page("economy", "Økonomi og risiko")
+    p = Page("economy", "Projektøkonomi og risiko")
     p.header("Økonomi og risiko over tid",
              "Beløb fra seneste snapshot pr. projekt  ·  EAC = faktisk omkostning + ETC  ·  CPI = earned value / "
              "faktisk omkostning  ·  SYNTETISKE demo-data, ikke NIRAS-data")
@@ -294,7 +294,7 @@ def economy():
 
 
 def external():
-    p = Page("external", "Ekstern kontekst")
+    p = Page("external", "Eksterne markedsforhold")
     p.header("Ekstern kontekst  ·  byggeomkostninger og løn",
              "Kilde: Danmarks Statistik, Statistikbanken (BYG43 og SBLON10P, åbent API)  ·  branchetal, ikke NIRAS' egne "
              "omkostninger  ·  projektdata i rapporten er SYNTETISKE")
