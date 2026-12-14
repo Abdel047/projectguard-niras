@@ -1,6 +1,6 @@
-# ProjectGuard – Intelligent Project Financial Risk Management
+# ProjectGuard – økonomisk risiko i projekter
 
-ProjectGuard er en prototype til **proaktiv projektøkonomisk risikostyring**. Den modtager projektøkonomiske data, estimerer med en prædiktiv ML-domænetjeneste sandsynligheden for, at et projekt overskrider sit budget, opretter risikoalarmer og understøtter korrigerende handlinger med fuld historik.
+ProjectGuard er en prototype, der hjælper projektledere og controllere med at opdage økonomisk risiko i projekter tidligere. Når månedens økonomi registreres, beregner en ML-domænetjeneste sandsynligheden for, at projektet ender mere end 5 % over budget. Ved høj risiko oprettes en alarm, og projektlederen registrerer korrigerende handlinger med fuld historik. Power BI giver ledelsen overblikket på tværs af porteføljen.
 
 > **Akademisk prototype** udviklet til eksamen på 6. semester, PBA Økonomi & IT, EK (fag 6.2 *Design, konstruktion og implementering af digitale løsninger*). Casen er NIRAS, men ProjectGuard er **ikke et NIRAS-produkt**, bruger **ingen NIRAS-data** og er ikke forbundet til NIRAS' systemer. Alle data er syntetiske.
 
@@ -22,16 +22,16 @@ flowchart LR
   H --> I[analytics-views] --> J[Power BI]
 ```
 
-## Webapplikationens sider
+## Webapplikationen
 
-| Side | Indhold |
+| Menupunkt | Indhold |
 |---|---|
-| Overblik | Porteføljens KPI'er (budget, Actual Cost, EAC, budgetafvigelse, højrisikoprojekter, aktive alarmer), risikoudvikling og projekter med højest risiko |
-| Projekter / projektside | Søgning og filtre, oprettelse af projekter, snapshot-registrering, økonomisk historik, risikohistorik og forklaring af seneste score |
-| Risikovurderinger | Alle vurderinger med modelversion og tidspunkt; sammenligning med EAC-reglen |
-| Alarmer | Aktive og afsluttede alarmer, korrigerende handlinger, afslutning med begrundelse og statushistorik |
-| Model | Modeltype og -version, faktiske testresultater (precision, recall, F1, ROC-AUC, Brier, confusion matrix, lead time) og begrænsninger |
-| Indstillinger | Risikogrænser, rollematrix, brugere og audit log (administrator) |
+| Overblik | Fire nøgletal (aktive projekter, projekter med høj risiko, åbne risikoalarmer, forventet budgetafvigelse) og de projekter, der kræver opmærksomhed |
+| Projekter | Søgning og filtre, oprettelse af projekter og projektsiden med budget, faktiske omkostninger, EAC, afvigelse, risikoscore, risikofaktorer, udvikling over tid og registrering af månedens økonomi |
+| Risikoalarmer | Hvorfor alarmen er oprettet, alvor, ansvarlig, korrigerende handlinger, afslutning med begrundelse og statushistorik |
+| Indstillinger | Risikogrænser, rollematrix, ML-modellens testresultater, alle risikovurderinger samt brugere og audit log (kun administrator) |
+
+Webappen bruges til den daglige opfølgning; analyser på tværs af porteføljen og over tid ligger i Power BI.
 
 Designet er inspireret af NIRAS' offentlige hjemmeside uden brug af logoet. Se [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 
@@ -119,6 +119,14 @@ cd frontend && npm install && npm run dev            # http://localhost:5173
 
 > **Windows-bemærkning:** Smart App Control kan blokere SQLAlchemys kompilerede udvidelse (`_row_cy`). Installér i så fald SQLAlchemy uden C-udvidelser: `set DISABLE_SQLALCHEMY_CEXT=1` og `pip install --force-reinstall --no-binary sqlalchemy SQLAlchemy==2.1.10`.
 
+## Sådan demonstreres løsningen
+
+1. Log ind som `controller` og se Overblik: hvilke projekter kræver opmærksomhed?
+2. Åbn et projekt med høj risiko og vis risikoscore, risikofaktorer og udvikling over tid.
+3. Registrér månedens økonomi på et aktivt projekt. Risikovurderingen beregnes med det samme.
+4. Log ind som `projektleder`, åbn alarmen under Risikoalarmer, registrér en handling og afslut alarmen.
+5. Vis API'et på http://localhost:8010/docs og Power BI-rapporten (porteføljeoverblik, projektøkonomi og risiko, eksterne markedsforhold).
+
 ## Test
 
 ```bash
@@ -126,7 +134,7 @@ cd backend
 pytest -v          # kræver PostgreSQL (docker compose up -d db); opretter selv projectguard_test
 ```
 
-Seneste lokale kørsel (14/12-2026): 33 testcases (32 testfunktioner, én kørt med to inputværdier), alle bestået; ruff uden fejl.
+Seneste lokale kørsel (14/12-2026): 33 testcases (32 testfunktioner, én kørt med to inputværdier), alle bestået; ruff uden fejl. Samme dag blev løsningen installeret fra en frisk kopi af repositoriet i et isoleret Docker-miljø, og forløbet snapshot → ML-vurdering → alarm → handling → lukning blev gennemført og kontrolleret i database og brugerflade.
 
 | Niveau | Fil | Indhold |
 |---|---|---|
@@ -164,9 +172,16 @@ JWT-autentificering, rollebaseret adgangskontrol (least privilege), bcrypt-hashe
 
 ## Brug af AI i koden
 
-Koden er udviklet med **agentic coding** i Claude Code (Anthropic, model Claude Opus 5.5) styret af den studerende. Claude har på baggrund af den studerendes krav og prompts skrevet størstedelen af koden, testene og konfigurationen. Den studerende har fastlagt problemformulering, case og krav samt gennemgået og godkendt resultatet. Commits, som Claude har skrevet, er markeret med `Co-Authored-By: Claude`. Al kode er kørt og testet lokalt, og testresultaterne er gemt. Se AI-deklarationen i eksamensrapporten for detaljer.
+Koden er udviklet med **agentic coding** i Claude Code (Anthropic, model Claude Opus 5.5) styret af Abdel fra projektgruppen. Claude har på baggrund af krav og prompts skrevet størstedelen af koden, testene og konfigurationen. Gruppen har fastlagt problemformulering, case og krav, og resultatet er gennemgået og afprøvet lokalt. Commits, som Claude har skrevet, er markeret med `Co-Authored-By: Claude`. Al kode er kørt og testet lokalt, og testresultaterne er gemt. Se AI-deklarationen i eksamensrapporten for detaljer.
 
 ML-modellen i løsningen er en del af den faglige besvarelse og ikke et AI-værktøj.
+
+## Begrænsninger
+
+- Alle data er syntetiske, og ML-modellen er ikke valideret på rigtige projekter.
+- Azure-deploymentet er kun beskrevet i Bicep og er ikke oprettet.
+- Ingen SSO, ERP-integration, belastningstest eller penetrationstest.
+- Prototypen er ikke produktionsklar.
 
 ## Licens og ansvar
 
