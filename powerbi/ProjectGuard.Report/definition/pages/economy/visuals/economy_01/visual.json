@@ -5,7 +5,7 @@
     "x": 0,
     "y": 0,
     "z": 1000,
-    "width": 1130,
+    "width": 1110,
     "height": 64,
     "tabOrder": 1000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Økonomi og risiko over tid",
+                    "value": "ProjectGuard  ·  Projektøkonomi og risiko",
                     "textStyle": {
                       "fontSize": "16pt",
                       "color": "#004C64",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Beløb fra seneste snapshot pr. projekt  ·  EAC = faktisk omkostning + ETC  ·  CPI = earned value / faktisk omkostning  ·  SYNTETISKE demo-data, ikke NIRAS-data",
+                    "value": "Tallene viser hvert projekts seneste registrering til og med den valgte måned  ·  EAC = faktiske omkostninger + restomkostninger  ·  SYNTETISKE data",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#58595B",

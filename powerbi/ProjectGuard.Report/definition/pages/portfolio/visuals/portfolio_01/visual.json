@@ -5,7 +5,7 @@
     "x": 0,
     "y": 0,
     "z": 1000,
-    "width": 1130,
+    "width": 1110,
     "height": 64,
     "tabOrder": 1000
   },
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Eksamensprojekt, ikke et officielt NIRAS-produkt  ·  SYNTETISKE demo-data, ikke NIRAS-data  ·  risiko = ML-modellens sandsynlighed for slutomkostning > budget × 1,05  ·  Høj ≥ 0,70, Middel ≥ 0,40",
+                    "value": "SYNTETISKE data, ikke et NIRAS-produkt  ·  Risikoscore = sandsynlighed for, at slutomkostningen overstiger budgettet med mere end 5 %  ·  Høj ≥ 70 %, Middel ≥ 40 %",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#58595B",

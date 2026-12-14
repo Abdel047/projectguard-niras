@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "economy_08",
   "position": {
-    "x": 520,
-    "y": 144,
+    "x": 268,
+    "y": 148,
     "z": 8000,
-    "width": 240,
-    "height": 80,
+    "width": 236,
+    "height": 84,
     "tabOrder": 8000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "FactSnapshot"
                     }
                   },
-                  "Property": "EAC (mio. kr.)"
+                  "Property": "Faktiske omkostninger (mio. kr.)"
                 }
               },
-              "queryRef": "FactSnapshot.EAC (mio. kr.)",
-              "nativeQueryRef": "EAC (mio. kr.)"
+              "queryRef": "FactSnapshot.Faktiske omkostninger (mio. kr.)",
+              "nativeQueryRef": "Faktiske omkostninger (mio. kr.)"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'EAC, mio. kr.'"
+                  "Value": "'Faktiske omkostninger, mio. kr.'"
                 }
               }
             },

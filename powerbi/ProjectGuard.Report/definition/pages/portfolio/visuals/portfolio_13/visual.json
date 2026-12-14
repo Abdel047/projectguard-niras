@@ -1,0 +1,321 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "portfolio_13",
+  "position": {
+    "x": 424,
+    "y": 248,
+    "z": 13000,
+    "height": 456,
+    "width": 840,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "project_number"
+                }
+              },
+              "queryRef": "ProjectCurrent.project_number",
+              "nativeQueryRef": "project_number",
+              "displayName": "Projekt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "ProjectCurrent.name",
+              "nativeQueryRef": "name",
+              "displayName": "Navn"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "project_manager"
+                }
+              },
+              "queryRef": "ProjectCurrent.project_manager",
+              "nativeQueryRef": "project_manager",
+              "displayName": "Projektleder"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "percent_complete"
+                }
+              },
+              "queryRef": "ProjectCurrent.percent_complete",
+              "nativeQueryRef": "percent_complete",
+              "displayName": "Fremdrift"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "estimate_at_completion"
+                }
+              },
+              "queryRef": "ProjectCurrent.estimate_at_completion",
+              "nativeQueryRef": "estimate_at_completion",
+              "displayName": "EAC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "budget_variance"
+                }
+              },
+              "queryRef": "ProjectCurrent.budget_variance",
+              "nativeQueryRef": "budget_variance",
+              "displayName": "Budget − EAC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "probability"
+                }
+              },
+              "queryRef": "ProjectCurrent.probability",
+              "nativeQueryRef": "probability",
+              "displayName": "Risikoscore"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "Risikoniveau"
+                }
+              },
+              "queryRef": "ProjectCurrent.Risikoniveau",
+              "nativeQueryRef": "Risikoniveau",
+              "displayName": "Risikoniveau"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectCurrent"
+                  }
+                },
+                "Property": "probability"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectCurrent.project_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "170D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectCurrent.name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectCurrent.project_manager"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "72D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectCurrent.percent_complete"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "112D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectCurrent.estimate_at_completion"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "112D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectCurrent.budget_variance"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectCurrent.probability"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectCurrent.Risikoniveau"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Projekter sorteret efter risikoscore (højeste først)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#333132'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "economy_10",
   "position": {
-    "x": 1024,
-    "y": 144,
+    "x": 772,
+    "y": 148,
     "z": 10000,
-    "width": 240,
-    "height": 80,
+    "width": 236,
+    "height": 84,
     "tabOrder": 10000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "FactSnapshot"
                     }
                   },
-                  "Property": "Projekter med EAC over budget"
+                  "Property": "Budgetafvigelse (mio. kr.)"
                 }
               },
-              "queryRef": "FactSnapshot.Projekter med EAC over budget",
-              "nativeQueryRef": "Projekter med EAC over budget"
+              "queryRef": "FactSnapshot.Budgetafvigelse (mio. kr.)",
+              "nativeQueryRef": "Budgetafvigelse (mio. kr.)"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projekter med EAC over budget'"
+                  "Value": "'Budgetafvigelse, mio. kr.'"
                 }
               }
             },

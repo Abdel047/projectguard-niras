@@ -2,90 +2,71 @@
 table FactSnapshot
 	lineageTag: f246883a-eb49-4b5c-b598-f22c71ca2874
 
-	measure 'Seneste EAC' = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE())
+	measure 'Faktiske omkostninger' =
+			VAR Slutdato = MAX(DimDate[Date])
+			VAR SidsteData = CALCULATE(MAX(FactSnapshot[period_end]), REMOVEFILTERS(DimDate))
+			VAR Resultat =
+			    SUMX(
+			        VALUES(DimProject[project_id]),
+			        VAR SenestePeriode =
+			            CALCULATE(MAX(FactSnapshot[period_end]), REMOVEFILTERS(DimDate), FactSnapshot[period_end] <= Slutdato)
+			        RETURN
+			            CALCULATE(SUM(FactSnapshot[actual_cost]), REMOVEFILTERS(DimDate), FactSnapshot[period_end] = SenestePeriode)
+			    )
+			RETURN
+			    IF(MIN(DimDate[Date]) > SidsteData, BLANK(), Resultat)
 		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
-		displayFolder: Mål
-		lineageTag: 9ba21c01-3d34-4619-a94d-cffb098225a3
+		displayFolder: Økonomi
+		lineageTag: 84d5ed4f-e683-4dc3-85ae-32e865b9917e
 
-	measure 'Forventet budgetafvigelse' = CALCULATE(SUM(FactSnapshot[budget_variance]), FactSnapshot[is_latest] = TRUE())
+	measure 'Forventet slutomkostning (EAC)' =
+			VAR Slutdato = MAX(DimDate[Date])
+			VAR SidsteData = CALCULATE(MAX(FactSnapshot[period_end]), REMOVEFILTERS(DimDate))
+			VAR Resultat =
+			    SUMX(
+			        VALUES(DimProject[project_id]),
+			        VAR SenestePeriode =
+			            CALCULATE(MAX(FactSnapshot[period_end]), REMOVEFILTERS(DimDate), FactSnapshot[period_end] <= Slutdato)
+			        RETURN
+			            CALCULATE(SUM(FactSnapshot[estimate_at_completion]), REMOVEFILTERS(DimDate), FactSnapshot[period_end] = SenestePeriode)
+			    )
+			RETURN
+			    IF(MIN(DimDate[Date]) > SidsteData, BLANK(), Resultat)
 		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
-		displayFolder: Mål
-		lineageTag: 156f3aa2-167b-4341-80b1-d9d46a203ca4
+		displayFolder: Økonomi
+		lineageTag: 80b0eaee-95a2-4a42-8e2a-cf9faecd16b8
 
-	measure 'Gns. CPI (seneste)' = CALCULATE(AVERAGE(FactSnapshot[cost_performance_index]), FactSnapshot[is_latest] = TRUE())
-		formatString: 0.00
-		displayFolder: Mål
-		lineageTag: 78067dd5-7ca9-4d94-892f-efaeb8190786
-
-	measure 'Projekter med EAC over budget' = CALCULATE(DISTINCTCOUNT(FactSnapshot[project_id]), FactSnapshot[is_latest] = TRUE(), FactSnapshot[budget_variance] < 0)
-		formatString: #,0
-		displayFolder: Mål
-		lineageTag: e247eb92-0b52-4385-ae32-82ed4500ddc2
-
-	measure 'Faktisk omkostning' = SUM(FactSnapshot[actual_cost])
+	measure Budgetafvigelse =
+			VAR Slutdato = MAX(DimDate[Date])
+			VAR SidsteData = CALCULATE(MAX(FactSnapshot[period_end]), REMOVEFILTERS(DimDate))
+			VAR Resultat =
+			    SUMX(
+			        VALUES(DimProject[project_id]),
+			        VAR SenestePeriode =
+			            CALCULATE(MAX(FactSnapshot[period_end]), REMOVEFILTERS(DimDate), FactSnapshot[period_end] <= Slutdato)
+			        RETURN
+			            CALCULATE(SUM(FactSnapshot[budget_variance]), REMOVEFILTERS(DimDate), FactSnapshot[period_end] = SenestePeriode)
+			    )
+			RETURN
+			    IF(MIN(DimDate[Date]) > SidsteData, BLANK(), Resultat)
 		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
-		displayFolder: Mål
-		lineageTag: b6188770-cf34-47ac-9ab6-5c3616f7b557
+		displayFolder: Økonomi
+		lineageTag: 9129f594-174a-4324-bb28-4c379039cc54
 
-	measure 'Forventet budgetafvigelse (mio. kr.)' = DIVIDE([Forventet budgetafvigelse], 1000000)
-		formatString: 0.0
-		displayFolder: Mål
-		lineageTag: 9d51642f-1172-4a44-958a-ac6df20e57e9
+	measure 'Faktiske omkostninger (mio. kr.)' = DIVIDE([Faktiske omkostninger], 1000000)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: Økonomi\Mio. kr.
+		lineageTag: b84a4b7a-9611-408d-9679-edeac0a60e0d
 
-	measure 'Actual Cost (seneste)' = CALCULATE(SUM(FactSnapshot[actual_cost]), FactSnapshot[is_latest] = TRUE())
-		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
-		displayFolder: Mål
-		lineageTag: f07cb8b3-c472-4f95-9722-7d2ec24a2de0
+	measure 'Forventet slutomkostning (mio. kr.)' = DIVIDE([Forventet slutomkostning (EAC)], 1000000)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: Økonomi\Mio. kr.
+		lineageTag: b0f00918-8106-4f19-94ba-2988614ce70c
 
-	measure 'Actual Cost (mio. kr.)' = DIVIDE([Actual Cost (seneste)], 1000000)
-		formatString: 0.0
-		displayFolder: Mål
-		lineageTag: fc690fdf-9984-4aeb-b3d4-b328b928f043
-
-	measure 'ETC (seneste)' = CALCULATE(SUM(FactSnapshot[estimate_to_complete]), FactSnapshot[is_latest] = TRUE())
-		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
-		displayFolder: Mål
-		lineageTag: 482d3a43-f2f4-4e91-bbcd-cdbfdf8adcdd
-
-	measure 'ETC (mio. kr.)' = DIVIDE([ETC (seneste)], 1000000)
-		formatString: 0.0
-		displayFolder: Mål
-		lineageTag: 4c966311-f313-4c8c-ac35-094f9d37b73c
-
-	measure 'EAC (mio. kr.)' = DIVIDE([Seneste EAC], 1000000)
-		formatString: 0.0
-		displayFolder: Mål
-		lineageTag: 3aa882ee-9ac2-40a1-8e33-1acdde15f695
-
-	measure 'Forventet overskridelse' = CALCULATE(-SUM(FactSnapshot[budget_variance]), FactSnapshot[is_latest] = TRUE(), FactSnapshot[budget_variance] < 0)
-		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
-		displayFolder: Mål
-		lineageTag: 0abcac8b-dcf7-45b5-ab79-637604f7888e
-
-	measure 'Forventet overskridelse (mio. kr.)' = DIVIDE([Forventet overskridelse], 1000000)
-		formatString: 0.0
-		displayFolder: Mål
-		lineageTag: 39d924b0-6c3e-4b0f-9d5a-c5be22550862
-
-	measure 'Kontraktværdi (projekter med EAC)' = SUMX(DimProject, VAR e = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE()) RETURN IF(NOT ISBLANK(e) && DimProject[contract_value] > 0, DimProject[contract_value]))
-		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
-		displayFolder: Mål
-		lineageTag: 6d331d4f-5d80-4742-b2af-dd89414c64ab
-
-	measure 'Forventet bruttoavance' = SUMX(DimProject, VAR e = CALCULATE(SUM(FactSnapshot[estimate_at_completion]), FactSnapshot[is_latest] = TRUE()) RETURN IF(NOT ISBLANK(e) && DimProject[contract_value] > 0, DimProject[contract_value] - e))
-		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
-		displayFolder: Mål
-		lineageTag: 13e709ba-fbca-4158-bc03-92d47e8ebf80
-
-	measure 'Forventet bruttoavance %' = DIVIDE([Forventet bruttoavance], [Kontraktværdi (projekter med EAC)])
-		formatString: 0.0 %;-0.0 %;0.0 %
-		displayFolder: Mål
-		lineageTag: 3c65cfe5-5f03-4212-b858-760f35024ff1
-
-	measure 'Faktisk omkostning (mio. kr.)' = DIVIDE([Faktisk omkostning], 1000000)
-		formatString: #,0.0
-		displayFolder: Mål
-		lineageTag: 6f1d2b7e-3c4a-4f5e-9a1b-2c3d4e5f6a71
+	measure 'Budgetafvigelse (mio. kr.)' = DIVIDE([Budgetafvigelse], 1000000)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: Økonomi\Mio. kr.
+		lineageTag: b92be98a-fc93-4fbf-b8ca-39897db1d4d6
 
 	column snapshot_id
 		dataType: string
@@ -107,11 +88,6 @@ table FactSnapshot
 		lineageTag: 62beaa5e-923f-4726-8f2d-148399650d34
 		summarizeBy: none
 		sourceColumn: period_end
-
-		variation Variation
-			isDefault
-			relationship: 1b3f22f8-1155-4320-ac6c-706b5aad5863
-			defaultHierarchy: LocalDateTable_3d3d24ec-b137-4f1d-beed-96b894467897.Datohierarki
 
 		annotation UnderlyingDateTimeDataType = Date
 
@@ -152,7 +128,7 @@ table FactSnapshot
 
 	column percent_complete
 		dataType: double
-		formatString: 0.0
+		formatString: 0" %"
 		lineageTag: 73d85211-f8f3-45f0-ab61-c46587d90079
 		summarizeBy: sum
 		sourceColumn: percent_complete
@@ -180,17 +156,19 @@ table FactSnapshot
 
 	column is_latest
 		dataType: boolean
+		isHidden
 		lineageTag: 3e8a3421-f86e-440a-9c5f-534acba79cdf
 		summarizeBy: none
 		sourceColumn: is_latest
 
 	partition FactSnapshot = m
 		mode: import
+		queryGroup: Facts
 		source =
 				let
 				    Source = PostgreSQL.Database(Server, Database),
-				    Data = Source{[Schema="analytics", Item="v_fact_financial_snapshot"]}[Data],
-				    Typed = Table.TransformColumnTypes(Data, {
+				    Navigation = Source{[Schema="analytics", Item="v_fact_financial_snapshot"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Navigation, {
 				        {"snapshot_id", type text},
 				        {"project_id", type text},
 				        {"period_end", type date},
@@ -206,5 +184,5 @@ table FactSnapshot
 				        {"is_latest", type logical}
 				    })
 				in
-				    Typed
+				    #"Changed Type"
 

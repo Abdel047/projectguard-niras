@@ -6,7 +6,7 @@
   [afl] = afledt tone, beregnet af gruppen til tekst/baggrunde (kontrast kontrolleret, se dokumentet).
   Tailwinds standardfarver er slået fra, så der ikke sniger sig generiske farver ind.
 */
-@theme {
+@theme static {
   --color-*: initial;
   --color-white: #ffffff;
   --color-black: #000000;

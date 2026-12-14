@@ -1,136 +1,46 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "economy_11",
   "position": {
-    "x": 16,
-    "y": 236,
+    "x": 1024,
+    "y": 148,
     "z": 11000,
-    "height": 228,
-    "width": 616,
+    "width": 236,
+    "height": 84,
     "tabOrder": 11000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "card",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimProject"
-                    }
-                  },
-                  "Property": "Projekttype"
-                }
-              },
-              "queryRef": "DimProject.Projekttype",
-              "nativeQueryRef": "Projekttype",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimProject"
+                      "Entity": "FactAssessment"
                     }
                   },
-                  "Property": "Samlet working budget (mio. kr.)"
+                  "Property": "Risikoscore"
                 }
               },
-              "queryRef": "DimProject.Samlet working budget (mio. kr.)",
-              "nativeQueryRef": "Samlet working budget (mio. kr.)",
-              "displayName": "Budget"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactSnapshot"
-                    }
-                  },
-                  "Property": "Actual Cost (mio. kr.)"
-                }
-              },
-              "queryRef": "FactSnapshot.Actual Cost (mio. kr.)",
-              "nativeQueryRef": "Actual Cost (mio. kr.)",
-              "displayName": "Faktisk omkostning"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactSnapshot"
-                    }
-                  },
-                  "Property": "EAC (mio. kr.)"
-                }
-              },
-              "queryRef": "FactSnapshot.EAC (mio. kr.)",
-              "nativeQueryRef": "EAC (mio. kr.)",
-              "displayName": "EAC"
+              "queryRef": "FactAssessment.Risikoscore",
+              "nativeQueryRef": "Risikoscore"
             }
           ]
         }
       }
     },
     "objects": {
-      "categoryAxis": [
+      "labels": [
         {
           "properties": {
-            "showAxisTitle": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "40L"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
+                  "Value": "1D"
                 }
               }
             }
@@ -165,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Budget, faktisk omkostning og EAC pr. projekttype (mio. kr.)'"
+                  "Value": "'Risikoscore (gns.)'"
                 }
               }
             },

@@ -2,20 +2,25 @@
 table ProjectCurrent
 	lineageTag: 82d06a56-b071-4898-91b1-3d98b31c7c62
 
-	measure 'Projekter med høj risiko' = CALCULATE(COUNTROWS(ProjectCurrent), ProjectCurrent[risk_level] = "HIGH")
+	measure 'Projekter med høj risiko' = CALCULATE(COUNTROWS(ProjectCurrent), ProjectCurrent[risk_level] = "HIGH", ProjectCurrent[status] = "ACTIVE")
 		formatString: #,0
-		displayFolder: Mål
+		displayFolder: Portefølje
 		lineageTag: 8153fb4d-506d-407b-b766-40840ee35704
 
-	measure 'Andel med høj risiko' = DIVIDE([Projekter med høj risiko], COUNTROWS(ProjectCurrent))
+	measure 'Andel med høj risiko' = DIVIDE([Projekter med høj risiko], [Aktive projekter])
 		formatString: 0.0 %;-0.0 %;0.0 %
-		displayFolder: Mål
+		displayFolder: Portefølje
 		lineageTag: 25eb8d6e-a5eb-42a4-85e3-781fa3dc02dc
 
-	measure 'Antal projekter (aktuel)' = COUNTROWS(ProjectCurrent)
+	measure 'Aktive projekter' = CALCULATE(COUNTROWS(ProjectCurrent), ProjectCurrent[status] = "ACTIVE")
 		formatString: #,0
-		displayFolder: Mål
+		displayFolder: Portefølje
 		lineageTag: 00cea4b8-3198-4fe6-858f-b1ca4cdde1c8
+
+	measure 'Data til og med' = MAX(ProjectCurrent[period_end])
+		formatString: dd-mm-yyyy
+		displayFolder: Portefølje
+		lineageTag: c2fde2e2-6f56-4f20-a5db-b9e5e5e78d74
 
 	column project_id
 		dataType: string
@@ -38,6 +43,7 @@ table ProjectCurrent
 
 	column project_type
 		dataType: string
+		isHidden
 		lineageTag: 50b52256-b61f-4ce6-b4c2-1c88ce7d9004
 		summarizeBy: none
 		sourceColumn: project_type
@@ -50,6 +56,7 @@ table ProjectCurrent
 
 	column status
 		dataType: string
+		isHidden
 		lineageTag: 4115921a-6c51-4e18-aec2-8257340e3c5d
 		summarizeBy: none
 		sourceColumn: status
@@ -67,11 +74,6 @@ table ProjectCurrent
 		lineageTag: cdd5cf3c-1c7c-4be6-987f-c1cecc410385
 		summarizeBy: none
 		sourceColumn: period_end
-
-		variation Variation
-			isDefault
-			relationship: 0cd0521f-fd53-4433-8f2d-0363fdbff971
-			defaultHierarchy: LocalDateTable_77be4fc8-7e37-484f-9348-9acf0e61440f.Datohierarki
 
 		annotation UnderlyingDateTimeDataType = Date
 
@@ -98,7 +100,7 @@ table ProjectCurrent
 
 	column percent_complete
 		dataType: double
-		formatString: 0.0
+		formatString: 0" %"
 		lineageTag: 7340e222-d3bf-4766-a0fd-3ad88d02bba1
 		summarizeBy: sum
 		sourceColumn: percent_complete
@@ -112,19 +114,21 @@ table ProjectCurrent
 
 	column probability
 		dataType: double
-		formatString: 0.00
+		formatString: 0 %;-0 %;0 %
 		lineageTag: 336418c4-63dc-467e-81a6-53d288d9c136
 		summarizeBy: sum
 		sourceColumn: probability
 
 	column risk_level
 		dataType: string
+		isHidden
 		lineageTag: f0ad55c3-fe0e-4b43-988f-8bce5fc71ee2
 		summarizeBy: none
 		sourceColumn: risk_level
 
 	column baseline_flag
 		dataType: boolean
+		isHidden
 		lineageTag: f8d74263-cc72-47e0-a805-23009490072c
 		summarizeBy: none
 		sourceColumn: baseline_flag
@@ -161,11 +165,12 @@ table ProjectCurrent
 
 	partition ProjectCurrent = m
 		mode: import
+		queryGroup: Facts
 		source =
 				let
 				    Source = PostgreSQL.Database(Server, Database),
-				    Data = Source{[Schema="analytics", Item="v_project_current"]}[Data],
-				    Typed = Table.TransformColumnTypes(Data, {
+				    Navigation = Source{[Schema="analytics", Item="v_project_current"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Navigation, {
 				        {"project_id", type text},
 				        {"project_number", type text},
 				        {"name", type text},
@@ -184,5 +189,5 @@ table ProjectCurrent
 				        {"baseline_flag", type logical}
 				    })
 				in
-				    Typed
+				    #"Changed Type"
 

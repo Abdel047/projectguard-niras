@@ -99,24 +99,24 @@ export default function ProjectsPage() {
           <div className="overflow-x-auto">
             <table className="min-w-full">
               <thead><tr>
-                <th className="th">Projekt</th><th className="th">Type</th><th className="th">Status</th>
-                <th className="th text-right">Budget</th><th className="th text-right">Fremdrift</th><th className="th text-right">Budgetforbrug</th>
-                <th className="th text-right">Afvigelse</th><th className="th text-right">Risikoscore</th>
+                <th className="th">Projekt</th><th className="th">Projektleder</th><th className="th">Type</th><th className="th">Status</th>
+                <th className="th text-right">Budget</th><th className="th text-right">Forventet slutomkostning</th>
+                <th className="th text-right">Afvigelse</th><th className="th text-right">Fremdrift</th><th className="th text-right">Risikoscore</th>
               </tr></thead>
               <tbody className="divide-y divide-rock-200">
                 {projects.data.map((p) => {
                   const a = latest.get(p.id);
-                  const burn = p.latest ? (p.latest.actual_cost / p.working_budget) * 100 : null;
                   return (
                     <tr key={p.id} className="hover:bg-spirit-50">
                       <td className="td"><Link to={`/projects/${p.id}`} className="link">{p.project_number}</Link>
-                        <div className="text-xs text-rock-500">{p.name} · {p.project_manager}</div></td>
+                        <div className="text-xs text-rock-500">{p.name}</div></td>
+                      <td className="td text-rock-600">{p.project_manager}</td>
                       <td className="td text-rock-500">{PROJECT_TYPES[p.project_type] ?? p.project_type}</td>
                       <td className="td"><StatusBadge status={p.status} /></td>
                       <td className="td text-right tabular-nums">{mio(p.working_budget)}</td>
-                      <td className="td text-right tabular-nums">{p.latest ? pct(p.latest.percent_complete) : "–"}</td>
-                      <td className={`td text-right tabular-nums ${burn !== null && p.latest && burn > p.latest.percent_complete + 10 ? "text-lava-700" : ""}`}>{burn !== null ? pct(burn) : "–"}</td>
+                      <td className="td text-right tabular-nums">{p.latest ? mio(p.latest.estimate_at_completion) : "–"}</td>
                       <td className={`td text-right tabular-nums ${p.latest && p.latest.budget_variance < 0 ? "text-lava-700" : ""}`}>{p.latest ? amount(p.latest.budget_variance) : "–"}</td>
+                      <td className="td text-right tabular-nums">{p.latest ? pct(p.latest.percent_complete) : "–"}</td>
                       <td className="td text-right">{a ? <span className="inline-flex items-center gap-2"><span className="tabular-nums text-rock-500">{prob(a.probability)}</span><RiskBadge level={a.risk_level} /></span> : <span className="text-rock-400">Ikke vurderet</span>}</td>
                     </tr>
                   );

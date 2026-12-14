@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hvorfor ekstern data?",
+                    "value": "Hvad viser siden?",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#004C64",
@@ -32,7 +32,32 @@
               {
                 "textRuns": [
                   {
-                    "value": "Byggeri er NIRAS' største sektor (22,5 % af omsætningen, AR 2025 s. 5). Stigende material- og arbejdsomkostninger presser især fastprisprojekter (AR 2024 s. 31). Løn er rådgivningsprojekternes største omkostning.",
+                    "value": "Udviklingen i byggeomkostninger og lønninger uden for projekterne. Byggeri er NIRAS' største sektor (22,5 % af omsætningen, NIRAS 2026, s. 5), og løn er rådgivningsprojekternes største omkostning.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#333132",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sådan kan tallene bruges",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#004C64",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ved budgettering og prisfastsættelse af fastprisprojekter: stiger indeksene hurtigere end forudsat i budgettet, er der større risiko for, at projektets slutomkostning overstiger budgettet.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#333132",
@@ -57,7 +82,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Indeksene er brancheniveau. De indgår ikke i ML-modellen, fordi de syntetiske projektdata ikke er knyttet til faktiske kalenderperioder. En sammenhæng med projektrisiko er en hypotese til en pilot.",
+                    "value": "Indeksene er branchetal og indgår ikke i ML-modellen. De syntetiske projektdata er ikke knyttet til faktiske kalenderperioder, så en sammenhæng med projektrisiko er en hypotese til en pilot.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#333132",
@@ -82,32 +107,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "EAC = faktisk omkostning + estimat til færdiggørelse. Budget − EAC < 0 = forventet overskridelse. CPI < 1 = dyrere end planlagt. EAC-regel = simpel baseline (rapporteret EAC > budget × 1,05).",
-                    "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#333132",
-                      "fontFamily": "Segoe UI"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Datagrundlag",
-                    "textStyle": {
-                      "fontSize": "12pt",
-                      "color": "#004C64",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Projekter, snapshots, vurderinger og alarmer er syntetiske demo-data fra ProjectGuard (analytics-views, read-only rolle). ML-modellen er trænet på syntetiske data og er ikke valideret hos NIRAS.",
+                    "value": "BYG43: hovedindeks for boliger, delindeks i alt, opdelt på materialer og arbejdsomkostninger. SBLON10P: standardberegnet lønindeks for branche N, F og alle brancher.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#333132",

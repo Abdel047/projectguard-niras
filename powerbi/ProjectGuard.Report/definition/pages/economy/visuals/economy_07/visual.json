@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "economy_07",
   "position": {
-    "x": 268,
-    "y": 144,
+    "x": 16,
+    "y": 148,
     "z": 7000,
-    "width": 240,
-    "height": 80,
+    "width": 236,
+    "height": 84,
     "tabOrder": 7000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactSnapshot"
+                      "Entity": "DimProject"
                     }
                   },
-                  "Property": "Actual Cost (mio. kr.)"
+                  "Property": "Budget (mio. kr.)"
                 }
               },
-              "queryRef": "FactSnapshot.Actual Cost (mio. kr.)",
-              "nativeQueryRef": "Actual Cost (mio. kr.)"
+              "queryRef": "DimProject.Budget (mio. kr.)",
+              "nativeQueryRef": "Budget (mio. kr.)"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faktisk omkostning, mio. kr.'"
+                  "Value": "'Budget, mio. kr.'"
                 }
               }
             },

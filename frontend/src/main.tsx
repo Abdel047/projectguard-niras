@@ -29,11 +29,21 @@ const PrototypeNotice = () => (
   </div>
 );
 
-function Wordmark({ inverted = false }: { inverted?: boolean }) {
+// NIRAS-logoet ligger kun lokalt (public/brand er udeladt i git). Mangler filen, vises kun ProjectGuard.
+function Logo() {
+  const [ok, setOk] = useState(true);
+  if (!ok) return null;
+  return <img src="/brand/niras-logo.png" alt="NIRAS" className="h-7 w-auto border-r border-rock-200 pr-3" onError={() => setOk(false)} />;
+}
+
+function Wordmark() {
   return (
-    <span className="flex items-baseline gap-2">
-      <span className={`text-lg font-bold tracking-tight ${inverted ? "text-white" : "text-rock-800"}`}>ProjectGuard</span>
-      <span className={`hidden text-xs sm:inline ${inverted ? "text-rock-300" : "text-rock-500"}`}>Økonomisk risikoopfølgning i projekter</span>
+    <span className="flex items-center gap-3">
+      <Logo />
+      <span className="flex items-baseline gap-2">
+        <span className="text-lg font-bold tracking-tight text-spirit-700">ProjectGuard</span>
+        <span className="hidden text-xs text-rock-500 sm:inline">Økonomisk risikoopfølgning i projekter</span>
+      </span>
     </span>
   );
 }
@@ -43,15 +53,15 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <PrototypeNotice />
-      <header className="border-t-4 border-lava-600 bg-rock-800 text-white">
+      <header className="border-b border-rock-200 bg-white">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pt-3 md:px-8">
-          <NavLink to="/" aria-label="ProjectGuard forside"><Wordmark inverted /></NavLink>
+          <NavLink to="/" aria-label="ProjectGuard forside"><Wordmark /></NavLink>
           <div className="flex items-center gap-4 text-sm">
             <span className="text-right leading-tight">
               <span className="block font-semibold">{user?.full_name}</span>
-              <span className="block text-xs text-rock-300">{user && ROLE_LABEL[user.role]}</span>
+              <span className="block text-xs text-rock-500">{user && ROLE_LABEL[user.role]}</span>
             </span>
-            <button onClick={logout} className="border border-rock-300 px-3 py-1 text-xs font-semibold text-white hover:bg-rock-700">Log ud</button>
+            <button onClick={logout} className="btn-secondary px-3 py-1 text-xs">Log ud</button>
           </div>
         </div>
         <nav aria-label="Hovedmenu" className="mx-auto max-w-[1400px] overflow-x-auto px-4 md:px-8">
@@ -59,7 +69,7 @@ function Shell({ children }: { children: ReactNode }) {
             {NAV.map((n) => (
               <li key={n.to}>
                 <NavLink to={n.to} end={n.to === "/"}
-                  className={({ isActive }) => `block border-b-4 px-3 py-2.5 text-sm font-semibold ${isActive ? "border-spirit-400 text-white" : "border-transparent text-rock-200 hover:text-white"}`}>
+                  className={({ isActive }) => `block border-b-4 px-3 py-2.5 text-sm font-semibold ${isActive ? "border-spirit-700 text-spirit-700" : "border-transparent text-rock-600 hover:border-rock-200 hover:text-spirit-700"}`}>
                   {n.da}
                 </NavLink>
               </li>
@@ -90,7 +100,7 @@ function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <PrototypeNotice />
-      <div className="border-t-4 border-lava-600 bg-rock-800 px-4 py-4 md:px-8"><Wordmark inverted /></div>
+      <div className="border-b border-rock-200 bg-white px-4 py-4 md:px-8"><Wordmark /></div>
       <div className="flex flex-1 items-start justify-center p-4 pt-12 md:pt-20">
         <form onSubmit={submit} className="card w-full max-w-sm p-8">
           <h1 className="text-xl font-bold">Log ind</h1>

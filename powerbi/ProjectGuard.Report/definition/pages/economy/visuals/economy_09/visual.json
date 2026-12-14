@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "economy_09",
   "position": {
-    "x": 772,
-    "y": 144,
+    "x": 520,
+    "y": 148,
     "z": 9000,
-    "width": 240,
-    "height": 80,
+    "width": 236,
+    "height": 84,
     "tabOrder": 9000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "FactSnapshot"
                     }
                   },
-                  "Property": "Gns. CPI (seneste)"
+                  "Property": "Forventet slutomkostning (mio. kr.)"
                 }
               },
-              "queryRef": "FactSnapshot.Gns. CPI (seneste)",
-              "nativeQueryRef": "Gns. CPI (seneste)"
+              "queryRef": "FactSnapshot.Forventet slutomkostning (mio. kr.)",
+              "nativeQueryRef": "Forventet slutomkostning (mio. kr.)"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gns. CPI'"
+                  "Value": "'EAC, mio. kr.'"
                 }
               }
             },

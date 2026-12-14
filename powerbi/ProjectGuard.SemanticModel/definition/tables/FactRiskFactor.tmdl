@@ -1,0 +1,72 @@
+/// Risikofaktorer i projektets seneste ML-vurdering (bidrag i procentpoint).
+table FactRiskFactor
+	lineageTag: 24cf185a-7e34-457c-8f12-e339de31d05a
+
+	measure 'Bidrag til risikoscore (pp)' = AVERAGE(FactRiskFactor[contribution_pp])
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Risiko
+		lineageTag: 9aa60c27-9113-445d-b187-eadfcfbb5390
+
+	column assessment_id
+		dataType: string
+		isHidden
+		lineageTag: 50888699-3788-414d-bc88-ea0551ad1203
+		summarizeBy: none
+		sourceColumn: assessment_id
+
+	column project_id
+		dataType: string
+		isHidden
+		lineageTag: 52e05b2b-b0be-49b7-b79a-b98faf2136d3
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column factor_rank
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e00ef162-58ff-48d6-9bd7-87e1e38c898d
+		summarizeBy: none
+		sourceColumn: factor_rank
+
+	column feature
+		dataType: string
+		isHidden
+		lineageTag: e63ef00b-212e-44bb-89b6-24f6f7eb074c
+		summarizeBy: none
+		sourceColumn: feature
+
+	column factor_name
+		dataType: string
+		lineageTag: 86817609-a63a-4a3b-8984-276316dd7598
+		summarizeBy: none
+		sourceColumn: factor_name
+
+	column contribution_pp
+		dataType: double
+		isHidden
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 4a32e942-7c45-44d7-a40f-40b38a1fadcf
+		summarizeBy: sum
+		sourceColumn: contribution_pp
+
+	partition FactRiskFactor = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Navigation = Source{[Schema="analytics", Item="v_fact_risk_factor"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Navigation, {
+				        {"assessment_id", type text},
+				        {"project_id", type text},
+				        {"factor_rank", Int64.Type},
+				        {"feature", type text},
+				        {"factor_name", type text},
+				        {"contribution_pp", type number}
+				    })
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

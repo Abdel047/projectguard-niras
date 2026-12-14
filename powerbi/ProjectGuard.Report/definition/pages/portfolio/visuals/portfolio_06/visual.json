@@ -3,10 +3,10 @@
   "name": "portfolio_06",
   "position": {
     "x": 16,
-    "y": 144,
+    "y": 148,
     "z": 6000,
-    "width": 240,
-    "height": 80,
+    "width": 194,
+    "height": 84,
     "tabOrder": 6000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "ProjectCurrent"
                     }
                   },
-                  "Property": "Antal projekter (aktuel)"
+                  "Property": "Aktive projekter"
                 }
               },
-              "queryRef": "ProjectCurrent.Antal projekter (aktuel)",
-              "nativeQueryRef": "Antal projekter (aktuel)"
+              "queryRef": "ProjectCurrent.Aktive projekter",
+              "nativeQueryRef": "Aktive projekter"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projekter'"
+                  "Value": "'Aktive projekter'"
                 }
               }
             },

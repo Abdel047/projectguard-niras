@@ -3,9 +3,9 @@
   "name": "external_04",
   "position": {
     "x": 16,
-    "y": 398,
+    "y": 400,
     "z": 4000,
-    "height": 306,
+    "height": 304,
     "width": 840,
     "tabOrder": 4000
   },
@@ -254,19 +254,6 @@
       ]
     },
     "visualContainerObjects": {
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {
@@ -280,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lønudvikling: standardberegnet lønindeks, private virksomheder (SBLON10P)'"
+                  "Value": "'Standardberegnet lønindeks, virksomheder og organisationer, SBLON10P (indeks, 2016 = 100)'"
                 }
               }
             },

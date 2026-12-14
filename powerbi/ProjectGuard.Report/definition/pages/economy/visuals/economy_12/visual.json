@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "economy_12",
   "position": {
-    "x": 648,
-    "y": 236,
+    "x": 16,
+    "y": 248,
     "z": 12000,
-    "height": 228,
+    "height": 220,
     "width": 616,
     "tabOrder": 12000
   },
@@ -42,12 +42,27 @@
                       "Entity": "FactSnapshot"
                     }
                   },
-                  "Property": "Faktisk omkostning (mio. kr.)"
+                  "Property": "Faktiske omkostninger (mio. kr.)"
                 }
               },
-              "queryRef": "FactSnapshot.Faktisk omkostning (mio. kr.)",
-              "nativeQueryRef": "Faktisk omkostning (mio. kr.)",
-              "displayName": "Faktisk omkostning, mio. kr."
+              "queryRef": "FactSnapshot.Faktiske omkostninger (mio. kr.)",
+              "nativeQueryRef": "Faktiske omkostninger (mio. kr.)",
+              "displayName": "Faktiske omkostninger"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSnapshot"
+                    }
+                  },
+                  "Property": "Forventet slutomkostning (mio. kr.)"
+                }
+              },
+              "queryRef": "FactSnapshot.Forventet slutomkostning (mio. kr.)",
+              "nativeQueryRef": "Forventet slutomkostning (mio. kr.)",
+              "displayName": "EAC"
             }
           ]
         }
@@ -86,22 +101,29 @@
             }
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
-      "visualHeader": [
+      ],
+      "legend": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }
           }
         }
-      ],
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -115,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Økonomisk udvikling: akkumuleret faktisk omkostning pr. måned (mio. kr.)'"
+                  "Value": "'Økonomisk udvikling (mio. kr.)'"
                 }
               }
             },

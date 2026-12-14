@@ -4,17 +4,17 @@ table DimProject
 
 	measure 'Antal projekter' = COUNTROWS(DimProject)
 		formatString: #,0
-		displayFolder: Mål
+		displayFolder: Økonomi
 		lineageTag: f3672a4b-e411-41c4-ace4-dd9ff7ae62f5
 
-	measure 'Samlet working budget' = SUM(DimProject[working_budget])
+	measure Budget = SUM(DimProject[working_budget])
 		formatString: #,0 "kr.";-#,0 "kr.";#,0 "kr."
-		displayFolder: Mål
+		displayFolder: Økonomi
 		lineageTag: 926d615d-f58c-49a5-9b96-fb97618efd40
 
-	measure 'Samlet working budget (mio. kr.)' = DIVIDE([Samlet working budget], 1000000)
-		formatString: 0.0
-		displayFolder: Mål
+	measure 'Budget (mio. kr.)' = DIVIDE([Budget], 1000000)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: Økonomi
 		lineageTag: b0e68a68-16bd-4d33-93e7-a9f4c3d7c86d
 
 	column project_id
@@ -38,6 +38,7 @@ table DimProject
 
 	column project_type
 		dataType: string
+		isHidden
 		lineageTag: 34e3c970-7715-4467-bc98-20270d1bdb76
 		summarizeBy: none
 		sourceColumn: project_type
@@ -55,11 +56,6 @@ table DimProject
 		summarizeBy: none
 		sourceColumn: start_date
 
-		variation Variation
-			isDefault
-			relationship: 2a004c02-3ac3-48cc-9150-6cffeb32727d
-			defaultHierarchy: LocalDateTable_2fe147da-8817-4091-9fe7-b99a2b1ac111.Datohierarki
-
 		annotation UnderlyingDateTimeDataType = Date
 
 	column planned_end_date
@@ -69,21 +65,18 @@ table DimProject
 		summarizeBy: none
 		sourceColumn: planned_end_date
 
-		variation Variation
-			isDefault
-			relationship: 70e62d1e-f3e5-4ae1-84f3-1ce591c629c3
-			defaultHierarchy: LocalDateTable_a8a74ef6-8992-4ae7-a9c9-948ba8d5a0d1.Datohierarki
-
 		annotation UnderlyingDateTimeDataType = Date
 
 	column status
 		dataType: string
+		isHidden
 		lineageTag: 1038fcd6-d738-4745-a1f9-645e80c0eb6a
 		summarizeBy: none
 		sourceColumn: status
 
 	column currency
 		dataType: string
+		isHidden
 		lineageTag: 8630f558-6dbb-4183-9b06-ca87376b874c
 		summarizeBy: none
 		sourceColumn: currency
@@ -132,11 +125,12 @@ table DimProject
 
 	partition DimProject = m
 		mode: import
+		queryGroup: Dimensions
 		source =
 				let
 				    Source = PostgreSQL.Database(Server, Database),
-				    Data = Source{[Schema="analytics", Item="v_dim_project"]}[Data],
-				    Typed = Table.TransformColumnTypes(Data, {
+				    Navigation = Source{[Schema="analytics", Item="v_dim_project"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Navigation, {
 				        {"project_id", type text},
 				        {"project_number", type text},
 				        {"name", type text},
@@ -152,5 +146,5 @@ table DimProject
 				        {"planned_duration_days", Int64.Type}
 				    })
 				in
-				    Typed
+				    #"Changed Type"
 

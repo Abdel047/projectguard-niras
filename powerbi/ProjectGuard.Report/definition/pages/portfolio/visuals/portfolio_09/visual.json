@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "portfolio_09",
   "position": {
-    "x": 772,
-    "y": 144,
+    "x": 646,
+    "y": 148,
     "z": 9000,
-    "width": 240,
-    "height": 80,
+    "width": 194,
+    "height": 84,
     "tabOrder": 9000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "FactAlert"
                     }
                   },
-                  "Property": "Åbne alarmer"
+                  "Property": "Åbne risikoalarmer"
                 }
               },
-              "queryRef": "FactAlert.Åbne alarmer",
-              "nativeQueryRef": "Åbne alarmer"
+              "queryRef": "FactAlert.Åbne risikoalarmer",
+              "nativeQueryRef": "Åbne risikoalarmer"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Åbne alarmer'"
+                  "Value": "'Åbne risikoalarmer'"
                 }
               }
             },

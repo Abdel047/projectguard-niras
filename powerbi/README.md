@@ -10,15 +10,19 @@ Begge bruger **Import-tilstand**. Filen indeholder de senest indlæste demo-data
 
 | Side | Indhold | Beslutning |
 |---|---|---|
-| Porteføljeoverblik | Antal projekter, projekter og andel med høj risiko, åbne alarmer, samlet budgetafvigelse, risikofordeling og prioriteret projektliste | Hvilke projekter skal gennemgås nu? |
-| Projektøkonomi og risiko | Budget, faktisk omkostning og EAC pr. projekttype, gns. CPI, omkostningsudvikling, ML-risikovurderinger og risikoudvikling pr. måned | Bliver økonomien og risikobilledet bedre eller værre? |
-| Eksterne markedsforhold | Byggeomkostningsindeks (BYG43) og lønindeks (SBLON10P) fra Danmarks Statistik, definitioner og datagrundlag | Hvilket omkostningspres ligger uden for projekterne? |
+| Porteføljeoverblik | Aktive projekter, projekter og andel med høj risiko, åbne risikoalarmer, budgetafvigelse, dato for seneste data, risikofordeling pr. projekttype og projekter sorteret efter risikoscore | Hvilke projekter skal gennemgås nu? |
+| Projektøkonomi og risiko | Budget, faktiske omkostninger, EAC, budgetafvigelse og risikoscore pr. valgt måned; økonomisk udvikling, risikoudvikling, beløb pr. projekttype og risikofaktorer i seneste vurdering | Bliver økonomien og risikobilledet bedre eller værre, og hvorfor? |
+| Eksterne markedsforhold | Byggeomkostningsindeks for boliger (BYG43, 2021 = 100) og standardberegnet lønindeks (SBLON10P, 2016 = 100) fra Danmarks Statistik | Hvilket omkostningspres ligger uden for projekterne? (Indgår ikke i ML-modellen) |
 
 **Datakilder:** (1) schemaet `analytics` i ProjectGuard (read-only views, ADR-0007) og (2) Danmarks Statistiks åbne API (BYG43 og SBLON10P).
 
-**Model:** stjernemodel med DimProject og DimDate som dimensioner og FactSnapshot, FactAssessment og FactAlert som fakta. ProjectCurrent er en læsemodel med én række pr. projekt (seneste snapshot og seneste vurdering). Den er koblet 1:1 til DimProject med filtrering i begge retninger, så alle nøgletal følger et klik i rapporten. Beregnede kolonner oversætter koder til dansk (fx HIGH → Høj, BUILDINGS → Byggeri). Risikogrænser: Høj ≥ 0,70 og Middel ≥ 0,40.
+**Power Query:** forespørgslerne er ordnet i grupperne *Parameters* (Server, Database), *Dimensions*, *Facts* og *External Data*. Trinene har standardnavne (Source, Navigation, Changed Type osv.). PostgreSQL-forespørgslerne folder til databasen, fordi de kun læser views og ændrer datatyper. Der står ingen adgangskoder i M-koden.
 
-**Tema:** NIRAS-farver aflæst på niras.dk 14/12-2026 (spirit #004C64, blue #58C5C7, rock #333132/#58595B/#D1D3D4; risiko: #BA1223, #F68B1F, #36706B). Skrifttypen er Segoe UI. Temaet ligger i `ProjectGuard_NIRAS_theme.json`. NIRAS-logoet lægges kun lokalt (`StaticResources/RegisteredResources/niras_logo.png`, udeladt i git). Rapporten er et eksamensprojekt og ikke et officielt NIRAS-produkt.
+**Model:** stjernemodel med DimProject og DimDate som dimensioner og FactSnapshot, FactAssessment, FactAlert og FactRiskFactor som fakta (1:* og filtrering i én retning). DimDate er markeret som datotabel, og automatisk dato/klokkeslæt er slået fra. ProjectCurrent er en læsemodel med én række pr. projekt (seneste snapshot og seneste vurdering), koblet 1:1 til DimProject. FactRiskFactor kommer fra viewet `analytics.v_fact_risk_factor` (migration 0003) og indeholder bidragene i den seneste vurdering pr. projekt. Tekniske kolonner er skjult. Risikogrænser: Høj ≥ 0,70 og Middel ≥ 0,40.
+
+**DAX:** målene ligger i visningsmapperne Portefølje, Økonomi, Risiko, Alarmer og Eksterne data. Beløb og risikoscore tager hvert projekts seneste registrering til og med den valgte periode, så snapshots og vurderinger ikke lægges sammen på tværs af måneder. Uden datofilter svarer tallene til webappen (fx budgetafvigelse −3,6 mio. kr. og 7 projekter med høj risiko).
+
+**Tema:** `NIRAS-PowerBI-Theme.json` (også registreret i rapporten). Farverne er aflæst på niras.dk 14/12-2026: spirit #004C64/#2D657D, blue #58C5C7, flade #E3F3F1, tekst #333132/#58595B, kanter #D1D3D4. Statusfarver: høj #BA1223 (logoets rød), middel #F68B1F, lav #36706B. Skrifttypen er Segoe UI. NIRAS-logoet lægges kun lokalt (`StaticResources/RegisteredResources/niras_logo.png`, udeladt i git). Rapporten er et eksamensprojekt og ikke et officielt NIRAS-produkt.
 
 **Opdatering fra databasen:**
 1. Start stacken: `docker compose up -d`.

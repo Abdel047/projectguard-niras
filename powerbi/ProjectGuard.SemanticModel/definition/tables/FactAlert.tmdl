@@ -4,32 +4,32 @@ table FactAlert
 
 	measure 'Antal alarmer' = COUNTROWS(FactAlert)
 		formatString: #,0
-		displayFolder: Mål
+		displayFolder: Alarmer
 		lineageTag: 83146efd-1968-40ad-9b63-b867069ebd17
 
-	measure 'Åbne alarmer' = CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> "CLOSED")
+	measure 'Åbne risikoalarmer' = CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> "CLOSED")
 		formatString: #,0
-		displayFolder: Mål
+		displayFolder: Alarmer
 		lineageTag: 655823d8-2bac-458a-a595-c347776a96e0
 
 	measure 'Kritiske åbne alarmer' = CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> "CLOSED", FactAlert[priority] = "CRITICAL")
 		formatString: #,0
-		displayFolder: Mål
+		displayFolder: Alarmer
 		lineageTag: be7b0808-25ae-4c81-968b-e82b0d077fff
 
 	measure 'Alarmer uden handling' = CALCULATE(COUNTROWS(FactAlert), FactAlert[status] <> "CLOSED", FactAlert[action_count] = 0)
 		formatString: #,0
-		displayFolder: Mål
+		displayFolder: Alarmer
 		lineageTag: daf948ad-3951-443d-9466-3c44f73c9f4c
 
 	measure 'Gns. dage åben' = AVERAGE(FactAlert[days_open])
 		formatString: 0.0
-		displayFolder: Mål
+		displayFolder: Alarmer
 		lineageTag: 2984dd4f-4be9-472d-9879-1009f0ae987f
 
 	measure 'Handlinger pr. alarm' = DIVIDE(SUM(FactAlert[action_count]), COUNTROWS(FactAlert))
 		formatString: 0.0
-		displayFolder: Mål
+		displayFolder: Alarmer
 		lineageTag: e6c41696-f41a-457a-bb7d-b393efb2a13b
 
 	column alert_id
@@ -48,18 +48,21 @@ table FactAlert
 
 	column risk_type
 		dataType: string
+		isHidden
 		lineageTag: 0be8b161-f46e-4585-8ad8-e5c7cdac26b7
 		summarizeBy: none
 		sourceColumn: risk_type
 
 	column priority
 		dataType: string
+		isHidden
 		lineageTag: bd6b830a-419f-4a78-b001-84faaa28db6d
 		summarizeBy: none
 		sourceColumn: priority
 
 	column status
 		dataType: string
+		isHidden
 		lineageTag: 5ee4dbd3-d2ed-49e5-a5b4-bc3d754b7b9c
 		summarizeBy: none
 		sourceColumn: status
@@ -76,21 +79,11 @@ table FactAlert
 		summarizeBy: none
 		sourceColumn: created_at
 
-		variation Variation
-			isDefault
-			relationship: f9d5f099-8b86-4b34-8f3c-248bf1209951
-			defaultHierarchy: LocalDateTable_fc878e4c-c2ad-420d-9ce1-68cfc5a37dd7.Datohierarki
-
 	column closed_at
 		dataType: dateTime
 		lineageTag: ae175ed7-a028-4a40-b7c9-0b8fd5c2bbdf
 		summarizeBy: none
 		sourceColumn: closed_at
-
-		variation Variation
-			isDefault
-			relationship: 59d04886-6faf-418e-8d13-5299099b48b1
-			defaultHierarchy: LocalDateTable_f7b83022-3117-444a-9915-7279960fb761.Datohierarki
 
 	column date_key
 		dataType: int64
@@ -129,11 +122,12 @@ table FactAlert
 
 	partition FactAlert = m
 		mode: import
+		queryGroup: Facts
 		source =
 				let
 				    Source = PostgreSQL.Database(Server, Database),
-				    Data = Source{[Schema="analytics", Item="v_fact_risk_alert"]}[Data],
-				    Typed = Table.TransformColumnTypes(Data, {
+				    Navigation = Source{[Schema="analytics", Item="v_fact_risk_alert"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Navigation, {
 				        {"alert_id", type text},
 				        {"project_id", type text},
 				        {"risk_type", type text},
@@ -147,5 +141,5 @@ table FactAlert
 				        {"action_count", Int64.Type}
 				    })
 				in
-				    Typed
+				    #"Changed Type"
 

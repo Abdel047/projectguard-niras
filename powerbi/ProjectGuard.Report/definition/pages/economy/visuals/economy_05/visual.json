@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "economy_05",
   "position": {
-    "x": 856,
+    "x": 648,
     "y": 76,
     "z": 5000,
     "height": 56,
-    "width": 408,
+    "width": 300,
     "tabOrder": 5000
   },
   "visual": {
@@ -23,12 +23,13 @@
                       "Entity": "DimProject"
                     }
                   },
-                  "Property": "Projektstatus"
+                  "Property": "project_number"
                 }
               },
-              "queryRef": "DimProject.Projektstatus",
-              "nativeQueryRef": "Projektstatus",
-              "active": true
+              "queryRef": "DimProject.project_number",
+              "nativeQueryRef": "project_number",
+              "active": true,
+              "displayName": "Projekt"
             }
           ]
         }
@@ -60,6 +61,31 @@
             }
           }
         }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
       ]
     },
     "visualContainerObjects": {
@@ -89,7 +115,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projektstatus'"
+                  "Value": "'Projekt'"
                 }
               }
             },
@@ -150,7 +176,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "SyncStatus",
+      "groupName": "SyncProject",
       "fieldChanges": true,
       "filterChanges": true
     }

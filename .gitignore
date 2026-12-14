@@ -40,3 +40,6 @@ desktop.ini
 *praktikrapport*
 *Praktikrapport*
 undervisningsmateriale/
+
+# NIRAS-logoet bruges kun lokalt til demonstration og offentliggøres ikke i repositoriet
+frontend/public/brand/

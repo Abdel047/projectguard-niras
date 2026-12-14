@@ -5,7 +5,7 @@
     "x": 0,
     "y": 0,
     "z": 1000,
-    "width": 1130,
+    "width": 1110,
     "height": 64,
     "tabOrder": 1000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ekstern kontekst  ·  byggeomkostninger og løn",
+                    "value": "ProjectGuard  ·  Eksterne markedsforhold",
                     "textStyle": {
                       "fontSize": "16pt",
                       "color": "#004C64",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Kilde: Danmarks Statistik, Statistikbanken (BYG43 og SBLON10P, åbent API)  ·  branchetal, ikke NIRAS' egne omkostninger  ·  projektdata i rapporten er SYNTETISKE",
+                    "value": "Kilde: Danmarks Statistik, Statistikbanken (BYG43 og SBLON10P, åbent API, seneste kvartal 2026K3)  ·  branchetal, ikke NIRAS' egne omkostninger",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#58595B",

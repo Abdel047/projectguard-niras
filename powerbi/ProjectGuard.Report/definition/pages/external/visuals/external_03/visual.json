@@ -5,7 +5,7 @@
     "x": 16,
     "y": 80,
     "z": 3000,
-    "height": 306,
+    "height": 304,
     "width": 840,
     "tabOrder": 3000
   },
@@ -254,19 +254,6 @@
       ]
     },
     "visualContainerObjects": {
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {
@@ -280,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Byggeomkostningsindeks for boliger (BYG43, 2021 = 100)'"
+                  "Value": "'Byggeomkostningsindeks for boliger, BYG43 (indeks, 2021 = 100)'"
                 }
               }
             },

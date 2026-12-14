@@ -4,5 +4,17 @@
   "displayName": "Projektøkonomi og risiko",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "economy_06",
+      "target": "economy_12",
+      "type": "NoFilter"
+    },
+    {
+      "source": "economy_06",
+      "target": "economy_13",
+      "type": "NoFilter"
+    }
+  ]
 }

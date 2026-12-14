@@ -47,8 +47,10 @@ const LEVEL: Record<RiskLevel, [string, string, string]> = {
   MEDIUM: ["Middel", "bg-sun-500", "text-sun-700"],
   LOW: ["Lav", "bg-life-600", "text-life-700"],
 };
-export const RISK_HEX: Record<RiskLevel, string> = { HIGH: "#BA1223", MEDIUM: "#F68B1F", LOW: "#36706B" };
-export const CHART = { grid: "#D1D3D4", axis: "#58595B", ink: "#333132", spirit: "#004C64", accent: "#58C5C7", risk: "#BA1223" };
+// Diagramfarver hentes fra temaet i index.css, så alle farver styres ét sted.
+const v = (name: string) => `var(--color-${name})`;
+export const RISK_HEX: Record<RiskLevel, string> = { HIGH: v("lava-600"), MEDIUM: v("sun-500"), LOW: v("life-600") };
+export const CHART = { grid: v("rock-200"), axis: v("rock-500"), ink: v("rock-800"), spirit: v("spirit-700"), spirit2: v("spirit-600"), accent: v("spirit-400"), risk: v("lava-600") };
 
 export function Tag({ dot, text = "text-rock-700", children }: { dot: string; text?: string; children: ReactNode }) {
   return (

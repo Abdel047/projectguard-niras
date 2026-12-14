@@ -106,7 +106,7 @@ export default function ProjectDetailPage() {
                 <Tooltip formatter={(v) => `${v} %`} />
                 <Legend wrapperStyle={{ fontSize: 12 }} itemSorter={null} />
                 <Line isAnimationActive={false} dataKey="burn" name="Budgetforbrug" stroke={CHART.ink} strokeWidth={2} dot={false} />
-                <Line isAnimationActive={false} dataKey="progress" name="Fremdrift" stroke="#2D657D" strokeWidth={2.5} dot={false} />
+                <Line isAnimationActive={false} dataKey="progress" name="Fremdrift" stroke={CHART.spirit2} strokeWidth={2.5} dot={false} />
                 <Line isAnimationActive={false} dataKey="risk" name="Risikoscore" stroke={CHART.risk} strokeWidth={2} strokeDasharray="5 3" dot={{ r: 2 }} />
               </LineChart>
             </ResponsiveContainer>

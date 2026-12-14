@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "economy_13",
   "position": {
-    "x": 16,
-    "y": 476,
+    "x": 648,
+    "y": 248,
     "z": 13000,
-    "height": 228,
+    "height": 220,
     "width": 616,
     "tabOrder": 13000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -32,24 +32,6 @@
             }
           ]
         },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactAssessment"
-                    }
-                  },
-                  "Property": "Risikoniveau"
-                }
-              },
-              "queryRef": "FactAssessment.Risikoniveau",
-              "nativeQueryRef": "Risikoniveau"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -60,12 +42,12 @@
                       "Entity": "FactAssessment"
                     }
                   },
-                  "Property": "Antal vurderinger"
+                  "Property": "Risikoscore"
                 }
               },
-              "queryRef": "FactAssessment.Antal vurderinger",
-              "nativeQueryRef": "Antal vurderinger",
-              "displayName": "Vurderinger"
+              "queryRef": "FactAssessment.Risikoscore",
+              "nativeQueryRef": "Risikoscore",
+              "displayName": "Risikoscore"
             }
           ]
         }
@@ -101,6 +83,20 @@
                   "Value": "false"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -119,152 +115,11 @@
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "FactAssessment"
-                          }
-                        },
-                        "Property": "Risikoniveau"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Høj'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F68B1F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "FactAssessment"
-                          }
-                        },
-                        "Property": "Risikoniveau"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Middel'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#36706B'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "FactAssessment"
-                          }
-                        },
-                        "Property": "Risikoniveau"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Lav'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            }
           }
         }
       ]
     },
     "visualContainerObjects": {
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {
@@ -278,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'ML-risikovurderinger pr. måned fordelt på risikoniveau'"
+                  "Value": "'Udvikling i risikoscore (gennemsnit for de valgte projekter)'"
                 }
               }
             },

@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "economy_14",
   "position": {
-    "x": 648,
-    "y": 476,
+    "x": 16,
+    "y": 484,
     "z": 14000,
-    "height": 228,
+    "height": 220,
     "width": 616,
     "tabOrder": 14000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimDate"
+                      "Entity": "DimProject"
                     }
                   },
-                  "Property": "Måned"
+                  "Property": "Projekttype"
                 }
               },
-              "queryRef": "DimDate.Måned",
-              "nativeQueryRef": "Måned",
+              "queryRef": "DimProject.Projekttype",
+              "nativeQueryRef": "Projekttype",
               "active": true
             }
           ]
@@ -39,15 +39,45 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactAssessment"
+                      "Entity": "DimProject"
                     }
                   },
-                  "Property": "Gns. risikosandsynlighed"
+                  "Property": "Budget (mio. kr.)"
                 }
               },
-              "queryRef": "FactAssessment.Gns. risikosandsynlighed",
-              "nativeQueryRef": "Gns. risikosandsynlighed",
-              "displayName": "Gns. sandsynlighed"
+              "queryRef": "DimProject.Budget (mio. kr.)",
+              "nativeQueryRef": "Budget (mio. kr.)",
+              "displayName": "Budget"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSnapshot"
+                    }
+                  },
+                  "Property": "Faktiske omkostninger (mio. kr.)"
+                }
+              },
+              "queryRef": "FactSnapshot.Faktiske omkostninger (mio. kr.)",
+              "nativeQueryRef": "Faktiske omkostninger (mio. kr.)",
+              "displayName": "Faktiske omkostninger"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSnapshot"
+                    }
+                  },
+                  "Property": "Forventet slutomkostning (mio. kr.)"
+                }
+              },
+              "queryRef": "FactSnapshot.Forventet slutomkostning (mio. kr.)",
+              "nativeQueryRef": "Forventet slutomkostning (mio. kr.)",
+              "displayName": "EAC"
             }
           ]
         }
@@ -83,11 +113,24 @@
                   "Value": "false"
                 }
               }
-            },
-            "start": {
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }
@@ -96,19 +139,6 @@
       ]
     },
     "visualContainerObjects": {
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {
@@ -122,7 +152,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Risikoudvikling: gennemsnitlig ML-sandsynlighed pr. måned'"
+                  "Value": "'Budget, faktiske omkostninger og EAC pr. projekttype (mio. kr.)'"
                 }
               }
             },
