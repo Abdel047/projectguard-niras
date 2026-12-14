@@ -2,3 +2,5 @@
 *.pbix
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+# NIRAS-logo bruges kun lokalt i rapporten (ikke i det offentlige repository)
+**/RegisteredResources/niras_logo.png

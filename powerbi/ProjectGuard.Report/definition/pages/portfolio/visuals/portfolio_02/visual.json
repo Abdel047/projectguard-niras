@@ -1,54 +1,48 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "portfolio_02",
   "position": {
-    "x": 16,
-    "y": 76,
+    "x": 1130,
+    "y": 0,
     "z": 2000,
-    "height": 72,
-    "width": 400,
+    "width": 150,
+    "height": 64,
     "tabOrder": 2000
   },
   "visual": {
-    "visualType": "slicer",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimProject"
-                    }
-                  },
-                  "Property": "project_type"
-                }
-              },
-              "queryRef": "DimProject.project_type",
-              "nativeQueryRef": "project_type",
-              "active": true
-            }
-          ]
-        }
-      }
-    },
+    "visualType": "image",
     "objects": {
-      "data": [
+      "general": [
         {
           "properties": {
-            "mode": {
+            "imageUrl": {
               "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "niras_logo.png"
                 }
               }
             }
           }
         }
       ],
-      "header": [
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
         {
           "properties": {
             "show": {
@@ -60,41 +54,14 @@
             }
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
+      ],
+      "border": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Projekttype'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#333132'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }
@@ -107,39 +74,34 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "14D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "20D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "14D"
                 }
               }
             }
           }
         }
       ]
-    },
-    "syncGroup": {
-      "groupName": "SyncType",
-      "fieldChanges": true,
-      "filterChanges": true
     }
   }
 }

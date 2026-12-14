@@ -11,6 +11,7 @@ relationship 6be9d568-b368-55fd-8fe8-65eb21e3c431
 	toColumn: DimProject.project_id
 
 relationship f76210b4-804a-5949-af62-42f1e02fb80e
+	crossFilteringBehavior: bothDirections
 	fromColumn: ProjectCurrent.project_id
 	toColumn: DimProject.project_id
 

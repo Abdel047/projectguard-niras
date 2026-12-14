@@ -1,238 +1,101 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "external_02",
   "position": {
-    "x": 16,
-    "y": 80,
+    "x": 1130,
+    "y": 0,
     "z": 2000,
-    "height": 306,
-    "width": 840,
+    "width": 150,
+    "height": 64,
     "tabOrder": 2000
   },
   "visual": {
-    "visualType": "lineChart",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ExtByggeomkostningsindeks"
-                    }
-                  },
-                  "Property": "Kvartalsstart"
-                }
-              },
-              "queryRef": "ExtByggeomkostningsindeks.Kvartalsstart",
-              "nativeQueryRef": "Kvartalsstart",
-              "active": true,
-              "displayName": "Kvartal"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ExtByggeomkostningsindeks"
-                    }
-                  },
-                  "Property": "Art"
-                }
-              },
-              "queryRef": "ExtByggeomkostningsindeks.Art",
-              "nativeQueryRef": "Art",
-              "displayName": "Art"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ExtByggeomkostningsindeks"
-                    }
-                  },
-                  "Property": "Byggeomkostningsindeks"
-                }
-              },
-              "queryRef": "ExtByggeomkostningsindeks.Byggeomkostningsindeks",
-              "nativeQueryRef": "Byggeomkostningsindeks",
-              "displayName": "Indeks"
-            }
-          ]
-        }
-      }
-    },
+    "visualType": "image",
     "objects": {
-      "dataPoint": [
+      "general": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#333132'"
-                    }
-                  }
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "niras_logo.png"
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "ExtByggeomkostningsindeks"
-                          }
-                        },
-                        "Property": "Art"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'I alt'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
           }
-        },
+        }
+      ],
+      "imageScaling": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#004C64'"
-                    }
-                  }
+            "imageScalingType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fit'"
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "ExtByggeomkostningsindeks"
-                          }
-                        },
-                        "Property": "Art"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Materialer'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#58C5C7'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "ExtByggeomkostningsindeks"
-                          }
-                        },
-                        "Property": "Art"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Arbejdsomkostninger'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
           }
         }
       ]
     },
     "visualContainerObjects": {
-      "title": [
+      "visualHeader": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Byggeomkostningsindeks for boliger, 2020K1 → seneste kvartal (BYG43, 2021 = 100)'"
+                  "Value": "false"
                 }
               }
-            },
-            "fontSize": {
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#333132'"
-                    }
-                  }
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
                 }
               }
             }

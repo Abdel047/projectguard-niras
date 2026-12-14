@@ -5,8 +5,8 @@
     "x": 0,
     "y": 0,
     "z": 1000,
-    "width": 1280,
-    "height": 68,
+    "width": 1130,
+    "height": 64,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,10 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ekstern kontekst  ·  byggeomkostninger og løn (Danmarks Statistik)",
+                    "value": "Ekstern kontekst  ·  byggeomkostninger og løn",
                     "textStyle": {
-                      "fontSize": "17pt",
-                      "color": "#FFFFFF",
+                      "fontSize": "16pt",
+                      "color": "#004C64",
+                      "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
                     }
                   }
@@ -31,10 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Kilder: Statistikbanken BYG43 (byggeomkostningsindeks for boliger, 2021 = 100) og SBLON10P (standardberegnet lønindeks, virksomheder og organisationer, DB25)  ·  hentes live via Statistikbankens API",
+                    "value": "Kilde: Danmarks Statistik, Statistikbanken (BYG43 og SBLON10P, åbent API)  ·  branchetal, ikke NIRAS' egne omkostninger  ·  projektdata i rapporten er SYNTETISKE",
                     "textStyle": {
-                      "fontSize": "9.5pt",
-                      "color": "#D1D3D4"
+                      "fontSize": "9pt",
+                      "color": "#58595B",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]
@@ -45,31 +47,13 @@
       ]
     },
     "visualContainerObjects": {
-      "background": [
+      "visualHeader": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#333132'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -95,28 +79,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "4D"
                 }
               }
             }

@@ -3,7 +3,7 @@
   "name": "external_03",
   "position": {
     "x": 16,
-    "y": 398,
+    "y": 80,
     "z": 3000,
     "height": 306,
     "width": 840,
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ExtLoenindeks"
+                      "Entity": "ExtByggeomkostningsindeks"
                     }
                   },
                   "Property": "Kvartalsstart"
                 }
               },
-              "queryRef": "ExtLoenindeks.Kvartalsstart",
+              "queryRef": "ExtByggeomkostningsindeks.Kvartalsstart",
               "nativeQueryRef": "Kvartalsstart",
               "active": true,
               "displayName": "Kvartal"
@@ -40,15 +40,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ExtLoenindeks"
+                      "Entity": "ExtByggeomkostningsindeks"
                     }
                   },
-                  "Property": "Branche"
+                  "Property": "Art"
                 }
               },
-              "queryRef": "ExtLoenindeks.Branche",
-              "nativeQueryRef": "Branche",
-              "displayName": "Branche"
+              "queryRef": "ExtByggeomkostningsindeks.Art",
+              "nativeQueryRef": "Art",
+              "displayName": "Art"
             }
           ]
         },
@@ -59,14 +59,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ExtLoenindeks"
+                      "Entity": "ExtByggeomkostningsindeks"
                     }
                   },
-                  "Property": "Lønindeks"
+                  "Property": "Byggeomkostningsindeks"
                 }
               },
-              "queryRef": "ExtLoenindeks.Lønindeks",
-              "nativeQueryRef": "Lønindeks",
+              "queryRef": "ExtByggeomkostningsindeks.Byggeomkostningsindeks",
+              "nativeQueryRef": "Byggeomkostningsindeks",
               "displayName": "Indeks"
             }
           ]
@@ -74,7 +74,81 @@
       }
     },
     "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "40L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#333132'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "ExtByggeomkostningsindeks"
+                          }
+                        },
+                        "Property": "Art"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'I alt'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
         {
           "properties": {
             "fill": {
@@ -99,15 +173,15 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "ExtLoenindeks"
+                            "Entity": "ExtByggeomkostningsindeks"
                           }
                         },
-                        "Property": "Branche"
+                        "Property": "Art"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'N Rådgivning, forskning og udvikling'"
+                        "Value": "'Materialer'"
                       }
                     }
                   }
@@ -140,56 +214,15 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "ExtLoenindeks"
+                            "Entity": "ExtByggeomkostningsindeks"
                           }
                         },
-                        "Property": "Branche"
+                        "Property": "Art"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'F Byggeri og anlæg'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#58595B'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "ExtLoenindeks"
-                          }
-                        },
-                        "Property": "Branche"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'A-V Brancher i alt'"
+                        "Value": "'Arbejdsomkostninger'"
                       }
                     }
                   }
@@ -198,9 +231,42 @@
             ]
           }
         }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -214,14 +280,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Standardberegnet lønindeks, private virksomheder, 2020K1 → seneste kvartal (SBLON10P)'"
+                  "Value": "'Byggeomkostningsindeks for boliger (BYG43, 2021 = 100)'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },

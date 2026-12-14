@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "portfolio_03",
   "position": {
-    "x": 428,
+    "x": 16,
     "y": 76,
     "z": 3000,
-    "height": 72,
-    "width": 400,
+    "height": 56,
+    "width": 408,
     "tabOrder": 3000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "DimProject"
                     }
                   },
-                  "Property": "project_manager"
+                  "Property": "Projekttype"
                 }
               },
-              "queryRef": "DimProject.project_manager",
-              "nativeQueryRef": "project_manager",
+              "queryRef": "DimProject.Projekttype",
+              "nativeQueryRef": "Projekttype",
               "active": true
             }
           ]
@@ -63,6 +63,19 @@
       ]
     },
     "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -76,14 +89,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projektleder'"
+                  "Value": "'Projekttype'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -107,28 +120,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "2D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "2D"
                 }
               }
             }
@@ -137,7 +150,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "SyncPM",
+      "groupName": "SyncType",
       "fieldChanges": true,
       "filterChanges": true
     }

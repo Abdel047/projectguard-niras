@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "portfolio_07",
   "position": {
-    "x": 520,
-    "y": 156,
+    "x": 268,
+    "y": 144,
     "z": 7000,
     "width": 240,
-    "height": 92,
+    "height": 80,
     "tabOrder": 7000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "ProjectCurrent"
                     }
                   },
-                  "Property": "Andel med høj risiko"
+                  "Property": "Projekter med høj risiko"
                 }
               },
-              "queryRef": "ProjectCurrent.Andel med høj risiko",
-              "nativeQueryRef": "Andel med høj risiko"
+              "queryRef": "ProjectCurrent.Projekter med høj risiko",
+              "nativeQueryRef": "Projekter med høj risiko"
             }
           ]
         }
@@ -49,6 +49,19 @@
       ]
     },
     "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -62,14 +75,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Andel med høj risiko'"
+                  "Value": "'Projekter med høj risiko'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },

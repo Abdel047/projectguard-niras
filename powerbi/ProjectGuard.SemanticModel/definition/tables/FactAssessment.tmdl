@@ -112,6 +112,29 @@ table FactAssessment
 			relationship: fa22701c-c2e7-4d70-bb18-5c269b7e089b
 			defaultHierarchy: LocalDateTable_c248de68-2b20-4fd2-bcce-a5281d3e856d.Datohierarki
 
+	column Risikosortering = SWITCH(FactAssessment[risk_level], "HIGH", 1, "MEDIUM", 2, "LOW", 3, 4)
+		dataType: int64
+		isHidden
+		lineageTag: 39cffa86-80b9-53e0-badd-f85a987b24c8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Risikoniveau = SWITCH(FactAssessment[risk_level], "HIGH", "Høj", "MEDIUM", "Middel", "LOW", "Lav", FactAssessment[risk_level])
+		dataType: string
+		lineageTag: dedf1757-862e-587f-94a0-fbb7eba3c457
+		summarizeBy: none
+		sortByColumn: Risikosortering
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EAC-regel advarer' = IF(FactAssessment[baseline_flag], "Ja", "Nej")
+		dataType: string
+		lineageTag: 49b3da2f-cd57-5677-ac18-b95da00dcf19
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FactAssessment = m
 		mode: import
 		source =

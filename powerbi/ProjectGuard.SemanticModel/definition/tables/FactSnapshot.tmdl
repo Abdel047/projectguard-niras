@@ -82,6 +82,11 @@ table FactSnapshot
 		displayFolder: Mål
 		lineageTag: 3c65cfe5-5f03-4212-b858-760f35024ff1
 
+	measure 'Faktisk omkostning (mio. kr.)' = DIVIDE([Faktisk omkostning], 1000000)
+		formatString: #,0.0
+		displayFolder: Mål
+		lineageTag: 6f1d2b7e-3c4a-4f5e-9a1b-2c3d4e5f6a71
+
 	column snapshot_id
 		dataType: string
 		isHidden

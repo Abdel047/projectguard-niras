@@ -1,46 +1,60 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "portfolio_05",
   "position": {
-    "x": 16,
-    "y": 156,
+    "x": 856,
+    "y": 76,
     "z": 5000,
-    "width": 240,
-    "height": 92,
+    "height": 56,
+    "width": 408,
     "tabOrder": 5000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ProjectCurrent"
+                      "Entity": "DimProject"
                     }
                   },
-                  "Property": "Antal projekter (aktuel)"
+                  "Property": "Projektstatus"
                 }
               },
-              "queryRef": "ProjectCurrent.Antal projekter (aktuel)",
-              "nativeQueryRef": "Antal projekter (aktuel)"
+              "queryRef": "DimProject.Projektstatus",
+              "nativeQueryRef": "Projektstatus",
+              "active": true
             }
           ]
         }
       }
     },
     "objects": {
-      "labels": [
+      "data": [
         {
           "properties": {
-            "labelDisplayUnits": {
+            "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -49,6 +63,19 @@
       ]
     },
     "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -62,14 +89,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projekter'"
+                  "Value": "'Projektstatus'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -86,7 +113,46 @@
             }
           }
         }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
       ]
+    },
+    "syncGroup": {
+      "groupName": "SyncStatus",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

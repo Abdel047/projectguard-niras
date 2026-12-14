@@ -1,5 +1,5 @@
 {
-  "name": "ProjectGuard",
+  "name": "ProjectGuard NIRAS",
   "dataColors": [
     "#004C64",
     "#58C5C7",
@@ -18,23 +18,23 @@
   "bad": "#BA1223",
   "textClasses": {
     "callout": {
-      "fontFace": "Segoe UI Bold",
-      "fontSize": 22,
-      "color": "#333132"
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 20,
+      "color": "#004C64"
     },
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 12,
+      "fontSize": 11,
       "color": "#333132"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 12,
+      "fontSize": 11,
       "color": "#333132"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 10,
+      "fontSize": 9,
       "color": "#58595B"
     }
   },
@@ -60,7 +60,7 @@
                 "color": "#D1D3D4"
               }
             },
-            "radius": 0
+            "radius": 4
           }
         ],
         "dropShadow": [
@@ -70,10 +70,10 @@
         ],
         "padding": [
           {
-            "top": 8,
-            "bottom": 8,
-            "left": 12,
-            "right": 12
+            "top": 6,
+            "bottom": 6,
+            "left": 10,
+            "right": 10
           }
         ],
         "title": [
@@ -84,7 +84,12 @@
                 "color": "#333132"
               }
             },
-            "fontSize": 12
+            "fontSize": 11
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
           }
         ]
       }
@@ -119,10 +124,10 @@
           {
             "color": {
               "solid": {
-                "color": "#333132"
+                "color": "#004C64"
               }
             },
-            "fontSize": 22
+            "fontSize": 20
           }
         ],
         "categoryLabels": [
@@ -142,22 +147,30 @@
                 "color": "#D1D3D4"
               }
             },
-            "rowPadding": 4
+            "gridVertical": false,
+            "rowPadding": 3,
+            "textSize": 9
           }
         ],
         "columnHeaders": [
           {
             "fontColor": {
               "solid": {
-                "color": "#333132"
+                "color": "#FFFFFF"
               }
             },
             "backColor": {
               "solid": {
-                "color": "#ECECEC"
+                "color": "#004C64"
               }
             },
-            "bold": true
+            "bold": true,
+            "wordWrap": true
+          }
+        ],
+        "values": [
+          {
+            "wordWrap": false
           }
         ]
       }

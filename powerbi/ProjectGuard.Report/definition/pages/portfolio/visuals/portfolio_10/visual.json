@@ -1,222 +1,46 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "portfolio_10",
   "position": {
-    "x": 16,
-    "y": 260,
+    "x": 1024,
+    "y": 144,
     "z": 10000,
-    "height": 444,
-    "width": 440,
+    "width": 240,
+    "height": 80,
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "card",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectCurrent"
-                    }
-                  },
-                  "Property": "project_type"
-                }
-              },
-              "queryRef": "ProjectCurrent.project_type",
-              "nativeQueryRef": "project_type",
-              "active": true,
-              "displayName": "Projekttype"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectCurrent"
-                    }
-                  },
-                  "Property": "risk_level"
-                }
-              },
-              "queryRef": "ProjectCurrent.risk_level",
-              "nativeQueryRef": "risk_level",
-              "displayName": "Risikoniveau"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ProjectCurrent"
+                      "Entity": "FactSnapshot"
                     }
                   },
-                  "Property": "Antal projekter (aktuel)"
+                  "Property": "Forventet budgetafvigelse (mio. kr.)"
                 }
               },
-              "queryRef": "ProjectCurrent.Antal projekter (aktuel)",
-              "nativeQueryRef": "Antal projekter (aktuel)",
-              "displayName": "Projekter"
+              "queryRef": "FactSnapshot.Forventet budgetafvigelse (mio. kr.)",
+              "nativeQueryRef": "Forventet budgetafvigelse (mio. kr.)"
             }
           ]
         }
       }
     },
     "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#BA1223'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "ProjectCurrent"
-                          }
-                        },
-                        "Property": "risk_level"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'HIGH'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F68B1F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "ProjectCurrent"
-                          }
-                        },
-                        "Property": "risk_level"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'MEDIUM'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#36706B'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "ProjectCurrent"
-                          }
-                        },
-                        "Property": "risk_level"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'LOW'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
       "labels": [
         {
           "properties": {
-            "show": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#333132'"
-                    }
-                  }
+                  "Value": "1D"
                 }
               }
             }
@@ -225,6 +49,19 @@
       ]
     },
     "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -238,14 +75,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projekter pr. type og aktuelt risikoniveau'"
+                  "Value": "'Budget − EAC, mio. kr.'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },

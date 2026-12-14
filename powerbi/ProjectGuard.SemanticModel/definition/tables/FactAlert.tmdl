@@ -113,6 +113,20 @@ table FactAlert
 		summarizeBy: sum
 		sourceColumn: action_count
 
+	column Alarmstatus = SWITCH(FactAlert[status], "OPEN", "Åben", "IN_PROGRESS", "Under behandling", "CLOSED", "Lukket", FactAlert[status])
+		dataType: string
+		lineageTag: 8a188f77-b395-53a6-8fb1-3c52481a5b4f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioritet = SWITCH(FactAlert[priority], "CRITICAL", "Kritisk", "HIGH", "Høj", FactAlert[priority])
+		dataType: string
+		lineageTag: b267b74e-b30d-5b1c-93b0-219b836bc207
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FactAlert = m
 		mode: import
 		source =

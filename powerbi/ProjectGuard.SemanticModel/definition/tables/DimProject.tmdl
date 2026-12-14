@@ -116,6 +116,20 @@ table DimProject
 		summarizeBy: sum
 		sourceColumn: planned_duration_days
 
+	column Projekttype = SWITCH(DimProject[project_type], "BUILDINGS", "Byggeri", "INFRASTRUCTURE", "Infrastruktur", "ENVIRONMENT", "Miljø", "ENERGY", "Energi", "DEVELOPMENT_CONSULTING", "Udviklingsrådgivning", DimProject[project_type])
+		dataType: string
+		lineageTag: 8b3dd6db-1be1-5c87-be20-b4e853ad2caf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Projektstatus = SWITCH(DimProject[status], "ACTIVE", "Aktiv", "COMPLETED", "Afsluttet", DimProject[status])
+		dataType: string
+		lineageTag: f37e8896-8d9d-58ea-afc8-9c5e2516d337
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimProject = m
 		mode: import
 		source =

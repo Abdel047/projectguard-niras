@@ -129,6 +129,36 @@ table ProjectCurrent
 		summarizeBy: none
 		sourceColumn: baseline_flag
 
+	column Projekttype = SWITCH(ProjectCurrent[project_type], "BUILDINGS", "Byggeri", "INFRASTRUCTURE", "Infrastruktur", "ENVIRONMENT", "Miljø", "ENERGY", "Energi", "DEVELOPMENT_CONSULTING", "Udviklingsrådgivning", ProjectCurrent[project_type])
+		dataType: string
+		lineageTag: 0b54a0cc-8136-59d5-ae5e-102ac87e9107
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Risikosortering = SWITCH(ProjectCurrent[risk_level], "HIGH", 1, "MEDIUM", 2, "LOW", 3, 4)
+		dataType: int64
+		isHidden
+		lineageTag: a48121a2-506a-507b-afe3-f5dd30e80405
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Risikoniveau = SWITCH(ProjectCurrent[risk_level], "HIGH", "Høj", "MEDIUM", "Middel", "LOW", "Lav", ProjectCurrent[risk_level])
+		dataType: string
+		lineageTag: 26f29e1c-7bb3-56de-a121-35b3afe072b6
+		summarizeBy: none
+		sortByColumn: Risikosortering
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EAC-regel advarer' = IF(ProjectCurrent[baseline_flag], "Ja", "Nej")
+		dataType: string
+		lineageTag: c3bd9eaa-3887-58fe-a559-fe28420a849c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ProjectCurrent = m
 		mode: import
 		source =

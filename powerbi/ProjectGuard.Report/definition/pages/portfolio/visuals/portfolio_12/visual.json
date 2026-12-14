@@ -1,0 +1,228 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "portfolio_12",
+  "position": {
+    "x": 428,
+    "y": 236,
+    "z": 12000,
+    "height": 468,
+    "width": 836,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "project_number"
+                }
+              },
+              "queryRef": "ProjectCurrent.project_number",
+              "nativeQueryRef": "project_number",
+              "displayName": "Projekt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "ProjectCurrent.name",
+              "nativeQueryRef": "name",
+              "displayName": "Navn"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "project_manager"
+                }
+              },
+              "queryRef": "ProjectCurrent.project_manager",
+              "nativeQueryRef": "project_manager",
+              "displayName": "Projektleder"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "percent_complete"
+                }
+              },
+              "queryRef": "ProjectCurrent.percent_complete",
+              "nativeQueryRef": "percent_complete",
+              "displayName": "Fremdrift %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "cost_performance_index"
+                }
+              },
+              "queryRef": "ProjectCurrent.cost_performance_index",
+              "nativeQueryRef": "cost_performance_index",
+              "displayName": "CPI"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "budget_variance"
+                }
+              },
+              "queryRef": "ProjectCurrent.budget_variance",
+              "nativeQueryRef": "budget_variance",
+              "displayName": "Budget − EAC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "probability"
+                }
+              },
+              "queryRef": "ProjectCurrent.probability",
+              "nativeQueryRef": "probability",
+              "displayName": "Sandsynlighed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "Risikoniveau"
+                }
+              },
+              "queryRef": "ProjectCurrent.Risikoniveau",
+              "nativeQueryRef": "Risikoniveau",
+              "displayName": "Risiko"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectCurrent"
+                    }
+                  },
+                  "Property": "EAC-regel advarer"
+                }
+              },
+              "queryRef": "ProjectCurrent.EAC-regel advarer",
+              "nativeQueryRef": "EAC-regel advarer",
+              "displayName": "EAC-regel"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectCurrent"
+                  }
+                },
+                "Property": "probability"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Prioriteret projektliste: højeste risikosandsynlighed først'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#333132'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

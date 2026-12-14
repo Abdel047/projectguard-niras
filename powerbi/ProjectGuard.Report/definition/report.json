@@ -52,6 +52,11 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "niras_logo.png",
+          "path": "niras_logo.png",
+          "type": "Image"
+        },
+        {
           "name": "ProjectGuard.json",
           "path": "ProjectGuard.json",
           "type": "CustomTheme"

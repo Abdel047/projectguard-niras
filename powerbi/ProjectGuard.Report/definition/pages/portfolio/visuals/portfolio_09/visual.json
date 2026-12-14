@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "portfolio_09",
   "position": {
-    "x": 1024,
-    "y": 156,
+    "x": 772,
+    "y": 144,
     "z": 9000,
     "width": 240,
-    "height": 92,
+    "height": 80,
     "tabOrder": 9000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactSnapshot"
+                      "Entity": "FactAlert"
                     }
                   },
-                  "Property": "Forventet budgetafvigelse (mio. kr.)"
+                  "Property": "Åbne alarmer"
                 }
               },
-              "queryRef": "FactSnapshot.Forventet budgetafvigelse (mio. kr.)",
-              "nativeQueryRef": "Forventet budgetafvigelse (mio. kr.)"
+              "queryRef": "FactAlert.Åbne alarmer",
+              "nativeQueryRef": "Åbne alarmer"
             }
           ]
         }
@@ -49,6 +49,19 @@
       ]
     },
     "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -62,14 +75,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Budget − EAC, mio. kr. (negativ = overskridelse)'"
+                  "Value": "'Åbne alarmer'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
