@@ -150,7 +150,7 @@ Modellen estimerer sandsynligheden for, at endelig omkostning overstiger Working
 
 `.github/workflows/ci.yml`: lint → unit-, integrations- og API-tests mod PostgreSQL-service → dependency scanning → secret scanning → build af images → container scanning → smoke test af hele stacken → publicering til GitHub Container Registry som `projectguard-niras-api` og `projectguard-niras-web` (kun `main`). Images tagges med commit-SHA, så rollback er en redeploy af forrige SHA.
 
-**Status:** Alle trin frem til publiceringen er grønne. Publiceringen af web-imaget afvises af GitHub Container Registry (manglende pakkerettighed), og `deploy.yml` (manuel deploy til Azure med Bicep) er ikke kørt, da der ikke er oprettet et Azure-abonnement.
+**Status (14/12-2026):** Hele CI-pipelinen er grøn, inklusive publicering af images til GitHub Container Registry. `deploy.yml` (manuel deploy til Azure med Bicep) er ikke kørt, da der ikke er oprettet et Azure-abonnement.
 
 ## Sikkerhed (kort)
 
