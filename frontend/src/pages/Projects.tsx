@@ -2,7 +2,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { post, type Assessment, type Project } from "../api";
 import { useAuth } from "../auth";
-import { Empty, ErrorBox, Loading, PageHeader, PROJECT_TYPES, RiskBadge, StatusBadge, mio, pct, prob, useApi } from "../lib";
+import { Empty, ErrorBox, Loading, PageHeader, PROJECT_TYPES, RiskBadge, StatusBadge, mio, amount, pct, prob, useApi } from "../lib";
 
 function CreateProject({ onClose }: { onClose: () => void }) {
   const nav = useNavigate();
@@ -46,7 +46,7 @@ function CreateProject({ onClose }: { onClose: () => void }) {
         {field("project_manager", "Projektleder")}
         {field("start_date", "Startdato", "date")}
         {field("planned_end_date", "Planlagt slutdato", "date")}
-        {field("working_budget", "Working Budget (kr.)", "number", { min: "1", step: "0.01" })}
+        {field("working_budget", "Budget (kr.)", "number", { min: "1", step: "0.01" })}
         {field("planned_hours", "Planlagte timer", "number", { min: "1", step: "0.1" })}
         {field("contract_value", "Kontraktværdi (kr.)", "number", { min: "0", step: "0.01" })}
       </div>
@@ -78,7 +78,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <PageHeader title="Projekter" subtitle="Projekter, budgetgrundlag og seneste økonomiske status"
+      <PageHeader title="Projekter" subtitle="Alle projekter med budget, seneste økonomiske status og risikoscore"
         action={can("ADMIN", "CONTROLLER") && !creating && <button className="btn-primary" onClick={() => setCreating(true)}>+ Opret projekt</button>} />
       {creating && <CreateProject onClose={() => setCreating(false)} />}
 
@@ -101,7 +101,7 @@ export default function ProjectsPage() {
               <thead><tr>
                 <th className="th">Projekt</th><th className="th">Type</th><th className="th">Status</th>
                 <th className="th text-right">Budget</th><th className="th text-right">Fremdrift</th><th className="th text-right">Budgetforbrug</th>
-                <th className="th text-right">Afvigelse (EAC)</th><th className="th text-right">Risiko</th>
+                <th className="th text-right">Afvigelse</th><th className="th text-right">Risikoscore</th>
               </tr></thead>
               <tbody className="divide-y divide-rock-200">
                 {projects.data.map((p) => {
@@ -116,7 +116,7 @@ export default function ProjectsPage() {
                       <td className="td text-right tabular-nums">{mio(p.working_budget)}</td>
                       <td className="td text-right tabular-nums">{p.latest ? pct(p.latest.percent_complete) : "–"}</td>
                       <td className={`td text-right tabular-nums ${burn !== null && p.latest && burn > p.latest.percent_complete + 10 ? "text-lava-700" : ""}`}>{burn !== null ? pct(burn) : "–"}</td>
-                      <td className={`td text-right tabular-nums ${p.latest && p.latest.budget_variance < 0 ? "text-lava-700" : ""}`}>{p.latest ? mio(p.latest.budget_variance) : "–"}</td>
+                      <td className={`td text-right tabular-nums ${p.latest && p.latest.budget_variance < 0 ? "text-lava-700" : ""}`}>{p.latest ? amount(p.latest.budget_variance) : "–"}</td>
                       <td className="td text-right">{a ? <span className="inline-flex items-center gap-2"><span className="tabular-nums text-rock-500">{prob(a.probability)}</span><RiskBadge level={a.risk_level} /></span> : <span className="text-rock-400">Ikke vurderet</span>}</td>
                     </tr>
                   );

@@ -12,13 +12,12 @@ import AlertsPage from "./pages/Alerts";
 import SettingsPage from "./pages/Settings";
 import ModelInfoPage from "./pages/ModelInfo";
 
+// Fire menupunkter. Alle risikovurderinger og ML-modellens testresultater ligger under Indstillinger.
 const NAV = [
-  { to: "/", label: "Overview", da: "Overblik" },
-  { to: "/projects", label: "Projects", da: "Projekter" },
-  { to: "/risk-assessments", label: "Risk Assessments", da: "Risikovurderinger" },
-  { to: "/risk-alerts", label: "Risk Alerts", da: "Alarmer" },
-  { to: "/model", label: "Model Information", da: "Model" },
-  { to: "/settings", label: "Settings", da: "Indstillinger" },
+  { to: "/", da: "Overblik" },
+  { to: "/projects", da: "Projekter" },
+  { to: "/risk-alerts", da: "Risikoalarmer" },
+  { to: "/settings", da: "Indstillinger" },
 ];
 
 const ROLE_LABEL = { ADMIN: "Administrator", PROJECT_MANAGER: "Projektleder", CONTROLLER: "Controller", VIEWER: "Læseadgang" };
@@ -34,7 +33,7 @@ function Wordmark({ inverted = false }: { inverted?: boolean }) {
   return (
     <span className="flex items-baseline gap-2">
       <span className={`text-lg font-bold tracking-tight ${inverted ? "text-white" : "text-rock-800"}`}>ProjectGuard</span>
-      <span className={`hidden text-xs sm:inline ${inverted ? "text-rock-300" : "text-rock-500"}`}>Intelligent Project Financial Risk Management</span>
+      <span className={`hidden text-xs sm:inline ${inverted ? "text-rock-300" : "text-rock-500"}`}>Økonomisk risikoopfølgning i projekter</span>
     </span>
   );
 }

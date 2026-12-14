@@ -1,7 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { put } from "../api";
 import { useAuth } from "../auth";
 import { ErrorBox, Loading, PageHeader, dateTimeDk, useApi } from "../lib";
+
+const ROLE_DA: Record<string, string> = { ADMIN: "Administrator", PROJECT_MANAGER: "Projektleder", CONTROLLER: "Controller", VIEWER: "Læseadgang" };
 
 const MATRIX: [string, boolean[]][] = [
   ["Læse projekter, vurderinger og alarmer", [true, true, true, true]],
@@ -50,7 +53,7 @@ function AdminPanels() {
         <div className="section-head"><h2 className="section-title">Brugere</h2></div>
         {users.error ? <div className="p-4"><ErrorBox message={users.error} /></div> : !users.data ? <Loading /> : (
           <table className="min-w-full"><thead><tr><th className="th">Bruger</th><th className="th">Navn</th><th className="th">Rolle</th><th className="th">Status</th></tr></thead>
-            <tbody className="divide-y divide-rock-200">{users.data.map((u) => <tr key={u.username}><td className="td font-mono text-xs">{u.username}</td><td className="td">{u.full_name}</td><td className="td">{u.role}</td><td className="td">{u.is_active ? "Aktiv" : "Deaktiveret"}</td></tr>)}</tbody></table>
+            <tbody className="divide-y divide-rock-200">{users.data.map((u) => <tr key={u.username}><td className="td font-mono text-xs">{u.username}</td><td className="td">{u.full_name}</td><td className="td">{ROLE_DA[u.role] ?? u.role}</td><td className="td">{u.is_active ? "Aktiv" : "Deaktiveret"}</td></tr>)}</tbody></table>
         )}
       </section>
       <section className="card overflow-hidden">
@@ -68,9 +71,17 @@ export default function SettingsPage() {
   const { can } = useAuth();
   return (
     <>
-      <PageHeader title="Indstillinger" subtitle="Brugerroller, adgangsrettigheder og risikokonfiguration" />
+      <PageHeader title="Indstillinger" subtitle="Risikogrænser, roller og baggrund for risikovurderingerne" />
       <div className="space-y-6">
         <Thresholds />
+        <section className="card p-5">
+          <h2 className="section-title">Om risikovurderingerne</h2>
+          <p className="mt-1 text-sm text-rock-500">Hvordan ML-modellen er testet, og den fulde liste over vurderingerne.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link to="/model" className="btn-secondary">ML-modellen og testresultater</Link>
+            <Link to="/risk-assessments" className="btn-secondary">Alle risikovurderinger</Link>
+          </div>
+        </section>
         <section className="card overflow-hidden">
           <div className="section-head"><h2 className="section-title">Roller og adgangsrettigheder</h2>
             <p className="text-xs text-rock-500">Håndhæves i API'et (least privilege). Brugerfladen skjuler blot knapper, man ikke har adgang til.</p></div>

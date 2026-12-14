@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 // Model Information: modeltype, version, faktiske testresultater (fra ml/train.py) og begrænsninger.
 import { ErrorBox, FEATURE_LABELS, Kpi, Loading, PageHeader, useApi } from "../lib";
 
@@ -30,6 +31,7 @@ export default function ModelInfoPage() {
 
   return (
     <>
+      <Link to="/settings" className="text-sm text-rock-500 hover:text-rock-800">← Indstillinger</Link>
       <PageHeader title="Model" subtitle="Den prædiktive domænetjeneste bag risikovurderingerne: hvad modellen er trænet på, hvor godt den klarer sig på testdata, og hvor grænserne går." />
 
       <div className="notice mb-6 border-sun-500 bg-sun-50 text-sun-900">

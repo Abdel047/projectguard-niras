@@ -4,6 +4,8 @@ import { post, type Alert, type Project } from "../api";
 import { useAuth } from "../auth";
 import { Empty, ErrorBox, Loading, PageHeader, StatusBadge, dateDk, dateTimeDk, prob, useApi } from "../lib";
 
+const STATUS_DA: Record<string, string> = { OPEN: "Åben", IN_PROGRESS: "I gang", CLOSED: "Afsluttet" };
+
 function AlertDetail({ alert, project, onChanged }: { alert: Alert; project?: Project; onChanged: () => void }) {
   const { can, user } = useAuth();
   const [desc, setDesc] = useState("");
@@ -33,11 +35,11 @@ function AlertDetail({ alert, project, onChanged }: { alert: Alert; project?: Pr
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold">{project ? <Link className="link" to={`/projects/${project.id}`}>{project.project_number} · {project.name}</Link> : "Projekt"}</h2>
-          <p className="mt-1 text-xs text-rock-500">Budgetoverskridelse · oprettet {dateTimeDk(alert.created_at)} · ansvarlig {alert.owner}</p>
+          <p className="mt-1 text-xs text-rock-500">Oprettet {dateTimeDk(alert.created_at)} · ansvarlig: {alert.owner}</p>
         </div>
         <div className="flex gap-2"><StatusBadge status={alert.priority} /><StatusBadge status={alert.status} /></div>
       </div>
-      <p className="mt-4 text-sm">Seneste sandsynlighed for budgetoverskridelse: <span className="font-semibold">{prob(alert.latest_probability)}</span></p>
+      <p className="mt-4 text-sm"><span className="font-semibold">Hvorfor:</span> ML-modellen vurderer, at der er <span className="font-semibold">{prob(alert.latest_probability)}</span> sandsynlighed for, at projektet ender mere end 5 % over budget. Det er over grænsen for høj risiko. {project && <Link className="link" to={`/projects/${project.id}`}>Se risikofaktorerne på projektet</Link>}</p>
 
       <h3 className="mt-6 text-xs font-semibold text-rock-500 uppercase">Korrigerende handlinger</h3>
       {alert.actions.length === 0 ? <p className="mt-2 text-sm text-rock-500">Ingen handlinger registreret endnu.</p> : (
@@ -74,7 +76,7 @@ function AlertDetail({ alert, project, onChanged }: { alert: Alert; project?: Pr
 
       <h3 className="mt-6 text-xs font-semibold text-rock-500 uppercase">Historik</h3>
       <ol className="mt-2 space-y-1 text-xs text-rock-500">
-        {alert.history.map((h, i) => <li key={i}>{dateTimeDk(h.changed_at)} · {h.from_status ?? "–"} → {h.to_status} · {h.changed_by}{h.note && ` · ${h.note}`}</li>)}
+        {alert.history.map((h, i) => <li key={i}>{dateTimeDk(h.changed_at)} · {h.from_status ? STATUS_DA[h.from_status] ?? h.from_status : "Oprettet"} → {STATUS_DA[h.to_status] ?? h.to_status} · {h.changed_by}{h.note && ` · ${h.note}`}</li>)}
       </ol>
     </div>
   );
@@ -91,11 +93,11 @@ export default function AlertsPage() {
 
   return (
     <>
-      <PageHeader title="Alarmer" subtitle="Alarmer oprettes automatisk ved høj risiko. Højst én aktiv alarm pr. projekt og risikotype." />
+      <PageHeader title="Risikoalarmer" subtitle="En alarm oprettes automatisk, når et projekt vurderes til høj risiko. Et projekt har højst én åben alarm ad gangen." />
       <div className="grid gap-6 lg:grid-cols-5">
         <div className="card overflow-hidden lg:col-span-2">
           <div className="section-head px-4">
-            <h2 className="section-title">Alarmer</h2>
+            <h2 className="section-title">Alarmer ({alerts.data?.length ?? 0})</h2>
             <select aria-label="Filtrér alarmer på status" className="input w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
               <option value="">Alle</option><option value="OPEN">Åbne</option><option value="IN_PROGRESS">I gang</option><option value="CLOSED">Afsluttede</option>
             </select>
@@ -113,7 +115,7 @@ export default function AlertsPage() {
                         <StatusBadge status={a.status} />
                       </div>
                       <div className="mt-1 flex items-center gap-2 text-xs text-rock-500">
-                        <StatusBadge status={a.priority} /> {prob(a.latest_probability)} · {a.owner} · {a.actions.length} handling(er)
+                        <StatusBadge status={a.priority} /> {prob(a.latest_probability)} · {a.owner} · {a.actions.length} {a.actions.length === 1 ? "handling" : "handlinger"}
                       </div>
                     </button>
                   </li>

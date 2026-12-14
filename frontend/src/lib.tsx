@@ -19,6 +19,8 @@ export function useApi<T>(path: string | null) {
 const dkk = new Intl.NumberFormat("da-DK", { maximumFractionDigits: 0 });
 export const money = (v: number) => `${dkk.format(v)} kr.`;
 export const mio = (v: number) => `${(v / 1_000_000).toLocaleString("da-DK", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mio. kr.`;
+// Afvigelser under 1 mio. vises i hele kroner, så små overskridelser ikke ender som "-0,0 mio. kr."
+export const amount = (v: number) => (Math.abs(v) >= 1_000_000 ? mio(v) : money(Math.round(v / 1000) * 1000));
 export const pct = (v: number, digits = 0) => `${v.toLocaleString("da-DK", { maximumFractionDigits: digits })} %`;
 export const prob = (p: number) => `${(p * 100).toLocaleString("da-DK", { maximumFractionDigits: 0 })} %`;
 export const dateDk = (s: string) => new Date(s).toLocaleDateString("da-DK", { day: "2-digit", month: "short", year: "numeric" });

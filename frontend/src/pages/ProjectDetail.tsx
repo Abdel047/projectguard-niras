@@ -29,17 +29,17 @@ function SnapshotForm({ projectId, onSaved }: { projectId: string; onSaved: () =
   );
   return (
     <form onSubmit={submit} className="card p-5">
-      <h2 className="section-title">Registrér økonomisk snapshot</h2>
-      <p className="mb-4 text-xs text-rock-500">Registreringen udløser automatisk en ny risikovurdering.</p>
+      <h2 className="section-title">Registrér månedens økonomi</h2>
+      <p className="mb-4 text-xs text-rock-500">Når registreringen gemmes, beregner systemet straks en ny risikovurdering.</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {input("period_end", "Periodens udgang", "date")}
-        {input("actual_cost", "Akkumuleret Actual Cost (kr.)", "number", { min: "0", step: "0.01" })}
-        {input("estimate_to_complete", "Estimate to Complete (kr.)", "number", { min: "0", step: "0.01" })}
+        {input("actual_cost", "Faktiske omkostninger til dato (kr.)", "number", { min: "0", step: "0.01" })}
+        {input("estimate_to_complete", "Restomkostning, ETC (kr.)", "number", { min: "0", step: "0.01" })}
         {input("percent_complete", "Færdiggørelsesgrad (%)", "number", { min: "0", max: "100", step: "0.01" })}
         {input("actual_hours", "Akkumulerede timer", "number", { min: "0", step: "0.1" })}
       </div>
       {error && <p className="mt-3 notice border-lava-600 bg-lava-50 text-lava-800">{error}</p>}
-      <button className="btn-primary mt-4" disabled={busy}>{busy ? "Gemmer og vurderer…" : "Gem snapshot"}</button>
+      <button className="btn-primary mt-4" disabled={busy}>{busy ? "Gemmer og vurderer…" : "Gem registrering"}</button>
     </form>
   );
 }
@@ -72,29 +72,30 @@ export default function ProjectDetailPage() {
 
   return (
     <>
-      <Link to="/projects" className="text-sm text-rock-500 hover:text-rock-800">← Projects</Link>
+      <Link to="/projects" className="text-sm text-rock-500 hover:text-rock-800">← Projekter</Link>
       <PageHeader title={`${p.project_number} · ${p.name}`}
         subtitle={`${PROJECT_TYPES[p.project_type] ?? p.project_type} · ${p.project_manager} · ${dateDk(p.start_date)} – ${dateDk(p.planned_end_date)}`}
         action={<StatusBadge status={p.status} />} />
 
       {activeAlert && (
         <div className="notice mb-6 flex flex-wrap items-center justify-between gap-2 border-lava-600 bg-lava-50 text-lava-800">
-          <span>Aktiv risikoalarm ({activeAlert.priority === "CRITICAL" ? "kritisk" : "høj"} prioritet) – sandsynlighed {prob(activeAlert.latest_probability)}.</span>
+          <span>Projektet har en åben risikoalarm ({activeAlert.priority === "CRITICAL" ? "kritisk" : "høj"} prioritet, risikoscore {prob(activeAlert.latest_probability)}).</span>
           <Link to={`/risk-alerts/${activeAlert.id}`} className="font-medium underline">Gå til alarm</Link>
         </div>
       )}
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-        <Kpi label="Working Budget" value={mio(p.working_budget)} />
-        <Kpi label="Actual Cost" value={p.latest ? mio(p.latest.actual_cost) : "–"} hint={p.latest ? `${pct(p.latest.actual_cost / p.working_budget * 100)} af budget` : undefined} />
-        <Kpi label="Fremdrift" value={p.latest ? pct(p.latest.percent_complete) : "–"} />
-        <Kpi label="Rapporteret EAC" value={p.latest ? mio(p.latest.estimate_at_completion) : "–"} tone={p.latest && p.latest.budget_variance < 0 ? "bad" : "default"} />
-        <Kpi label="ML-risiko (seneste)" value={latestA ? prob(latestA.probability) : "–"} tone={latestA?.risk_level === "HIGH" ? "bad" : "default"} hint={latestA ? `Model ${latestA.model_version}` : "Ingen vurdering"} />
+        <Kpi label="Budget" value={mio(p.working_budget)} />
+        <Kpi label="Faktiske omkostninger" value={p.latest ? mio(p.latest.actual_cost) : "–"} hint={p.latest ? `${pct(p.latest.actual_cost / p.working_budget * 100)} af budget · fremdrift ${pct(p.latest.percent_complete)}` : undefined} />
+        <Kpi label="Forventet slutomkostning (EAC)" value={p.latest ? mio(p.latest.estimate_at_completion) : "–"} />
+        <Kpi label="Afvigelse (budget − EAC)" value={p.latest ? mio(p.latest.budget_variance) : "–"} tone={p.latest && p.latest.budget_variance < 0 ? "bad" : "default"} />
+        <Kpi label="Risikoscore" value={latestA ? prob(latestA.probability) : "–"} tone={latestA?.risk_level === "HIGH" ? "bad" : "default"}
+          hint={latestA ? `Risikoniveau: ${latestA.risk_level === "HIGH" ? "høj" : latestA.risk_level === "MEDIUM" ? "middel" : "lav"}` : "Ingen vurdering"} />
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <section className="card p-5 lg:col-span-2">
-          <h2 className="section-title">Budgetforbrug, fremdrift og risiko over tid</h2>
+          <h2 className="section-title">Udvikling over tid</h2>
           <p className="mb-4 text-xs text-rock-500">Når budgetforbruget løber fra fremdriften, stiger sandsynligheden for overskridelse.</p>
           {chart.length === 0 ? <Empty title="Ingen snapshots endnu" text="Registrér det første snapshot herunder." /> : (
             <ResponsiveContainer width="100%" height={260}>
@@ -106,14 +107,14 @@ export default function ProjectDetailPage() {
                 <Legend wrapperStyle={{ fontSize: 12 }} itemSorter={null} />
                 <Line isAnimationActive={false} dataKey="burn" name="Budgetforbrug" stroke={CHART.ink} strokeWidth={2} dot={false} />
                 <Line isAnimationActive={false} dataKey="progress" name="Fremdrift" stroke="#2D657D" strokeWidth={2.5} dot={false} />
-                <Line isAnimationActive={false} dataKey="risk" name="ML-sandsynlighed" stroke={CHART.risk} strokeWidth={2} strokeDasharray="5 3" dot={{ r: 2 }} />
+                <Line isAnimationActive={false} dataKey="risk" name="Risikoscore" stroke={CHART.risk} strokeWidth={2} strokeDasharray="5 3" dot={{ r: 2 }} />
               </LineChart>
             </ResponsiveContainer>
           )}
         </section>
         <section className="card p-5">
-          <h2 className="section-title">Hvorfor denne vurdering?</h2>
-          <p className="mb-4 text-xs text-rock-500">Største bidrag til seneste score (procentpoint ift. et typisk projekt)</p>
+          <h2 className="section-title">Risikofaktorer</h2>
+          <p className="mb-4 text-xs text-rock-500">Hvad der trækker seneste risikoscore op eller ned, i procentpoint i forhold til et typisk projekt</p>
           {!latestA ? <Empty title="Ingen vurdering" /> : (
             <ul className="space-y-3">
               {latestA.factors.map((f) => (
@@ -123,7 +124,7 @@ export default function ProjectDetailPage() {
                   <div className="mt-1 h-1.5 bg-rock-100"><div className={`h-1.5 ${f.contribution > 0 ? "bg-lava-600" : "bg-life-600"}`} style={{ width: `${Math.min(100, Math.abs(f.contribution) * 2)}%` }} /></div>
                 </li>
               ))}
-              <li className="pt-2 text-xs text-rock-500">Traditionel EAC-regel: {latestA.baseline_flag ? "flager projektet" : "flager ikke projektet"}</li>
+              <li className="pt-2 text-xs text-rock-500">Den traditionelle EAC-regel {latestA.baseline_flag ? "flager også projektet" : "flager ikke projektet"} · model {latestA.model_version}</li>
             </ul>
           )}
         </section>
@@ -131,14 +132,14 @@ export default function ProjectDetailPage() {
 
       {p.status === "ACTIVE" && can("ADMIN", "PROJECT_MANAGER", "CONTROLLER") && <div className="mt-6"><SnapshotForm projectId={p.id} onSaved={reloadAll} /></div>}
 
-      <section className="card mt-6 overflow-hidden">
-        <div className="section-head"><h2 className="section-title">Historik: snapshots og vurderinger</h2></div>
+      <details className="card mt-6 overflow-hidden">
+        <summary className="section-head cursor-pointer"><h2 className="section-title">Historik: månedlige registreringer og vurderinger ({p.snapshots?.length ?? 0})</h2></summary>
         {!p.snapshots?.length ? <Empty title="Ingen historik endnu" /> : (
           <div className="overflow-x-auto">
             <table className="min-w-full">
               <thead><tr>
-                <th className="th">Periode</th><th className="th text-right">Actual Cost</th><th className="th text-right">ETC</th><th className="th text-right">EAC</th>
-                <th className="th text-right">Afvigelse</th><th className="th text-right">Fremdrift</th><th className="th text-right">CPI</th><th className="th text-right">Timer</th><th className="th">ML-risiko</th>
+                <th className="th">Periode</th><th className="th text-right">Faktiske omk.</th><th className="th text-right">ETC</th><th className="th text-right">EAC</th>
+                <th className="th text-right">Afvigelse</th><th className="th text-right">Fremdrift</th><th className="th text-right">CPI</th><th className="th text-right">Timer</th><th className="th">Risikoscore</th>
               </tr></thead>
               <tbody className="divide-y divide-rock-200">
                 {[...p.snapshots].reverse().map((s) => {
@@ -161,7 +162,7 @@ export default function ProjectDetailPage() {
             </table>
           </div>
         )}
-      </section>
+      </details>
     </>
   );
 }
