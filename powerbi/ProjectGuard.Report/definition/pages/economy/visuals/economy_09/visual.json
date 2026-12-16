@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'EAC, mio. kr.'"
+                  "Value": "'Slutomkostning (EAC), mio. kr.'"
                 }
               }
             },

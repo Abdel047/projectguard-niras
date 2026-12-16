@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "economy_01",
   "position": {
     "x": 0,
     "y": 0,
     "z": 1000,
-    "width": 1110,
     "height": 64,
+    "width": 1110,
     "tabOrder": 1000
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "ProjectGuard  ·  Projektøkonomi og risiko",
                     "textStyle": {
-                      "fontSize": "16pt",
-                      "color": "#004C64",
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
+                      "fontSize": "16pt",
+                      "color": "#004c64"
                     }
                   }
                 ]
@@ -32,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Tallene viser hvert projekts seneste registrering til og med den valgte måned  ·  EAC = faktiske omkostninger + restomkostninger  ·  SYNTETISKE data",
+                    "value": "Beløb og risikoscore viser hvert projekts seneste registrering til og med den valgte måned  ·  EAC = faktiske omkostninger + estimat til færdiggørelse  ·  SYNTETISKE data",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
-                      "color": "#58595B",
-                      "fontFamily": "Segoe UI"
+                      "color": "#58595b"
                     }
                   }
                 ]

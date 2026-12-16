@@ -161,7 +161,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Risikofaktorer i seneste vurdering (procentpoint)'"
+                  "Value": "'Risikofaktorer i seneste vurdering (gns. bidrag i procentpoint, vælg et projekt)'"
                 }
               }
             },

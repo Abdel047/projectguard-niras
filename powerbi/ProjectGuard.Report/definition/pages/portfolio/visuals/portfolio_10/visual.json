@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Budgetafvigelse, mio. kr.'"
+                  "Value": "'Budget − EAC, mio. kr.'"
                 }
               }
             },

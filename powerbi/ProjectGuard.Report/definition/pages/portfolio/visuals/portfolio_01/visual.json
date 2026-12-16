@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "SYNTETISKE data, ikke et NIRAS-produkt  ·  Risikoscore = sandsynlighed for, at slutomkostningen overstiger budgettet med mere end 5 %  ·  Høj ≥ 70 %, Middel ≥ 40 %",
+                    "value": "Eksamensprototype med SYNTETISKE data, ikke et NIRAS-produkt  ·  Risikoscore = ML-modellens sandsynlighed for mere end 5 % budgetoverskridelse  ·  Høj ≥ 70 %, Middel ≥ 40 %",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#58595B",
