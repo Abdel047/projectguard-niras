@@ -201,3 +201,19 @@ def test_policy_escalates_existing_active_alert_instead_of_creating_new():
     assert result is existing
     assert existing.assessment_id == new_assessment
     assert existing.priority is AlertPriority.CRITICAL
+
+
+@pytest.mark.parametrize(
+    ("probability", "expected_priority"),
+    [
+        (0.8499, AlertPriority.HIGH),
+        (0.85, AlertPriority.CRITICAL),
+        (0.8501, AlertPriority.CRITICAL),
+        (1.0, AlertPriority.CRITICAL),
+    ],
+)
+def test_risk_alert_priority_boundaries(
+    probability, expected_priority
+):
+    alert = new_alert(probability)
+    assert alert.priority is expected_priority
